@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { roomsFileSchema, exhibitsFileSchema, toursFileSchema } = require('@museum/shared');
 
 const rooms = roomsFileSchema.parse(require('./rooms.json'));
@@ -48,6 +50,20 @@ for (const tour of tours) {
     checkSentences(narration, 2, 3, `${tour.slug} at ${exhibitSlug}`);
   }
 }
+
+const imageDir = path.resolve(__dirname, '../../apps/web/public');
+const credits = new Map(require('./credits.json').map(credit => [credit.slug, credit]));
+const imageStems = [...exhibits.map(e => e.slug), ...rooms.map(r => `room-${r.slug}`)];
+let pendingCredits = 0;
+for (const stem of imageStems) {
+  assert(fs.existsSync(path.join(imageDir, 'exhibits', `${stem}.webp`)), `Missing image exhibits/${stem}.webp`);
+  const credit = credits.get(stem);
+  assert(credit, `${stem}: no entry in credits.json`);
+  assert(['commons', 'generated'].includes(credit.source), `${stem}: unknown credit source ${credit.source}`);
+  if (credit.source === 'commons' && !(credit.creator && credit.license && credit.fileUrl)) pendingCredits++;
+}
+assert.equal(credits.size, imageStems.length, 'credits.json lists images that are not in the catalog');
+if (pendingCredits) console.warn(`${pendingCredits} Commons credits still need creator, license and fileUrl.`);
 
 const past = exhibits.filter(exhibit => exhibit.year <= 2026).length;
 const stops = tours.reduce((total, tour) => total + tour.stops.length, 0);
