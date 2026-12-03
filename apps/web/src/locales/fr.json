@@ -1,0 +1,106 @@
+{
+  "navigation": {
+    "mainLabel": "Navigation principale",
+    "home": "Accueil",
+    "timeline": "Chronologie",
+    "tours": "Visites",
+    "search": "Recherche",
+    "scan": "Scan",
+    "collection": "Collection",
+    "about": "À propos",
+    "mobileLabel": "Navigation mobile",
+    "menuTitle": "Menu",
+    "menuDescription": "Parcourir le musée de nuit.",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "skipToContent": "Aller au contenu principal",
+    "footer": {
+      "tagline": "Un musée fictif des accomplissements de l'humanité, de 2006 à 2046. Projet réalisé pour La Nuit de l'Info 2026.",
+      "credits": "Crédits",
+      "accessibilityStatement": "Déclaration d'accessibilité",
+      "aboutMuseum": "À propos du musée",
+      "copyright": "© 2046 Museum 2046 — œuvre de fiction.",
+      "event": "La Nuit de l'Info 2026"
+    }
+  },
+  "buttons": {
+    "exploreTimeline": "Explorer la chronologie",
+    "guidedTours": "Visites guidées",
+    "backHome": "Retour à l'accueil",
+    "backToMuseum": "Retour au musée",
+    "viewCollection": "Voir la collection",
+    "search": "Rechercher",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "openGuide": "Ouvrir le guide",
+    "languageSwitch": "Changer de langue"
+  },
+  "empty": {
+    "searchPlaceholder": "Ex. accord de Paris, fusion, soins…",
+    "searchLabel": "Rechercher dans le catalogue",
+    "searchQueryEmpty": "Saisissez un mot-clé pour commencer.",
+    "searchNoResults": "Aucun résultat pour cette recherche.",
+    "searchNoResultsHint": "Essayez un autre mot-clé ou parcourez la collection.",
+    "collectionEmpty": "Aucune pièce ne correspond à ces filtres.",
+    "roomEmpty": "Cette salle est encore vide — les mémoires arrivent.",
+    "tourEmpty": "Ce parcours n'a pas encore d'étapes."
+  },
+  "error": {
+    "pageLoadFailed": "La page n'a pas pu être chargée.",
+    "genericTitle": "Une erreur est survenue",
+    "networkLost": "La connexion au musée est interrompue. Réessayez dans un instant.",
+    "guideOffline": "Le guide est momentanément hors ligne — reprenez dans un instant.",
+    "imageUnavailable": "Image indisponible pour le moment."
+  },
+  "hero": {
+    "eventBadge": "La Nuit de l'Info 2026",
+    "titleLead": "Le musée de ce que",
+    "titleHighlight": "nous avons accompli",
+    "lead": "Une visite nocturne dans un coffre-fort de mémoire : les inventions, les promesses et les gestes ordinaires qui ont façonné 2006–2046.",
+    "quote": "« Ce que nous gardons dit ce que nous voulons devenir. »",
+    "quoteCaption": "Ouverture nocturne — collection permanente",
+    "vaultLabel": "Vault / 2046",
+    "sectionEyebrow": "Collection",
+    "sectionTitle": "Entrer dans le vault",
+    "entryTimeline": {
+      "title": "Chronologie",
+      "description": "Quarante ans d'inventions, de 2006 à 2046."
+    },
+    "entryCollection": {
+      "title": "Collection",
+      "description": "Parcourir les pièces par époque, du passé au futur."
+    },
+    "entrySearch": {
+      "title": "Recherche",
+      "description": "Trouver une salle, une œuvre ou un mot-clé."
+    },
+    "entryScan": {
+      "title": "Scan",
+      "description": "Reconnaître une œuvre avec la caméra."
+    }
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Le musée, la nuit, en 2046",
+    "lead": "Museum 2046 est une œuvre de fiction interactive : un vault où la mémoire collective devient un lieu visitable.",
+    "creditsTitle": "Crédits",
+    "creditsBody1": "Museum 2046 a été imaginé et développé pour La Nuit de l'Info 2026. Le catalogue, les récits et les visites sont des contenus de démonstration.",
+    "creditsBody2": "Interface : React, Vite, Tailwind CSS et composants shadcn/ui. Données : API NestJS et PostgreSQL. Direction artistique « Nocturne Vault ».",
+    "creditsBody3": "Les marques et institutions citées appartiennent à leurs propriétaires respectifs ; toute ressemblance avec un musée réel serait purement fortuite."
+  },
+  "accessibility": {
+    "title": "Déclaration d'accessibilité",
+    "body1": "Nous visons le niveau WCAG 2.2 AA : contraste suffisant, navigation complète au clavier, lien d'évitement vers le contenu, focus visible et structure de titres cohérente.",
+    "body2": "Les animations respectent automatiquement la préférence système « réduire les animations ». Un réglage équivalent est disponible dans le menu d'accessibilité de l'en-tête.",
+    "body3": "Un problème d'accès ? Les retours sont bienvenus : ils seront traités dans une prochaine version du musée.",
+    "menuTitle": "Menu d'accessibilité",
+    "reduceMotion": "Réduire les animations",
+    "highContrast": "Contraste élevé",
+    "largeText": "Texte agrandi"
+  },
+  "notFound": {
+    "code": "Erreur 404",
+    "title": "Salle introuvable",
+    "line": "Cette salle n'a pas encore été construite... revenez en 2046."
+  }
+}

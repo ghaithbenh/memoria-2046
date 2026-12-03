@@ -1,0 +1,106 @@
+{
+  "navigation": {
+    "mainLabel": "Main navigation",
+    "home": "Home",
+    "timeline": "Timeline",
+    "tours": "Tours",
+    "search": "Search",
+    "scan": "Scan",
+    "collection": "Collection",
+    "about": "About",
+    "mobileLabel": "Mobile navigation",
+    "menuTitle": "Menu",
+    "menuDescription": "Browse the museum at night.",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "skipToContent": "Skip to main content",
+    "footer": {
+      "tagline": "A fictional museum of humanity's achievements, from 2006 to 2046. A project made for La Nuit de l'Info 2026.",
+      "credits": "Credits",
+      "accessibilityStatement": "Accessibility statement",
+      "aboutMuseum": "About the museum",
+      "copyright": "© 2046 Museum 2046 — a work of fiction.",
+      "event": "La Nuit de l'Info 2026"
+    }
+  },
+  "buttons": {
+    "exploreTimeline": "Explore the timeline",
+    "guidedTours": "Guided tours",
+    "backHome": "Back to the home page",
+    "backToMuseum": "Back to the museum",
+    "viewCollection": "View the collection",
+    "search": "Search",
+    "retry": "Try again",
+    "close": "Close",
+    "openGuide": "Open the guide",
+    "languageSwitch": "Change language"
+  },
+  "empty": {
+    "searchPlaceholder": "e.g. Paris Agreement, fusion, care…",
+    "searchLabel": "Search the catalogue",
+    "searchQueryEmpty": "Type a keyword to start.",
+    "searchNoResults": "No results for this search.",
+    "searchNoResultsHint": "Try another keyword or browse the collection.",
+    "collectionEmpty": "No pieces match these filters.",
+    "roomEmpty": "This room is still empty — memories are on their way.",
+    "tourEmpty": "This tour has no stops yet."
+  },
+  "error": {
+    "pageLoadFailed": "The page could not be loaded.",
+    "genericTitle": "Something went wrong",
+    "networkLost": "The connection to the museum was lost. Please try again in a moment.",
+    "guideOffline": "The guide is briefly offline — please try again in a moment.",
+    "imageUnavailable": "Image unavailable right now."
+  },
+  "hero": {
+    "eventBadge": "La Nuit de l'Info 2026",
+    "titleLead": "The museum of what",
+    "titleHighlight": "we have accomplished",
+    "lead": "A night visit through a vault of memory: the inventions, promises and ordinary gestures that shaped 2006–2046.",
+    "quote": "\u201cWhat we keep says what we want to become.\u201d",
+    "quoteCaption": "Night opening — permanent collection",
+    "vaultLabel": "Vault / 2046",
+    "sectionEyebrow": "Collection",
+    "sectionTitle": "Enter the vault",
+    "entryTimeline": {
+      "title": "Timeline",
+      "description": "Forty years of inventions, from 2006 to 2046."
+    },
+    "entryCollection": {
+      "title": "Collection",
+      "description": "Browse the pieces by era, from past to future."
+    },
+    "entrySearch": {
+      "title": "Search",
+      "description": "Find a room, a piece or a keyword."
+    },
+    "entryScan": {
+      "title": "Scan",
+      "description": "Recognise a piece with your camera."
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "The museum, at night, in 2046",
+    "lead": "Museum 2046 is an interactive work of fiction: a vault where collective memory becomes a place you can visit.",
+    "creditsTitle": "Credits",
+    "creditsBody1": "Museum 2046 was imagined and developed for La Nuit de l'Info 2026. The catalogue, the stories and the tours are demonstration content.",
+    "creditsBody2": "Interface: React, Vite, Tailwind CSS and shadcn/ui components. Data: NestJS API and PostgreSQL. Art direction \u201cNocturne Vault\u201d.",
+    "creditsBody3": "The brands and institutions cited belong to their respective owners; any resemblance to a real museum would be purely coincidental."
+  },
+  "accessibility": {
+    "title": "Accessibility statement",
+    "body1": "We target WCAG 2.2 AA: sufficient contrast, full keyboard navigation, a skip link to the content, visible focus and a coherent heading structure.",
+    "body2": "Animations automatically respect the system preference to reduce motion. An equivalent setting is available in the header's accessibility menu.",
+    "body3": "Found an access problem? Feedback is welcome: it will be addressed in a future version of the museum.",
+    "menuTitle": "Accessibility menu",
+    "reduceMotion": "Reduce motion",
+    "highContrast": "High contrast",
+    "largeText": "Larger text"
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Room not found",
+    "line": "This room hasn't been built yet... come back in 2046"
+  }
+}
