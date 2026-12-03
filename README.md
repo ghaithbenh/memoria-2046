@@ -10,8 +10,8 @@ Monorepo managed with **npm workspaces** (Node.js >= 20).
 apps/api          NestJS 10 + Prisma/PostgreSQL (port 3000, prefix /api)
 apps/vision       Python FastAPI + CLIP (port 8000, internal only) — later
 apps/web          React 18 + Vite (port 5173) — later
-packages/shared   Shared TS types + zod schemas — later
-packages/content  rooms/exhibits/tours/credits JSON — later
+packages/shared   Contract types + zod schemas (built to dist)
+packages/content  rooms/exhibits/tours JSON, seeded into PostgreSQL
 ```
 
 ## Setup
@@ -41,6 +41,7 @@ Generate the Prisma client and apply migrations:
 ```bash
 npm run db:generate
 npm run migrate:deploy -w @museum/api
+npm run seed
 ```
 
 Start the API in watch mode:
@@ -92,11 +93,40 @@ Equivalent, from `apps/api`:
 npx prisma migrate deploy
 ```
 
-Deploy order: `npm install` → `npm run db:generate` → `npm run migrate:deploy -w @museum/api` → `npm run api:build` → start with `npm run api:start`.
+Deploy order: `npm install` → `npm run db:generate` → `npm run migrate:deploy -w @museum/api` → `npm run seed` → `npm run api:build` → start with `npm run api:start`.
+
+> **Docker entrypoint:** call the seed **after** `prisma migrate deploy` and
+> **before** starting the API. The seed is idempotent, so running it on every
+> container start is safe:
+>
+> ```bash
+> npm run migrate:deploy -w @museum/api && npm run seed -w @museum/api && npm run api:start
+> ```
 
 If a migration ever needs to be rolled back, write a new forward migration
 (Prisma has no automatic down migrations). Never run `migrate reset` against
 production.
+
+## Content seed
+
+```bash
+npm run seed                          # from the repo root
+npm run seed -w @museum/api           # equivalent
+```
+
+The seed (`apps/api/prisma/seed.ts`):
+
+1. reads `packages/content/rooms.json`, `exhibits.json` and `tours.json`;
+2. validates them with the zod schemas in `packages/shared` (fails with the
+   exact file and field path when content is malformed);
+3. computes `era` from `year` (`<= 2026` → `PAST`, otherwise `FUTURE`);
+4. upserts rooms, exhibits and tours **by slug**, so it can run many times;
+5. resolves tour stops by `exhibitSlug` and fails loudly, naming the bad slug,
+   if an exhibit or room is missing.
+
+It builds `@museum/shared` first (`preseed`), so a fresh clone only needs
+`npm install` and a `DATABASE_URL`. The JSON files are placeholders until P2
+publishes the real content; see `packages/content/README.md` for the shape.
 
 ## Environment variables
 

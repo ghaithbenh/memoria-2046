@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "four-glimpses-of-2046",
+    "title": "Four Glimpses of 2046",
+    "description": "A short walk through the imagined inventions that might shape the next twenty years.",
+    "durationMin": 18,
+    "stops": [
+      {
+        "order": 1,
+        "narration": "We start with memory itself: an AI companion designed to help, not to watch.",
+        "exhibitSlug": "memory-companion-2033"
+      },
+      {
+        "order": 2,
+        "narration": "Next, medicine stops chasing disease alone and starts tending to the whole arc of a life.",
+        "exhibitSlug": "longevity-medicine-2037"
+      },
+      {
+        "order": 3,
+        "narration": "Then the lights: fusion finally joins the grid, and clean energy becomes steady rather than seasonal.",
+        "exhibitSlug": "fusion-on-the-grid-2039"
+      },
+      {
+        "order": 4,
+        "narration": "We end with what we choose to keep: a library of human memory that fits in a village.",
+        "exhibitSlug": "planetary-library-2044"
+      }
+    ]
+  },
+  {
+    "slug": "how-we-got-here",
+    "title": "How We Got Here",
+    "description": "Four real milestones that connect the world of 2006 to the world of today.",
+    "durationMin": 22,
+    "stops": [
+      {
+        "order": 1,
+        "narration": "It begins in a pocket: the iPhone makes the internet something we carry rather than visit.",
+        "exhibitSlug": "iphone-2007"
+      },
+      {
+        "order": 2,
+        "narration": "A decade later, the world agrees on a shared climate goal, and the scoreboard becomes global.",
+        "exhibitSlug": "paris-agreement-2015"
+      },
+      {
+        "order": 3,
+        "narration": "When a pandemic arrives, mRNA turns vaccine design into something that can be rewritten.",
+        "exhibitSlug": "mrna-vaccines-2020"
+      },
+      {
+        "order": 4,
+        "narration": "And finally, a chatbot teaches hundreds of millions of people to talk with a machine.",
+        "exhibitSlug": "chatgpt-2022"
+      }
+    ]
+  }
+]
