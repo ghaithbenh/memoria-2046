@@ -30,7 +30,7 @@ const SAMPLE_ROOMS: Room[] = [
     description:
       'Medicine is not only about curing disease; it is also about dignity, recovery and the people who care for us.',
     color: '#7ee2b8',
-    coverUrl: '/exhibits/placeholder.svg',
+    coverUrl: '/exhibits/room-health.webp',
   },
   {
     id: 'room-space',
@@ -39,7 +39,7 @@ const SAMPLE_ROOMS: Room[] = [
     description:
       'Looking up has always been a way of asking who we are. This room gathers the machines that carried our curiosity beyond Earth.',
     color: '#9ec5ff',
-    coverUrl: '/exhibits/placeholder.svg',
+    coverUrl: '/exhibits/room-space.webp',
   },
   {
     id: 'room-climate',
@@ -48,7 +48,7 @@ const SAMPLE_ROOMS: Room[] = [
     description:
       'The way we power the world shapes the air we breathe and the future we share. Promises, machines and ordinary choices meet here.',
     color: '#ffd166',
-    coverUrl: '/exhibits/placeholder.svg',
+    coverUrl: '/exhibits/room-climate-energy.webp',
   },
 ];
 
@@ -63,7 +63,7 @@ const SAMPLE_EXHIBITS: Exhibit[] = [
       'A promise made by almost every country to hold the rise in global temperature and to keep talking about it.',
     story: 'Placeholder story for the component gallery.',
     impact: 'Placeholder impact for the component gallery.',
-    imageUrl: '/exhibits/placeholder.svg',
+    imageUrl: '/exhibits/paris-agreement-2015.webp',
     imageAlt: 'Visuel abstrait du Museum 2046 pour l’accord de Paris',
     tags: ['climate', 'diplomacy'],
     roomSlug: 'climate-energy',
@@ -78,7 +78,7 @@ const SAMPLE_EXHIBITS: Exhibit[] = [
       'A trial power station finally sends fusion electricity down an ordinary line, into an ordinary neighbourhood.',
     story: 'Placeholder story for the component gallery.',
     impact: 'Placeholder impact for the component gallery.',
-    imageUrl: '/exhibits/placeholder.svg',
+    imageUrl: '/exhibits/fusion-on-the-grid-2039.webp',
     imageAlt: 'Visuel abstrait du Museum 2046 pour la fusion sur le réseau',
     tags: ['energy', 'future'],
     roomSlug: 'climate-energy',
