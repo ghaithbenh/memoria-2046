@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { PageTransition } from '@/components/page-transition';
 import { useRouteFocus } from '@/hooks/use-route-focus';
 
 export function RootLayout() {
@@ -17,7 +18,9 @@ export function RootLayout() {
       <SiteHeader />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Outlet />
+        <PageTransition key={pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
 
       <SiteFooter />

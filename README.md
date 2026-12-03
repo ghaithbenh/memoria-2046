@@ -100,7 +100,35 @@ Routes are lazy-loaded: `/`, `/timeline`, `/rooms/:slug`, `/exhibits/:slug`,
 (`useRooms`, `useRoom`, `useExhibits`, `useExhibit`, `useTours`, `useTour`).
 
 Design tokens are declared in `apps/web/src/styles/tokens.css` and mapped in
-`apps/web/tailwind.config.ts` (direction: *Nocturne Vault*).
+`apps/web/tailwind.config.ts` (direction: *Nocturne Vault*). Light values live
+on `:root`, dark values on `.dark`; the header toggle defaults to the system
+setting, persists in `localStorage` (`museum:theme`) and is applied by an inline
+script before first paint to avoid a flash.
+
+Shared building blocks live in `apps/web/src/components` and are re-exported
+from `@/components`:
+
+```ts
+import {
+  Container,
+  Section,
+  PageHeader,
+  ExhibitCard,
+  RoomCard,
+  EraBadge,
+  EmptyState,
+  ErrorState,
+} from '@/components';
+```
+
+`ExhibitCard` takes `roomColor`/`roomName`; `EraBadge` always spells out
+`PAST`/`FUTURE`. Skeletons for cards and detail pages, `VisuallyHidden`,
+`PageTransition` and `ThemeToggle` are exported there too. Framer Motion powers
+page transitions and card hover, and both are disabled under
+`prefers-reduced-motion` or the accessibility menu toggle.
+
+In development, `/dev/components` renders every shared component in both themes.
+The route is stripped from the production bundle.
 
 ## API hardening
 

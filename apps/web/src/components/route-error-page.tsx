@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router-dom';
 
+import { Container } from '@/components/container';
 import { Button } from '@/components/ui/button';
 
 export function RouteErrorPage() {
@@ -18,7 +19,7 @@ export function RouteErrorPage() {
         : "La page n'a pas pu être chargée.";
 
   return (
-    <div className="container flex min-h-dvh max-w-2xl flex-col justify-center py-24">
+    <Container size="narrow" className="flex min-h-dvh flex-col justify-center py-24">
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Museum 2046</p>
       <h1 className="mt-4 text-4xl md:text-5xl">{title}</h1>
       <p className="mt-4 text-muted-foreground">{message}</p>
@@ -28,6 +29,6 @@ export function RouteErrorPage() {
           Retour au musée
         </Link>
       </Button>
-    </div>
+    </Container>
   );
 }
