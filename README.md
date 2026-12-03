@@ -9,7 +9,7 @@ Monorepo managed with **npm workspaces** (Node.js >= 20).
 ```
 apps/api          NestJS 10 + Prisma/PostgreSQL (port 3000, prefix /api)
 apps/vision       Python FastAPI + CLIP (port 8000, internal only) — later
-apps/web          React 18 + Vite (port 5173) — later
+apps/web          React 18 + Vite + Tailwind/shadcn (port 5173)
 packages/shared   Contract types + zod schemas (built to dist)
 packages/content  rooms/exhibits/tours JSON, seeded into PostgreSQL
 ```
@@ -78,6 +78,29 @@ Unknown slugs return 404 and every error has the shape
 
 `ExhibitsService` exposes `findAllForGuide()` (cached catalogue for P4) and
 `findBySlugs(slugs)` (ordered lookup for P7).
+
+## Web app
+
+`apps/web` is the React 18 + Vite client (Tailwind CSS + shadcn/ui). It uses the
+shared contract types and a typed API client.
+
+```bash
+npm run web:dev        # http://localhost:5173
+npm run web:build      # typecheck + production bundle
+npm run web:typecheck
+```
+
+Copy `apps/web/.env.example` to `apps/web/.env.local` and set `VITE_API_URL`
+(defaults to `http://localhost:3000/api`). The API CORS default already allows
+`http://localhost:5173`.
+
+Routes are lazy-loaded: `/`, `/timeline`, `/rooms/:slug`, `/exhibits/:slug`,
+`/tours`, `/tours/:slug`, `/search`, `/scan`, `/collection`, `/about` and `*`
+(404). TanStack Query hooks live in `apps/web/src/lib/hooks.ts`
+(`useRooms`, `useRoom`, `useExhibits`, `useExhibit`, `useTours`, `useTour`).
+
+Design tokens are declared in `apps/web/src/styles/tokens.css` and mapped in
+`apps/web/tailwind.config.ts` (direction: *Nocturne Vault*).
 
 ## API hardening
 
@@ -211,5 +234,6 @@ publishes the real content; see `packages/content/README.md` for the shape.
 | `ANTHROPIC_API_KEY`  | no       | AI guide; fallback answers when empty                |
 | `PORT`               | no       | API port (default `3000`)                            |
 | `NODE_ENV`           | no       | `development` \| `production` \| `test`              |
+| `VITE_API_URL`       | no       | Web app API base URL (default `http://localhost:3000/api`) |
 
 Secrets live only in `.env` and are never committed.
