@@ -26,8 +26,7 @@ export class ExhibitsController {
   @ApiQuery({
     name: 'era',
     required: false,
-    enum: ['PAST', 'FUTURE'],
-    example: 'FUTURE',
+    schema: { type: 'string', enum: ['PAST', 'FUTURE'], example: 'FUTURE' },
     description: 'Filter by era',
   })
   @ApiQuery({
