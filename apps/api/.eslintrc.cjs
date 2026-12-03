@@ -13,6 +13,14 @@ module.exports = {
     es2022: true,
   },
   ignorePatterns: ['dist', 'node_modules', '.eslintrc.cjs'],
+  overrides: [
+    {
+      files: ['test/**/*.ts'],
+      env: {
+        jest: true,
+      },
+    },
+  ],
   rules: {
     '@typescript-eslint/no-explicit-any': 'error',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
