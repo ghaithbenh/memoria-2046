@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Museum 2046 — Nocturne Vault design tokens
+   Single source of truth for colour, radius, shadow, spacing and type.
+   Values are HSL channels so Tailwind can compose alpha: hsl(var(--x) / 0.4)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Core surfaces ------------------------------------------------------ */
+  --background: 223 24% 6%; /* #0B0D12 obsidian hall */
+  --foreground: 41 30% 89%; /* #ECE7DC warm bone */
+  --card: 222 22% 9%; /* #12151C vault plinth */
+  --card-foreground: 41 30% 89%;
+  --popover: 222 24% 8%;
+  --popover-foreground: 41 30% 89%;
+
+  /* --- Brand -------------------------------------------------------------- */
+  --primary: 40 49% 57%; /* #C8A45D aged brass */
+  --primary-foreground: 223 24% 6%;
+  --accent: 228 100% 72%; /* #6E8BFF hologram blue */
+  --accent-foreground: 223 24% 6%;
+
+  /* --- Neutral ------------------------------------------------------------ */
+  --secondary: 222 20% 13%;
+  --secondary-foreground: 41 30% 89%;
+  --muted: 222 20% 13%; /* #1A1E27 shadowed stone */
+  --muted-foreground: 222 11% 64%; /* #9AA0AE */
+  --border: 221 17% 18%; /* #262B36 hairline */
+  --input: 221 17% 18%;
+  --ring: 228 100% 72%;
+  --destructive: 358 75% 59%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* --- Era semantics ------------------------------------------------------ */
+  --past: 27 44% 56%; /* #C08A5E sepia */
+  --past-foreground: 223 24% 6%;
+  --future: 228 100% 72%; /* #6E8BFF cold signal */
+  --future-foreground: 223 24% 6%;
+
+  /* --- Radius ------------------------------------------------------------- */
+  --radius: 1rem;
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* --- Shadows ------------------------------------------------------------ */
+  --shadow-card: 0 1px 0 0 hsl(0 0% 100% / 0.04) inset, 0 24px 48px -32px hsl(0 0% 0% / 0.9);
+  --shadow-vault: 0 32px 80px -32px hsl(0 0% 0% / 0.85), 0 2px 0 0 hsl(0 0% 100% / 0.03) inset;
+  --shadow-spotlight: 0 0 96px -24px hsl(var(--primary) / 0.28);
+  --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.25), 0 0 32px -8px hsl(var(--primary) / 0.35);
+
+  /* --- Spacing scale ------------------------------------------------------ */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* --- Typography --------------------------------------------------------- */
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease-vault: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+}
