@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 
 import { RootLayout } from '@/app/layout';
 import { RouteErrorPage } from '@/components/route-error-page';
@@ -22,6 +22,14 @@ function withSuspense(element: ReactNode) {
   return <Suspense fallback={<RouteFallback />}>{element}</Suspense>;
 }
 
+// Dev-only component gallery. The dynamic import lives behind import.meta.env.DEV,
+// so it is stripped from the production bundle instead of shipped as a dead chunk.
+const devRoutes: RouteObject[] = [];
+if (import.meta.env.DEV) {
+  const DevComponentsPage = lazy(() => import('@/pages/dev-components'));
+  devRoutes.push({ path: 'dev/components', element: withSuspense(<DevComponentsPage />) });
+}
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -38,6 +46,7 @@ export const router = createBrowserRouter([
       { path: 'scan', element: withSuspense(<ScanPage />) },
       { path: 'collection', element: withSuspense(<CollectionPage />) },
       { path: 'about', element: withSuspense(<AboutPage />) },
+      ...devRoutes,
       { path: '*', element: withSuspense(<NotFoundPage />) },
     ],
   },

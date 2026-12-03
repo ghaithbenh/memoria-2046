@@ -30,7 +30,7 @@
     background:
       radial-gradient(60rem 40rem at 15% -10%, hsl(var(--primary) / 0.1), transparent 60%),
       radial-gradient(50rem 36rem at 95% 0%, hsl(var(--accent) / 0.08), transparent 55%),
-      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(223 26% 4%) 100%);
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--atmosphere-bottom)) 100%);
   }
 
   h1,
@@ -72,7 +72,7 @@
   }
 
   .hairline {
-    @apply border border-white/5 bg-white/[0.02];
+    @apply border border-border/60 bg-foreground/5;
   }
 }
 

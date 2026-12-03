@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="fr" class="dark">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0D12" />
+    <meta name="theme-color" content="#FAF8F3" />
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('museum:theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          var theme = isDark ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Museum 2046 — le musée des accomplissements de l'humanité, de 2006 à 2046. Une visite nocturne entre mémoire et futur."

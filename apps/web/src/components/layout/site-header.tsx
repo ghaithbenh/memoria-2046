@@ -3,6 +3,7 @@ import * as React from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { Button } from '@/components/ui/button';
+import { Container } from '@/components/container';
 import {
   Sheet,
   SheetContent,
@@ -18,6 +19,7 @@ import {
   MemoryMeterSlot,
 } from '@/components/layout/header-slots';
 import { SiteLogo } from '@/components/layout/site-logo';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
@@ -79,7 +81,7 @@ function MobileNavigation() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-      <div className="container flex h-16 items-center gap-6">
+      <Container className="flex h-16 items-center gap-6">
         <SiteLogo />
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
@@ -99,10 +101,11 @@ export function SiteHeader() {
           <MemoryMeterSlot />
           <GuideButtonSlot />
           <CameraToggleSlot />
+          <ThemeToggle />
           <AccessibilityMenuSlot />
           <MobileNavigation />
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

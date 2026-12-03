@@ -1,9 +1,10 @@
+import { Container } from '@/components/container';
 import { Skeleton } from '@/components/ui/skeleton';
 
 /** Suspense fallback for lazy routes. Intentionally has no h1. */
 export function RouteFallback() {
   return (
-    <div className="container py-20 md:py-28" role="status" aria-live="polite">
+    <Container className="py-20 md:py-28" role="status" aria-live="polite">
       <span className="sr-only">Chargement de la page…</span>
       <Skeleton className="h-3 w-28" />
       <Skeleton className="mt-6 h-12 w-3/4 max-w-xl" />
@@ -13,6 +14,6 @@ export function RouteFallback() {
         <Skeleton className="h-40 rounded-lg" />
         <Skeleton className="h-40 rounded-lg" />
       </div>
-    </div>
+    </Container>
   );
 }
