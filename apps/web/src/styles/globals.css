@@ -76,6 +76,89 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Time-travel dial (landing hero). Pure CSS/SVG, frozen under reduced motion.
+   -------------------------------------------------------------------------- */
+@keyframes time-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes time-orbit-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes time-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes time-scan {
+  0% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+  18%,
+  82% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(90px);
+    opacity: 0;
+  }
+}
+
+@keyframes time-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.time-orbit,
+.time-orbit-reverse {
+  transform-box: view-box;
+  animation-duration: 44s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.time-orbit {
+  animation-name: time-orbit;
+}
+
+.time-orbit-reverse {
+  animation-name: time-orbit-reverse;
+  animation-duration: 30s;
+}
+
+.time-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: time-pulse 7s ease-in-out infinite;
+}
+
+.time-scan {
+  animation: time-scan 7s ease-in-out infinite;
+}
+
+.time-float {
+  animation: time-float 8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

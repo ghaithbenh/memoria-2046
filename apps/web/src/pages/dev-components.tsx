@@ -11,6 +11,7 @@ import { ExhibitCard } from '@/components/exhibit-card';
 import { PageHeader } from '@/components/page-header';
 import { RoomCard } from '@/components/room-card';
 import { Section } from '@/components/section';
+import { Seo } from '@/components/seo';
 import {
   ExhibitCardSkeleton,
   ExhibitDetailSkeleton,
@@ -232,23 +233,30 @@ function ThemePanel({ theme, children }: { theme: 'light' | 'dark'; children: Re
 /** Dev-only gallery: every shared component, side by side in both themes. */
 export default function DevComponentsPage() {
   return (
-    <Section spacing="lg">
-      <Container size="wide">
-        <PageHeader
-          eyebrow="Dev only"
-          title="Kit de composants"
-          lead="Chaque composant partagé est rendu côte à côte en thème clair et sombre. Cette route n'est disponible qu'en développement."
-        />
+    <>
+      <Seo
+        title="Kit de composants"
+        description="Galerie de développement des composants partagés du Museum 2046."
+        noindex
+      />
+      <Section spacing="lg">
+        <Container size="wide">
+          <PageHeader
+            eyebrow="Dev only"
+            title="Kit de composants"
+            lead="Chaque composant partagé est rendu côte à côte en thème clair et sombre. Cette route n'est disponible qu'en développement."
+          />
 
-        <div className="mt-10 grid items-start gap-6 xl:grid-cols-2">
-          <ThemePanel theme="light">
-            <ComponentShowcase />
-          </ThemePanel>
-          <ThemePanel theme="dark">
-            <ComponentShowcase />
-          </ThemePanel>
-        </div>
-      </Container>
-    </Section>
+          <div className="mt-10 grid items-start gap-6 xl:grid-cols-2">
+            <ThemePanel theme="light">
+              <ComponentShowcase />
+            </ThemePanel>
+            <ThemePanel theme="dark">
+              <ComponentShowcase />
+            </ThemePanel>
+          </div>
+        </Container>
+      </Section>
+    </>
   );
 }

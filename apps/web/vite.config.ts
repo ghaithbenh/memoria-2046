@@ -1,7 +1,9 @@
 import { fileURLToPath, URL } from 'node:url';
 
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, searchForWorkspaceRoot } from 'vite';
+
+const appRoot = fileURLToPath(new URL('.', import.meta.url));
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,6 +16,10 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // The landing page imports the canonical seed JSON from packages/content.
+    fs: {
+      allow: [searchForWorkspaceRoot(appRoot)],
+    },
   },
   preview: {
     port: 4173,

@@ -10,6 +10,8 @@ interface PageHeaderProps {
   actions?: ReactNode;
   /** Use "h2" when showcasing the header inside a page that already has an h1. */
   headingLevel?: 'h1' | 'h2';
+  /** Optional id for the heading, useful with aria-labelledby on a section. */
+  id?: string;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export function PageHeader({
   lead,
   actions,
   headingLevel: Heading = 'h1',
+  id,
   className,
 }: PageHeaderProps) {
   return (
@@ -27,7 +30,9 @@ export function PageHeader({
       {eyebrow ? (
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
       ) : null}
-      <Heading className="mt-4 text-4xl leading-[1.05] md:text-6xl">{title}</Heading>
+      <Heading id={id} className="mt-4 text-4xl leading-[1.05] md:text-6xl">
+        {title}
+      </Heading>
       {lead ? <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{lead}</p> : null}
       {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
     </header>
