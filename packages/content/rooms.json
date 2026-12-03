@@ -1,44 +1,44 @@
 [
   {
-    "slug": "connected",
-    "name": "Connected Lives",
-    "description": "The internet moves into our pockets, and the networks that tie us together reshape daily life.",
-    "color": "#2563eb",
-    "coverUrl": "/rooms/connected.webp"
-  },
-  {
-    "slug": "green",
-    "name": "A Greener Turn",
-    "description": "Climate science, clean energy and the long, unfinished work of repairing the planet.",
-    "color": "#15803d",
-    "coverUrl": "/rooms/green.webp"
-  },
-  {
     "slug": "health",
-    "name": "Healing and Longevity",
-    "description": "Vaccines, medicine and the quiet revolutions that help us live longer, healthier lives.",
-    "color": "#be123c",
-    "coverUrl": "/rooms/health.webp"
+    "name": "Health and Care",
+    "description": "Medicine is not only about curing disease; it is also about dignity, recovery and the people who care for us. This room follows the tools and ideas that helped humans live longer, safer lives.",
+    "color": "#7ee2b8",
+    "coverUrl": "/exhibits/room-health.webp"
   },
   {
-    "slug": "exploration",
-    "name": "Beyond the Horizon",
-    "description": "Telescopes, spacecraft and the human urge to see what lies past the next hill.",
-    "color": "#7c3aed",
-    "coverUrl": "/rooms/exploration.webp"
+    "slug": "climate-energy",
+    "name": "Climate and Energy",
+    "description": "The way we power the world shapes the air we breathe and the future we share. Here, promises, machines and ordinary choices meet.",
+    "color": "#ffd166",
+    "coverUrl": "/exhibits/room-climate-energy.webp"
   },
   {
-    "slug": "minds",
-    "name": "Machines and Minds",
-    "description": "Computing, artificial intelligence and the enduring question of what it means to think.",
-    "color": "#0f766e",
-    "coverUrl": "/rooms/minds.webp"
+    "slug": "space",
+    "name": "Space and Exploration",
+    "description": "Looking up has always been a way of asking who we are. This room gathers the images, samples and machines that carried our curiosity beyond Earth.",
+    "color": "#9ec5ff",
+    "coverUrl": "/exhibits/room-space.webp"
   },
   {
-    "slug": "culture",
-    "name": "Culture in Motion",
-    "description": "Music, stories and shared memory in a world that never stops moving.",
-    "color": "#c2410c",
-    "coverUrl": "/rooms/culture.webp"
+    "slug": "ai-computing",
+    "name": "Minds and Machines",
+    "description": "Computers began as calculators and became something closer to collaborators. This room explores the ideas that taught machines to handle language, memory and judgement.",
+    "color": "#c7a6ff",
+    "coverUrl": "/exhibits/room-ai-computing.webp"
+  },
+  {
+    "slug": "society-culture",
+    "name": "Society and Culture",
+    "description": "Technology changes how we meet, learn, create and remember. This room looks at the inventions that quietly rewrote everyday social life.",
+    "color": "#ff9ec4",
+    "coverUrl": "/exhibits/room-society-culture.webp"
+  },
+  {
+    "slug": "everyday-life",
+    "name": "Everyday Life",
+    "description": "Some of the most important inventions are the ones we stop noticing. This room celebrates the light, food and tools that shape an ordinary day.",
+    "color": "#f5a97f",
+    "coverUrl": "/exhibits/room-everyday-life.webp"
   }
 ]

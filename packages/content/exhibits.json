@@ -1,158 +1,206 @@
 [
   {
-    "slug": "iphone-2007",
-    "title": "The iPhone",
-    "year": 2007,
-    "summary": "A touchscreen phone that put the internet in everyone's pocket.",
-    "story": "When Apple unveiled the iPhone in January 2007, it combined a phone, a music player and a browser behind a sheet of glass. The multitouch screen replaced plastic keyboards with direct gestures, and app stores soon turned the device into a platform for millions of creators.",
-    "impact": "The smartphone became the most personal computer most people would ever own, changing how we communicate, shop, navigate and learn.",
-    "imageUrl": "/exhibits/iphone-2007.webp",
-    "imageAlt": "The original 2007 iPhone held in a hand",
-    "tags": ["smartphone", "mobile internet", "apple", "internet", "technology"],
-    "roomSlug": "connected"
+    "slug": "mrna-vaccines-2020",
+    "title": "A Message in a Vial",
+    "year": 2020,
+    "summary": "In December 2020, the United States authorized the emergency use of two mRNA vaccines against COVID-19. Each carried a short-lived message that helped the body recognize the virus.",
+    "story": "A vaccine vial fits between a nurse's finger and thumb. Inside this one was a message written in a material called messenger RNA, or mRNA. Cells use this kind of message every day to make proteins. The vaccine gave some cells instructions for making the spike protein found on the surface of the coronavirus. The immune system could then practice recognizing it. The cells broke down the message afterward. Getting a message that fragile from a laboratory into a person's arm had taken years of research. During the pandemic, volunteers joined trials to find out whether the vaccines protected people from getting sick. When nurses began giving the shots in December 2020, the little vials carried the results of both kinds of work.",
+    "impact": "People gained protection against COVID-19, and researchers saw that an mRNA vaccine could work outside the laboratory on a large scale.",
+    "imageUrl": "/exhibits/mrna-vaccines-2020.webp",
+    "imageAlt": "A gloved hand holds a small vaccine vial beside a syringe.",
+    "tags": [
+      "vaccines",
+      "medicine",
+      "immunity",
+      "health"
+    ],
+    "roomSlug": "health"
   },
   {
-    "slug": "spotify-2008",
-    "title": "Music Goes Streaming",
-    "year": 2008,
-    "summary": "Spotify launched in Stockholm and made the world's music available on demand.",
-    "story": "Spotify opened in Sweden in October 2008 with a simple promise: millions of songs, instantly, legally. Streaming replaced shelves of CDs and downloads with playlists, and gave listeners access to more music than any generation before them.",
-    "impact": "Listening became limitless and social, while artists and labels had to invent new ways to be paid.",
-    "imageUrl": "/exhibits/spotify-2008.webp",
-    "imageAlt": "A pair of headphones resting on a laptop showing a music playlist",
-    "tags": ["music", "streaming", "internet", "culture", "technology"],
-    "roomSlug": "culture"
-  },
-  {
-    "slug": "higgs-boson-2012",
-    "title": "The Higgs Boson",
-    "year": 2012,
-    "summary": "CERN announced the discovery of the particle that gives others mass.",
-    "story": "On 4 July 2012, the ATLAS and CMS experiments at the Large Hadron Collider reported a new particle consistent with the Higgs boson. Fifty years after it was predicted, the missing piece of the Standard Model was finally observed.",
-    "impact": "A triumph of international collaboration, it confirmed how fundamental particles acquire mass and inspired a generation of physicists.",
-    "imageUrl": "/exhibits/higgs-boson-2012.webp",
-    "imageAlt": "A collision event display from the Large Hadron Collider",
-    "tags": ["physics", "CERN", "discovery", "science"],
-    "roomSlug": "minds"
+    "slug": "longevity-medicine-2037",
+    "title": "The Chair by the Clinic Door",
+    "year": 2037,
+    "summary": "In this imagined 2037 clinic, a chair helps older people notice changes in how they move. Each person chooses a task they want to keep doing.",
+    "story": "A retired cook wants to stand long enough to roll out dough with his granddaughter. At the clinic he settles into a wooden chair, folds his arms and stands up again. A pad under the seat records the moment his weight lifts. Researchers already study how getting up from a chair can reveal changes in strength and balance. In this imagined clinic, the nurse can lay today's reading beside the cook's own earlier visits. She asks what has changed at home. It turns out his kitchen stool is so low that getting off it wears him out before he even starts cooking. They try a taller seat and agree to meet again. At his next visit he brings a photograph of two floury handprints on the kitchen table.",
+    "impact": "The chair gives a nurse and a patient a reason to talk about a change while there is still time to help.",
+    "imageUrl": "/exhibits/longevity-medicine-2037.webp",
+    "imageAlt": "A wooden chair with a thin seat pad stands beside a photograph of hands rolling dough.",
+    "tags": [
+      "aging",
+      "care",
+      "balance",
+      "movement"
+    ],
+    "roomSlug": "health"
   },
   {
     "slug": "paris-agreement-2015",
     "title": "The Paris Agreement",
     "year": 2015,
-    "summary": "Nearly 200 countries agreed to limit global warming together.",
-    "story": "Adopted in December 2015, the Paris Agreement set a shared goal of holding global warming well below two degrees Celsius. For the first time, almost every nation submitted its own climate plan and agreed to report on its progress.",
-    "impact": "It created a common language and a shared scoreboard for the climate fight, even as the hardest work remained ahead.",
+    "summary": "In Paris in 2015, countries adopted a treaty with a shared goal for limiting how much the planet warms.",
+    "story": "Look for the word Paris at the top of this agreement. The name marks the place where delegates adopted the treaty on 12 December 2015. The temperature in its pages means something different from the reading on a thermometer outside your window. It is an average for the whole planet, compared with the time before people burned fossil fuels on a large scale. Countries agreed to keep warming well below two degrees Celsius and to try to limit it to one and a half. Each country would draw up its own plan and put forward a stronger one every five years. That leaves room for different choices. In one place the work might begin at a coal power station. In another it might begin with the buses children take to school.",
+    "impact": "A shared goal and regular reports gave people a way to compare what their governments promised with what they did.",
     "imageUrl": "/exhibits/paris-agreement-2015.webp",
-    "imageAlt": "Delegates applauding at the Paris climate conference",
-    "tags": ["climate", "diplomacy", "energy", "science", "environment"],
-    "roomSlug": "green"
-  },
-  {
-    "slug": "mrna-vaccines-2020",
-    "title": "mRNA Vaccines",
-    "year": 2020,
-    "summary": "The first mRNA vaccines were authorized, compressing years of research into months.",
-    "story": "In December 2020, the first mRNA vaccines against COVID-19 received emergency authorization. Decades of work on messenger RNA became a flexible platform that could be redesigned quickly when a new threat appeared.",
-    "impact": "Vaccines moved from a decade-long craft to a rapid, programmable technology, opening the door to treatments for other diseases.",
-    "imageUrl": "/exhibits/mrna-vaccines-2020.webp",
-    "imageAlt": "A healthcare worker preparing an mRNA vaccine dose",
-    "tags": ["medicine", "vaccines", "biotech", "science", "health"],
-    "roomSlug": "health"
-  },
-  {
-    "slug": "webb-telescope-2021",
-    "title": "The James Webb Space Telescope",
-    "year": 2021,
-    "summary": "A gold-mirrored telescope launched to see the first light of the universe.",
-    "story": "On 25 December 2021, the James Webb Space Telescope left Earth for a point 1.5 million kilometres away. Its infrared eyes can see through dust and back in time, revealing the earliest galaxies and the atmospheres of distant worlds.",
-    "impact": "Webb turned the oldest light in the cosmos into images anyone can explore, and reshaped our picture of how galaxies form.",
-    "imageUrl": "/exhibits/webb-telescope-2021.webp",
-    "imageAlt": "The James Webb Space Telescope's golden mirror array against deep space",
-    "tags": ["space", "astronomy", "telescope", "science"],
-    "roomSlug": "exploration"
-  },
-  {
-    "slug": "chatgpt-2022",
-    "title": "Generative AI for Everyone",
-    "year": 2022,
-    "summary": "ChatGPT put a conversational AI in front of hundreds of millions of people.",
-    "story": "ChatGPT launched in November 2022 as a research preview. Within weeks, people were using it to draft letters, explain code and brainstorm ideas, and the public conversation about artificial intelligence changed overnight.",
-    "impact": "AI became a tool people could talk to, raising urgent questions about work, truth, creativity and responsibility.",
-    "imageUrl": "/exhibits/chatgpt-2022.webp",
-    "imageAlt": "A person typing a question into a conversational AI interface",
-    "tags": ["AI", "language", "internet", "technology", "science"],
-    "roomSlug": "minds"
-  },
-  {
-    "slug": "memory-companion-2033",
-    "title": "A Memory Companion",
-    "year": 2033,
-    "summary": "An imagined AI companion that gently helps people hold on to their memories.",
-    "story": "In this imagined 2033, small on-device assistants help people living with memory loss by resurfacing familiar songs, photos and family stories at the right moment. The person decides what is kept, and everything stays private and under their control.",
-    "impact": "Care becomes companionship rather than surveillance, giving families more good days together.",
-    "imageUrl": "/exhibits/memory-companion-2033.webp",
-    "imageAlt": "An older person smiling while looking at family photos on a small screen",
-    "tags": ["AI", "memory", "care", "technology", "health"],
-    "roomSlug": "minds"
-  },
-  {
-    "slug": "coral-reefs-2036",
-    "title": "Coral Reefs Reborn",
-    "year": 2036,
-    "summary": "Lab-grown heat-resistant corals help reefs come back to life.",
-    "story": "In this imagined 2036, marine biologists grow corals that tolerate warmer water and plant them across protected reefs. Local communities guard the nurseries, and fish populations begin to return within a few seasons.",
-    "impact": "A reminder that ecological repair is slow, local and deeply human work, not a single technological fix.",
-    "imageUrl": "/exhibits/coral-reefs-2036.webp",
-    "imageAlt": "Colourful coral grown in an underwater nursery",
-    "tags": ["ocean", "climate", "biodiversity", "science", "environment"],
-    "roomSlug": "green"
-  },
-  {
-    "slug": "longevity-medicine-2037",
-    "title": "Healthspan, Not Just Lifespan",
-    "year": 2037,
-    "summary": "Personalized medicine starts targeting the biology of ageing itself.",
-    "story": "In this imagined 2037, clinics combine genetic risk scores, wearable data and new drugs that slow cellular ageing. Prevention becomes continuous and personal, and the goal shifts from living longer to staying well for longer.",
-    "impact": "More years are lived in good health, easing the pressure on families and health systems alike.",
-    "imageUrl": "/exhibits/longevity-medicine-2037.webp",
-    "imageAlt": "A doctor reviewing a personalized health dashboard with a patient",
-    "tags": ["health", "ageing", "personalized medicine", "science", "technology"],
-    "roomSlug": "health"
+    "imageAlt": "Delegates applaud beneath the lights of the Paris climate conference hall.",
+    "tags": [
+      "climate",
+      "diplomacy",
+      "energy",
+      "warming"
+    ],
+    "roomSlug": "climate-energy"
   },
   {
     "slug": "fusion-on-the-grid-2039",
-    "title": "Fusion Reaches the Grid",
+    "title": "The Meter That Ran Forward",
     "year": 2039,
-    "summary": "The first commercial fusion plant delivers steady, clean electricity.",
-    "story": "In this imagined 2039, a fusion power plant begins feeding the grid day and night. Decades of public research and private engineering converge into a power source with no long-lived waste and fuel drawn from seawater.",
-    "impact": "Clean baseload energy reshapes the climate fight, though building enough plants remains a generational task.",
+    "summary": "In this imagined 2039 trial, a fusion power station sends a small supply of electricity to a town grid.",
+    "story": "The interesting part of this power station is a meter beside the exit. It counts the electricity the station sends to town after paying its own energy bill. Fusion releases energy when light atoms join. Scientists have already seen a tiny fuel target give off more energy than the laser light that reached it. Running a whole power station takes much more electricity than that. In our imagined trial, engineers manage to repeat the reaction often enough to keep water hot, make steam and turn a turbine. A second meter shows the electricity drawn by the equipment inside. On the afternoon shown here, the station finally sends out more than it takes in. The night shift has a fresh page ready to see whether the result holds.",
+    "impact": "A working trial would let towns measure how much steady power fusion could add alongside wind and sunshine.",
     "imageUrl": "/exhibits/fusion-on-the-grid-2039.webp",
-    "imageAlt": "The glowing interior of a tokamak fusion reactor",
-    "tags": ["energy", "fusion", "climate", "science", "technology", "environment"],
-    "roomSlug": "green"
+    "imageAlt": "A pair of electricity meters hangs beside a window overlooking a turbine hall.",
+    "tags": [
+      "fusion",
+      "electricity",
+      "heat",
+      "power"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
+    "slug": "black-hole-image-2019",
+    "title": "The Dark Center of M87",
+    "year": 2019,
+    "summary": "In 2019, astronomers released the first image of a black hole's shadow, surrounded by a bright ring in the galaxy M87.",
+    "story": "Hold your thumb and finger in a little circle. The shape in the picture is almost that simple, yet it took radio telescopes spread around the world to see it. In 2017, dishes in faraway places listened to the same patch of sky. Each recorded radio waves from hot material near the center of the galaxy M87. Later, scientists lined up the recordings and used computers to piece together an image. They tried different ways of building the picture to see which features kept appearing. In 2019 they shared the result. The orange on the page stands for the strength of radio waves our eyes cannot see. Inside the uneven ring lies a dark patch where the black hole bends and captures light.",
+    "impact": "Astronomers could measure the shadow and compare its size with what gravity predicts for a black hole.",
+    "imageUrl": "/exhibits/black-hole-image-2019.webp",
+    "imageAlt": "An uneven orange ring, brightest along its lower edge, surrounds a dark center.",
+    "tags": [
+      "space",
+      "gravity",
+      "astronomy",
+      "light"
+    ],
+    "roomSlug": "space"
   },
   {
     "slug": "mars-sample-2042",
-    "title": "Mars Comes Home",
+    "title": "A Piece of Mars Comes Inside",
     "year": 2042,
-    "summary": "A crewed mission brings the first Martian samples back to Earth.",
-    "story": "In this imagined 2042, astronauts return from Mars with carefully sealed rock and soil samples. Laboratories around the world queue up to study them, looking for signs of ancient life and clues about living off another planet.",
-    "impact": "Mars stops being a distant picture and becomes a place we have touched, studied and perhaps one day called home.",
+    "summary": "In this imagined 2042, a sealed tube of Martian rock reaches an Earth laboratory after a journey that began with a rover.",
+    "story": "The label on the tube tells you where to stand if you ever visit the exact spot this stone came from. That detail matters. A rock picked up loose on Earth can tell you about Mars, but a sample drilled by a rover also comes with pictures of the layers around it. The Perseverance rover has already packed pieces of Martian rock into sealed tubes. Imagine one arriving here in 2042. Inside a sealed work chamber, a scientist turns the tube with gloves built into the wall. A thin slice goes under a microscope to look for grains that formed in water. Much of the rock stays packed away. A child looking at this case today might grow up to ask a question that nobody in that lab has thought of yet.",
+    "impact": "A returned sample could show how water changed one particular place on Mars and leave material for future scientists to study.",
     "imageUrl": "/exhibits/mars-sample-2042.webp",
-    "imageAlt": "An astronaut on Mars placing a sample container into a return capsule",
-    "tags": ["space", "Mars", "science"],
-    "roomSlug": "exploration"
+    "imageAlt": "Thick gloves reach into a glass chamber holding a metal tube and a sliver of dark rock.",
+    "tags": [
+      "mars",
+      "geology",
+      "water",
+      "space"
+    ],
+    "roomSlug": "space"
+  },
+  {
+    "slug": "chatgpt-2022",
+    "title": "A Question with a Follow-Up",
+    "year": 2022,
+    "summary": "ChatGPT opened to the public as a research preview in November 2022. People could ask a question, read the reply and ask about it again in their own words.",
+    "story": "Suppose you ask a computer to explain why a piece of code fails. It answers, but you have never heard the word it uses. With ChatGPT you could ask what that word meant right there in the same conversation. When the research preview opened in November 2022, that small exchange was something people could try for themselves. The model had learned patterns in text, and human trainers had helped shape its replies by writing examples and comparing possible answers. A reply could sound equally sure about a true fact and a made-up one. Code offered a handy way to catch the difference. A reader could run a suggested change, see what happened and bring the result back to the conversation.",
+    "impact": "People could try a language model without learning special commands. They also had to decide how to check the answers it gave them.",
+    "imageUrl": "/exhibits/chatgpt-2022.webp",
+    "imageAlt": "A laptop screen shows a short piece of code and a follow-up question in a chat window.",
+    "tags": [
+      "language",
+      "computing",
+      "code",
+      "conversation"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
+    "slug": "memory-companion-2033",
+    "title": "The Button for Remembering",
+    "year": 2033,
+    "summary": "In an imagined 2033, a pocket memory aid finds a photograph or a familiar voice when its owner asks.",
+    "story": "The green button on this little box has a dent where a thumb fits. Press it and ask for the afternoon you painted the gate. The box looks through pictures and voice notes you chose to keep. Up comes a photograph of blue paint on a dog's tail, followed by a recording of your sister laughing. Researchers have studied how seeing pictures of earlier events can help people recall them. In this imagined device, a small computer finds likely matches while the collection stays in its owner's home. Sometimes it brings up the wrong dog. You can turn a dial to the next picture, add a name in your own voice or close the lid. The box waits until you want to look again.",
+    "impact": "A familiar picture could help someone begin a conversation on their own terms and choose which memories to share.",
+    "imageUrl": "/exhibits/memory-companion-2033.webp",
+    "imageAlt": "A hand rests on a green button beside a small screen showing a dog with a blue-tipped tail.",
+    "tags": [
+      "memory",
+      "computing",
+      "privacy",
+      "photographs"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
+    "slug": "spotify-2008",
+    "title": "Pass Me That Song",
+    "year": 2008,
+    "summary": "Spotify launched in Europe in 2008 and let listeners choose songs to stream over the internet.",
+    "story": "Imagine a friend writes the title of a song on your hand on the way home from school. At home, you type the words into a search box and press play. When Spotify launched in 2008, listeners in its first European markets could use a computer to do just that for songs in its catalog. Streaming means the sound arrives in small pieces while you listen. You can hear the opening notes while the rest of the song is still on its way. A playlist keeps the tracks you pick in order, much as someone might choose the songs for a homemade tape. The difference shows up when you change your mind. You can slide the last song into first place and hear how the whole collection sounds with a different beginning.",
+    "impact": "Streaming gave listeners another way to discover and share music and gave musicians a new route to an audience.",
+    "imageUrl": "/exhibits/spotify-2008.webp",
+    "imageAlt": "Headphones lie across a laptop keyboard beneath a list of song titles.",
+    "tags": [
+      "music",
+      "streaming",
+      "listening",
+      "culture"
+    ],
+    "roomSlug": "society-culture"
   },
   {
     "slug": "planetary-library-2044",
-    "title": "The Planetary Library",
+    "title": "A Library That Knows the River",
     "year": 2044,
-    "summary": "An open, offline-capable archive of human knowledge and memory.",
-    "story": "In this imagined 2044, the Planetary Library holds books, research, music, oral histories and everyday memories in hundreds of languages. Small solar-powered terminals keep it available in places without reliable internet, and communities curate their own collections.",
-    "impact": "Memory becomes a shared public good, protected from decay, disaster and forgetting.",
+    "summary": "In this imagined 2044, village libraries trade recordings while each storyteller decides who may hear them.",
+    "story": "Put on the headphones and you can hear a boatbuilder naming the bends in the river. On a printed map the bends have no names at all. In this imagined village library, a recording can carry words that would otherwise have no place on the map. The idea grows from community archives that already let people set rules about who may open a collection. Here the boatbuilder makes the river names public and keeps a song he sings for his family on a separate shelf. A small computer in the library serves nearby readers even when the internet is down. When a connection returns, another village can ask for a copy of the river map. Its own boatbuilders may know different names for the very same bend.",
+    "impact": "The libraries could preserve local knowledge in the voices of the people who know it and let several versions of a story sit side by side.",
     "imageUrl": "/exhibits/planetary-library-2044.webp",
-    "imageAlt": "People reading together at a solar-powered community archive terminal",
-    "tags": ["knowledge", "memory", "culture", "technology"],
-    "roomSlug": "culture"
+    "imageAlt": "A hand-drawn river map lies beside headphones and a shelf of labeled recordings.",
+    "tags": [
+      "archives",
+      "language",
+      "rivers",
+      "memory"
+    ],
+    "roomSlug": "society-culture"
+  },
+  {
+    "slug": "iphone-2007",
+    "title": "A Map Under Your Fingers",
+    "year": 2007,
+    "summary": "Apple introduced the iPhone in January 2007, putting a phone, a music player and a web browser behind the same touch screen.",
+    "story": "Find the round button below the screen. Now look for the keys you would press to spell your name. On this phone they appear only when you need them. That freed the same patch of glass to show a whole photograph, a list of songs or a street map. When Apple introduced the iPhone in 2007, it showed how fingers could do several jobs on one small surface. You could tap a friend's name to call, slide a finger to move down a list and spread two fingers apart to make a picture bigger. Imagine trying to show a friend where to meet you. You could open a map, find the corner and move in close enough for both of you to read the street names.",
+    "impact": "Gestures like tapping and pinching became familiar ways to use a pocket computer, even for people who had never held a mouse.",
+    "imageUrl": "/exhibits/iphone-2007.webp",
+    "imageAlt": "Two fingertips rest on a street map above the round button of an early iPhone.",
+    "tags": [
+      "phone",
+      "maps",
+      "design",
+      "touch"
+    ],
+    "roomSlug": "everyday-life"
+  },
+  {
+    "slug": "sunset-stove-2034",
+    "title": "Supper After Sunset",
+    "year": 2034,
+    "summary": "An imagined neighborhood kitchen in 2034 saves heat from the afternoon sun so a pot can keep cooking after dark.",
+    "story": "By the time the cook adds the lentils, the shadow of the kitchen roof stretches across the yard. The sun did its share of the cooking earlier. In this imagined stove, a rooftop collector warms a sealed block of material tucked inside an insulated box. As the material melts, it takes in heat. As it turns solid again, it gives that heat back to the base of the pot. Researchers already study this change between solid and liquid as a way to store warmth. The cook checks a dial before choosing what to make. A long sunny afternoon leaves enough heat for a thick stew. On a cloudy day there may be just enough to warm the flatbread while the soup cooks on another burner.",
+    "impact": "Stored heat could let families use solar energy to cook at the hour they usually eat together.",
+    "imageUrl": "/exhibits/sunset-stove-2034.webp",
+    "imageAlt": "Steam rises from a pot beside a heat gauge as evening light falls across a kitchen window.",
+    "tags": [
+      "cooking",
+      "solar",
+      "storage",
+      "heat"
+    ],
+    "roomSlug": "everyday-life"
   }
 ]
