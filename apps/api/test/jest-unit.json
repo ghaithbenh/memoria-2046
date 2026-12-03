@@ -1,0 +1,11 @@
+{
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/test/unit/**/*.spec.ts"],
+  "transform": {
+    "^.+\\.ts$": ["ts-jest", { "tsconfig": "<rootDir>/tsconfig.test.json" }]
+  },
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "collectCoverageFrom": ["src/common/mappers/**/*.ts"],
+  "clearMocks": true
+}

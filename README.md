@@ -79,6 +79,28 @@ Unknown slugs return 404 and every error has the shape
 `ExhibitsService` exposes `findAllForGuide()` (cached catalogue for P4) and
 `findBySlugs(slugs)` (ordered lookup for P7).
 
+## Tests
+
+```bash
+npm run api:test:unit          # fast mapper tests, no database
+npm run api:test:e2e           # migrate + seed a test DB, then e2e
+npm run api:test               # unit, then e2e
+```
+
+E2E tests read the same `packages/content/*.json` files as the seed, so they
+keep working when P2 replaces the placeholder content.
+
+The e2e command refuses to run unless the database name contains `test`
+(for example `museum2046_test`), then applies migrations and runs the seed
+against it. If `DATABASE_URL` is not set, it defaults to:
+
+```text
+postgresql://postgres:postgres@localhost:5432/museum2046_test?schema=public
+```
+
+CI (`.github/workflows/ci.yml`) starts a PostgreSQL 16 service container and
+runs lint, build, unit tests and e2e tests on every push and pull request.
+
 ## Database migrations
 
 Run these from the repo root. Prefix with `-w @museum/api` so npm executes them
