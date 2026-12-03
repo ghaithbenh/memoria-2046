@@ -1,0 +1,77 @@
+// Museum 2046 — Prisma schema
+// Models mirror the shared contract in packages/shared/src/index.ts.
+// Run `npm run db:generate` after editing this file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// PAST = year <= 2026, FUTURE = year >= 2027 (see contract Era).
+enum Era {
+  PAST
+  FUTURE
+}
+
+model Room {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String
+  color       String
+  coverUrl    String
+  exhibits    Exhibit[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Exhibit {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  title     String
+  year      Int
+  era       Era
+  summary   String
+  story     String
+  impact    String
+  imageUrl  String
+  imageAlt  String
+  tags      String[]
+  roomId    String
+  room      Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  tourStops TourStop[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([year])
+  @@index([roomId])
+}
+
+model Tour {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  description String
+  durationMin Int
+  stops       TourStop[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model TourStop {
+  id        String  @id @default(cuid())
+  order     Int
+  narration String
+  tourId    String
+  exhibitId String
+  tour      Tour    @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  exhibit   Exhibit @relation(fields: [exhibitId], references: [id], onDelete: Cascade)
+
+  // A tour cannot have two stops at the same position.
+  @@unique([tourId, order])
+  @@index([exhibitId])
+}
