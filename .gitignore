@@ -19,6 +19,9 @@ npm-debug.log*
 # Tests / coverage
 coverage/
 
+# Local docs / private instructions (not part of the app)
+doc/
+
 # Editors / OS
 .DS_Store
 Thumbs.db
