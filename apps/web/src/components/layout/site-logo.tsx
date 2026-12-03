@@ -9,7 +9,7 @@ export function SiteLogo({ onNavigate }: SiteLogoProps) {
     <Link
       to="/"
       onClick={onNavigate}
-      className="group flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <span
         aria-hidden="true"
@@ -18,8 +18,8 @@ export function SiteLogo({ onNavigate }: SiteLogoProps) {
         M
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-lg tracking-tight">Museum 2046</span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="whitespace-nowrap font-display text-lg tracking-tight">Museum 2046</span>
+        <span className="mt-1 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           Mémoire &amp; futur
         </span>
       </span>

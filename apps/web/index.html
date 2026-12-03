@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FAF8F3" />
+    <meta name="application-name" content="Museum 2046" />
+    <meta name="apple-mobile-web-app-title" content="Museum 2046" />
+    <meta name="msapplication-TileColor" content="#0B0D12" />
     <script>
       (function () {
         try {
@@ -20,10 +24,11 @@
         }
       })();
     </script>
-    <meta
-      name="description"
-      content="Museum 2046 — le musée des accomplissements de l'humanité, de 2006 à 2046. Une visite nocturne entre mémoire et futur."
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,6 +39,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; text-align: center">
+        Museum 2046 a besoin de JavaScript pour ouvrir ses salles. Activez-le puis rechargez la
+        page.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

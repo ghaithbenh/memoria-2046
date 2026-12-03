@@ -54,7 +54,7 @@ export function MemoryMeterSlot() {
       className="hidden items-center gap-2 rounded-full border border-border/70 bg-background/40 px-3 py-1.5 md:flex"
     >
       <Brain className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+      <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground 2xl:inline">
         Mémoire
       </span>
       <span className="h-1.5 w-16 overflow-hidden rounded-full bg-muted" aria-hidden="true">
@@ -75,6 +75,7 @@ export function GuideButtonSlot() {
           size="icon"
           data-slot="guide-button"
           aria-label="Ouvrir le guide (bientôt disponible)"
+          className="hidden sm:inline-flex"
           onClick={() =>
             toast('Guide IA', {
               description: 'Le guide conversationnel arrive avec la prochaine étape.',
@@ -103,6 +104,7 @@ export function CameraToggleSlot() {
           data-slot="camera-toggle"
           aria-label="Reconnaissance visuelle"
           aria-pressed={active}
+          className="hidden sm:inline-flex"
           onClick={() => {
             setActive((value) => !value);
             if (!active) {

@@ -59,15 +59,15 @@ npm run api:dev
 All routes return the shared contract types (`packages/shared`) and are cached
 for 60 seconds.
 
-| Route                          | Returns                                                     |
-| ------------------------------ | ----------------------------------------------------------- |
-| `GET /api/rooms`               | `Room[]`, sorted by name                                    |
-| `GET /api/rooms/:slug`         | `Room & { exhibits: Exhibit[] }`, exhibits sorted by year   |
-| `GET /api/exhibits`            | `Exhibit[]`, sorted by year; filters below                  |
-| `GET /api/exhibits/:slug`      | `ExhibitDetail` (room + up to 4 related exhibits)           |
-| `GET /api/tours`               | `Tour[]`, sorted by title                                   |
-| `GET /api/tours/:slug`         | `TourDetail` with stops in order                            |
-| `GET /api/health`              | Terminus health check                                       |
+| Route                     | Returns                                                   |
+| ------------------------- | --------------------------------------------------------- |
+| `GET /api/rooms`          | `Room[]`, sorted by name                                  |
+| `GET /api/rooms/:slug`    | `Room & { exhibits: Exhibit[] }`, exhibits sorted by year |
+| `GET /api/exhibits`       | `Exhibit[]`, sorted by year; filters below                |
+| `GET /api/exhibits/:slug` | `ExhibitDetail` (room + up to 4 related exhibits)         |
+| `GET /api/tours`          | `Tour[]`, sorted by title                                 |
+| `GET /api/tours/:slug`    | `TourDetail` with stops in order                          |
+| `GET /api/health`         | Terminus health check                                     |
 
 `GET /api/exhibits` query parameters: `room` (slug), `era` (`PAST`/`FUTURE`),
 `from`/`to` (integers 2006–2046), `q` (max 100 chars; searches title, summary
@@ -91,7 +91,9 @@ npm run web:typecheck
 ```
 
 Copy `apps/web/.env.example` to `apps/web/.env.local` and set `VITE_API_URL`
-(defaults to `http://localhost:3000/api`). The API CORS default already allows
+(defaults to `http://localhost:3000/api`). Set `VITE_SITE_URL` to the public
+origin in production (canonical and social URLs); leave it empty locally to use
+the current origin. The API CORS default already allows
 `http://localhost:5173`.
 
 Routes are lazy-loaded: `/`, `/timeline`, `/rooms/:slug`, `/exhibits/:slug`,
@@ -100,7 +102,7 @@ Routes are lazy-loaded: `/`, `/timeline`, `/rooms/:slug`, `/exhibits/:slug`,
 (`useRooms`, `useRoom`, `useExhibits`, `useExhibit`, `useTours`, `useTour`).
 
 Design tokens are declared in `apps/web/src/styles/tokens.css` and mapped in
-`apps/web/tailwind.config.ts` (direction: *Nocturne Vault*). Light values live
+`apps/web/tailwind.config.ts` (direction: _Nocturne Vault_). Light values live
 on `:root`, dark values on `.dark`; the header toggle defaults to the system
 setting, persists in `localStorage` (`museum:theme`) and is applied by an inline
 script before first paint to avoid a flash.
@@ -130,17 +132,41 @@ page transitions and card hover, and both are disabled under
 In development, `/dev/components` renders every shared component in both themes.
 The route is stripped from the production bundle.
 
+### Landing, About and SEO
+
+The landing page (`/`) is editorial and reads the canonical seed JSON from
+`packages/content` at build time through `src/lib/catalog.ts`, so it renders
+instantly and still works while the API is offline. It includes the full-height
+hero and its animated time-travel dial, the six rooms, three featured exhibits
+and the "how to visit" strip. `/about` covers the concept, the seven roles in
+`src/data/team.ts`, the stack, `credits.json` and the accessibility statement.
+Unknown routes render the 404 room with links back to the collection.
+
+Every page mounts the shared `<Seo>` component (`src/components/seo.tsx`) with
+its own title, description, canonical URL, Open Graph/Twitter tags and robots
+directive; the 404 and the component gallery are `noindex`. Set
+`VITE_SITE_URL` to the public origin in production so canonical and social URLs
+are absolute. The 1200×630 card lives at `public/og/museum-2046.png`; the
+favicons, web manifest and `robots.txt` sit next to it in `public/`. Regenerate
+the PNG set after changing the artwork:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File apps/web/scripts/generate-brand-assets.ps1
+```
+
+Lighthouse reports 100 for SEO and Best Practices on the landing page.
+
 ## API hardening
 
 - **Request logs** — one line per request (`method path status duration size
-  request=<id>`). Query strings, headers, cookies and bodies (including
+request=<id>`). Query strings, headers, cookies and bodies (including
   uploads) are never logged, so secrets and image bytes stay out of the logs.
   Every response carries `X-Request-Id`.
 - **Compression** — gzip/brotli when the client asks for it. Server-Sent Events
   (`text/event-stream`, used by the streaming guide) are excluded so tokens are
   never buffered.
 - **Caching** — successful GETs send `Cache-Control: public, max-age=60,
-  stale-while-revalidate=30` and a strong `ETag`, so conditional requests get a
+stale-while-revalidate=30` and a strong `ETag`, so conditional requests get a
   `304`. `/api/health`, errors and non-GET requests are `no-store`.
 - **Body limits** — JSON/form bodies up to 1 MB, a hard 9 MB ceiling before any
   parser runs, and `VISION_UPLOAD_LIMITS` (8 MB, one file) for the future
@@ -253,15 +279,16 @@ publishes the real content; see `packages/content/README.md` for the shape.
 
 ## Environment variables
 
-| Variable             | Required | Purpose                                              |
-| -------------------- | -------- | ---------------------------------------------------- |
-| `DATABASE_URL`       | yes      | PostgreSQL connection string used by Prisma          |
-| `VISION_URL`         | yes      | Internal vision service base URL                     |
-| `VISION_INTERNAL_KEY`| yes      | Shared secret between API and vision service         |
-| `CORS_ORIGIN`        | yes      | Allowed browser origins (comma-separated, `*` = all) |
-| `ANTHROPIC_API_KEY`  | no       | AI guide; fallback answers when empty                |
-| `PORT`               | no       | API port (default `3000`)                            |
-| `NODE_ENV`           | no       | `development` \| `production` \| `test`              |
-| `VITE_API_URL`       | no       | Web app API base URL (default `http://localhost:3000/api`) |
+| Variable              | Required | Purpose                                                                          |
+| --------------------- | -------- | -------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | yes      | PostgreSQL connection string used by Prisma                                      |
+| `VISION_URL`          | yes      | Internal vision service base URL                                                 |
+| `VISION_INTERNAL_KEY` | yes      | Shared secret between API and vision service                                     |
+| `CORS_ORIGIN`         | yes      | Allowed browser origins (comma-separated, `*` = all)                             |
+| `ANTHROPIC_API_KEY`   | no       | AI guide; fallback answers when empty                                            |
+| `PORT`                | no       | API port (default `3000`)                                                        |
+| `NODE_ENV`            | no       | `development` \| `production` \| `test`                                          |
+| `VITE_API_URL`        | no       | Web app API base URL (default `http://localhost:3000/api`)                       |
+| `VITE_SITE_URL`       | no       | Public web origin for canonical and Open Graph URLs (defaults to current origin) |
 
 Secrets live only in `.env` and are never committed.
