@@ -54,6 +54,31 @@ npm run api:dev
 - Health: http://localhost:3000/api/health
 - Swagger: http://localhost:3000/api/docs
 
+## Read API
+
+All routes return the shared contract types (`packages/shared`) and are cached
+for 60 seconds.
+
+| Route                          | Returns                                                     |
+| ------------------------------ | ----------------------------------------------------------- |
+| `GET /api/rooms`               | `Room[]`, sorted by name                                    |
+| `GET /api/rooms/:slug`         | `Room & { exhibits: Exhibit[] }`, exhibits sorted by year   |
+| `GET /api/exhibits`            | `Exhibit[]`, sorted by year; filters below                  |
+| `GET /api/exhibits/:slug`      | `ExhibitDetail` (room + up to 4 related exhibits)           |
+| `GET /api/tours`               | `Tour[]`, sorted by title                                   |
+| `GET /api/tours/:slug`         | `TourDetail` with stops in order                            |
+| `GET /api/health`              | Terminus health check                                       |
+
+`GET /api/exhibits` query parameters: `room` (slug), `era` (`PAST`/`FUTURE`),
+`from`/`to` (integers 2006–2046), `q` (max 100 chars; searches title, summary
+and tags, case-insensitive).
+
+Unknown slugs return 404 and every error has the shape
+`{ statusCode: number, message: string }`.
+
+`ExhibitsService` exposes `findAllForGuide()` (cached catalogue for P4) and
+`findBySlugs(slugs)` (ordered lookup for P7).
+
 ## Database migrations
 
 Run these from the repo root. Prefix with `-w @museum/api` so npm executes them

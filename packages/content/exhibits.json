@@ -8,7 +8,7 @@
     "impact": "The smartphone became the most personal computer most people would ever own, changing how we communicate, shop, navigate and learn.",
     "imageUrl": "/exhibits/iphone-2007.webp",
     "imageAlt": "The original 2007 iPhone held in a hand",
-    "tags": ["smartphone", "mobile internet", "apple"],
+    "tags": ["smartphone", "mobile internet", "apple", "internet", "technology"],
     "roomSlug": "connected"
   },
   {
@@ -20,7 +20,7 @@
     "impact": "Listening became limitless and social, while artists and labels had to invent new ways to be paid.",
     "imageUrl": "/exhibits/spotify-2008.webp",
     "imageAlt": "A pair of headphones resting on a laptop showing a music playlist",
-    "tags": ["music", "streaming", "internet"],
+    "tags": ["music", "streaming", "internet", "culture", "technology"],
     "roomSlug": "culture"
   },
   {
@@ -32,7 +32,7 @@
     "impact": "A triumph of international collaboration, it confirmed how fundamental particles acquire mass and inspired a generation of physicists.",
     "imageUrl": "/exhibits/higgs-boson-2012.webp",
     "imageAlt": "A collision event display from the Large Hadron Collider",
-    "tags": ["physics", "CERN", "discovery"],
+    "tags": ["physics", "CERN", "discovery", "science"],
     "roomSlug": "minds"
   },
   {
@@ -44,7 +44,7 @@
     "impact": "It created a common language and a shared scoreboard for the climate fight, even as the hardest work remained ahead.",
     "imageUrl": "/exhibits/paris-agreement-2015.webp",
     "imageAlt": "Delegates applauding at the Paris climate conference",
-    "tags": ["climate", "diplomacy", "energy"],
+    "tags": ["climate", "diplomacy", "energy", "science", "environment"],
     "roomSlug": "green"
   },
   {
@@ -56,7 +56,7 @@
     "impact": "Vaccines moved from a decade-long craft to a rapid, programmable technology, opening the door to treatments for other diseases.",
     "imageUrl": "/exhibits/mrna-vaccines-2020.webp",
     "imageAlt": "A healthcare worker preparing an mRNA vaccine dose",
-    "tags": ["medicine", "vaccines", "biotech"],
+    "tags": ["medicine", "vaccines", "biotech", "science", "health"],
     "roomSlug": "health"
   },
   {
@@ -68,7 +68,7 @@
     "impact": "Webb turned the oldest light in the cosmos into images anyone can explore, and reshaped our picture of how galaxies form.",
     "imageUrl": "/exhibits/webb-telescope-2021.webp",
     "imageAlt": "The James Webb Space Telescope's golden mirror array against deep space",
-    "tags": ["space", "astronomy", "telescope"],
+    "tags": ["space", "astronomy", "telescope", "science"],
     "roomSlug": "exploration"
   },
   {
@@ -80,7 +80,7 @@
     "impact": "AI became a tool people could talk to, raising urgent questions about work, truth, creativity and responsibility.",
     "imageUrl": "/exhibits/chatgpt-2022.webp",
     "imageAlt": "A person typing a question into a conversational AI interface",
-    "tags": ["AI", "language", "internet"],
+    "tags": ["AI", "language", "internet", "technology", "science"],
     "roomSlug": "minds"
   },
   {
@@ -92,7 +92,7 @@
     "impact": "Care becomes companionship rather than surveillance, giving families more good days together.",
     "imageUrl": "/exhibits/memory-companion-2033.webp",
     "imageAlt": "An older person smiling while looking at family photos on a small screen",
-    "tags": ["AI", "memory", "care"],
+    "tags": ["AI", "memory", "care", "technology", "health"],
     "roomSlug": "minds"
   },
   {
@@ -104,7 +104,7 @@
     "impact": "A reminder that ecological repair is slow, local and deeply human work, not a single technological fix.",
     "imageUrl": "/exhibits/coral-reefs-2036.webp",
     "imageAlt": "Colourful coral grown in an underwater nursery",
-    "tags": ["ocean", "climate", "biodiversity"],
+    "tags": ["ocean", "climate", "biodiversity", "science", "environment"],
     "roomSlug": "green"
   },
   {
@@ -116,7 +116,7 @@
     "impact": "More years are lived in good health, easing the pressure on families and health systems alike.",
     "imageUrl": "/exhibits/longevity-medicine-2037.webp",
     "imageAlt": "A doctor reviewing a personalized health dashboard with a patient",
-    "tags": ["health", "ageing", "personalized medicine"],
+    "tags": ["health", "ageing", "personalized medicine", "science", "technology"],
     "roomSlug": "health"
   },
   {
@@ -128,7 +128,7 @@
     "impact": "Clean baseload energy reshapes the climate fight, though building enough plants remains a generational task.",
     "imageUrl": "/exhibits/fusion-on-the-grid-2039.webp",
     "imageAlt": "The glowing interior of a tokamak fusion reactor",
-    "tags": ["energy", "fusion", "climate"],
+    "tags": ["energy", "fusion", "climate", "science", "technology", "environment"],
     "roomSlug": "green"
   },
   {
@@ -152,7 +152,7 @@
     "impact": "Memory becomes a shared public good, protected from decay, disaster and forgetting.",
     "imageUrl": "/exhibits/planetary-library-2044.webp",
     "imageAlt": "People reading together at a solar-powered community archive terminal",
-    "tags": ["knowledge", "memory", "culture"],
+    "tags": ["knowledge", "memory", "culture", "technology"],
     "roomSlug": "culture"
   }
 ]
