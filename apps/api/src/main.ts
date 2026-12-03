@@ -5,7 +5,8 @@ import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  // Body parsers are registered by configureApp with our own size limits.
+  const app = await NestFactory.create(AppModule, { bodyParser: false });
   configureApp(app);
 
   app.enableShutdownHooks();

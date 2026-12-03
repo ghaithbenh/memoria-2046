@@ -6,7 +6,8 @@ import { configureApp } from '../../src/app.setup';
 /** Boot the real AppModule with the same HTTP setup as main.ts. */
 export async function createTestApp(): Promise<INestApplication> {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app = moduleRef.createNestApplication();
+  // configureApp registers the parsers with production limits.
+  const app = moduleRef.createNestApplication({ bodyParser: false });
 
   configureApp(app);
   await app.init();

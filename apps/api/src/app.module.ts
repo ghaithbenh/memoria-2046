@@ -5,6 +5,7 @@ import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { validateEnvironment } from './config/env.validation';
+import { throttlerOptions } from './config/rate-limit';
 import { ExhibitsModule } from './exhibits/exhibits.module';
 import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -22,8 +23,8 @@ import { ToursModule } from './tours/tours.module';
     }),
     // In-memory HTTP cache: GET responses stay fresh for 60 seconds.
     CacheModule.register({ isGlobal: true, ttl: 60_000 }),
-    // 100 requests per minute per IP, applied to every route.
-    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
+    // Per-route limits: guide 10/min, vision 20/min, everything else 100/min.
+    ThrottlerModule.forRoot([...throttlerOptions]),
     PrismaModule,
     HealthModule,
     RoomsModule,

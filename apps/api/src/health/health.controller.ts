@@ -23,7 +23,7 @@ export class HealthController {
 
   @Get()
   @HealthCheck()
-  @ApiOperation({ summary: 'Health check: database ping + external service placeholders' })
+  @ApiOperation({ summary: 'Health check: database, vision and the AI guide' })
   check(): Promise<HealthCheckResult> {
     return this.health.check([
       () => this.prismaHealth.pingCheck('database', this.prisma),

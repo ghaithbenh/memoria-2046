@@ -5,7 +5,7 @@ import { createTestApp } from '../helpers/create-test-app';
 
 interface HealthBody {
   status: string;
-  info: Record<string, { status: string }>;
+  info: Record<string, { status: string; mode?: string }>;
 }
 
 interface SwaggerBody {
@@ -42,6 +42,14 @@ describe('Health, Swagger and error handling (e2e)', () => {
     expect(body.info.database.status).toBe('up');
     expect(body.info.vision.status).toBe('up');
     expect(body.info.llm.status).toBe('up');
+    // External services degrade to fallbacks instead of failing the demo.
+    expect(['live', 'fallback']).toContain(body.info.vision.mode);
+    expect(body.info.llm.mode).toBe('fallback');
+  });
+
+  it('GET /api/health is never cached', async () => {
+    const response = await request(app.getHttpServer()).get('/api/health').expect(200);
+    expect(response.headers['cache-control']).toBe('no-store');
   });
 
   it('Swagger JSON exposes every public route', async () => {
