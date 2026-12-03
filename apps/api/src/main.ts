@@ -53,7 +53,10 @@ async function bootstrap(): Promise<void> {
     .setTitle('Museum 2046 API')
     .setDescription('REST API for the Museum 2046 experience (La Nuit de l’Info 2026).')
     .setVersion('1.0')
-    .addTag('health')
+    .addTag('health', 'Service and dependency checks')
+    .addTag('rooms', 'Themed rooms and their exhibits')
+    .addTag('exhibits', 'Search the collection and read exhibit stories')
+    .addTag('tours', 'Guided tours and their ordered stops')
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
