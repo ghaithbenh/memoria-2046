@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "connected",
+    "name": "Connected Lives",
+    "description": "The internet moves into our pockets, and the networks that tie us together reshape daily life.",
+    "color": "#2563eb",
+    "coverUrl": "/rooms/connected.webp"
+  },
+  {
+    "slug": "green",
+    "name": "A Greener Turn",
+    "description": "Climate science, clean energy and the long, unfinished work of repairing the planet.",
+    "color": "#15803d",
+    "coverUrl": "/rooms/green.webp"
+  },
+  {
+    "slug": "health",
+    "name": "Healing and Longevity",
+    "description": "Vaccines, medicine and the quiet revolutions that help us live longer, healthier lives.",
+    "color": "#be123c",
+    "coverUrl": "/rooms/health.webp"
+  },
+  {
+    "slug": "exploration",
+    "name": "Beyond the Horizon",
+    "description": "Telescopes, spacecraft and the human urge to see what lies past the next hill.",
+    "color": "#7c3aed",
+    "coverUrl": "/rooms/exploration.webp"
+  },
+  {
+    "slug": "minds",
+    "name": "Machines and Minds",
+    "description": "Computing, artificial intelligence and the enduring question of what it means to think.",
+    "color": "#0f766e",
+    "coverUrl": "/rooms/minds.webp"
+  },
+  {
+    "slug": "culture",
+    "name": "Culture in Motion",
+    "description": "Music, stories and shared memory in a world that never stops moving.",
+    "color": "#c2410c",
+    "coverUrl": "/rooms/culture.webp"
+  }
+]
