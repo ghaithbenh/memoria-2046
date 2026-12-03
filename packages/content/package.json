@@ -1,0 +1,11 @@
+{
+  "name": "content",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "validate": "npm --prefix ../shared run build && node validate.cjs"
+  },
+  "dependencies": {
+    "@museum/shared": "*"
+  }
+}

@@ -126,7 +126,10 @@ export const tourSeedSchema = z
     title: z.string().min(1, 'title is required'),
     description: z.string().min(1, 'description is required'),
     durationMin: z.number().int().positive(),
-    stops: z.array(tourStopSeedSchema).min(1, 'a tour needs at least one stop'),
+    stops: z
+      .array(tourStopSeedSchema.extend({ order: tourStopSeedSchema.shape.order.optional() }))
+      .min(1, 'a tour needs at least one stop')
+      .transform((stops) => stops.map((stop, index) => ({ ...stop, order: stop.order ?? index + 1 }))),
   })
   .superRefine((tour, ctx) => {
     // A tour cannot have two stops at the same position (DB unique constraint).

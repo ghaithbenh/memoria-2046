@@ -168,6 +168,13 @@ async function main(): Promise<void> {
   const exhibitIdBySlug = await seedExhibits(exhibits, roomIdBySlug);
   await seedTours(tours, exhibitIdBySlug);
 
+  // Retire the original demo tours on databases seeded before the new catalog.
+  const currentSlugs = new Set(tours.map((tour) => tour.slug));
+  const legacySlugs = ['four-glimpses-of-2046', 'how-we-got-here'];
+  await prisma.tour.deleteMany({
+    where: { slug: { in: legacySlugs.filter((slug) => !currentSlugs.has(slug)) } },
+  });
+
   console.log('Seed complete.');
 }
 
