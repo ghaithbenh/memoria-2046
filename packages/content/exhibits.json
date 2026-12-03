@@ -1,5 +1,39 @@
 [
   {
+    "slug": "hpv-vaccine-2006",
+    "title": "A Vaccine Against a Cause of Cancer",
+    "year": 2006,
+    "summary": "In 2006, the United States licensed its first vaccine against human papillomavirus, usually called HPV.",
+    "story": "A visitor looking at a vaccine vial might expect it to protect someone from an illness they could catch this winter. The story of this vial runs on a much longer clock. Some types of HPV can stay in the body for years. Over time, those infections can cause changes in cells that lead to cervical cancer. Researchers found a way to show the immune system what the outside of the virus looks like. The tiny shells in the vaccine were empty and could not cause an HPV infection. In 2006, the first HPV vaccine licensed in the United States offered protection against four types of the virus. For a young person who received it before meeting those types, an ordinary clinic visit could help prevent an illness decades away.",
+    "impact": "The vaccine gave families a way to prevent several cancer-causing infections long before anyone felt sick.",
+    "imageUrl": "/exhibits/hpv-vaccine-2006.webp",
+    "imageAlt": "A small vaccine vial stands beside a drawing of a hollow, round virus shell.",
+    "tags": [
+      "vaccines",
+      "prevention",
+      "immunity",
+      "cancer"
+    ],
+    "roomSlug": "health"
+  },
+  {
+    "slug": "crispr-scissors-2012",
+    "title": "A Cut at a Chosen Place",
+    "year": 2012,
+    "summary": "In 2012, researchers showed that a tool called CRISPR-Cas9 could cut DNA at a chosen place in a test tube.",
+    "story": "Think about the difficulty of finding one changed letter in a book with no spaces between the words. Scientists studying inherited diseases face a puzzle like that when they look at DNA, the material that carries instructions in our cells. An important clue came from bacteria. They have ways to recognize genetic material from viruses they have met before. In 2012 a research team studying one of those defenses showed that its cutting tool could be directed to a chosen place in DNA in a test tube. That small experiment raised a much bigger question for medicine. Could scientists understand what a particular stretch of DNA does by studying what changes when it is altered? A result on a laboratory bench opened years of careful work on that question.",
+    "impact": "Researchers gained a way to investigate the differences in DNA that can lead to inherited illness.",
+    "imageUrl": "/exhibits/crispr-scissors-2012.webp",
+    "imageAlt": "A drawing shows a long strand of DNA with one short section marked in gold.",
+    "tags": [
+      "genetics",
+      "discovery",
+      "medicine",
+      "dna"
+    ],
+    "roomSlug": "health"
+  },
+  {
     "slug": "mrna-vaccines-2020",
     "title": "A Message in a Vial",
     "year": 2020,
@@ -13,6 +47,40 @@
       "medicine",
       "immunity",
       "health"
+    ],
+    "roomSlug": "health"
+  },
+  {
+    "slug": "malaria-vaccine-2021",
+    "title": "Another Layer Under the Bed Net",
+    "year": 2021,
+    "summary": "In 2021, the World Health Organization recommended the RTS,S malaria vaccine for children in areas where one dangerous form of malaria spreads at moderate or high levels.",
+    "story": "A mosquito net makes a small room inside a room. Tucked around a bed, its fine mesh helps keep mosquitoes away from a sleeping child. Some mosquitoes carry the parasite that causes malaria, and a bite can make a child very sick. In Ghana, Kenya and Malawi, families and health workers helped test how a malaria vaccine could fit into children's regular clinic visits. The experience in those countries helped the World Health Organization make its recommendation in 2021. The vaccine gave the immune system a chance to recognize the parasite early in an infection. Children could receive that extra protection and still sleep under their nets. Together, the net above a bed and the dates written on a vaccination card tell the story of prevention in two places.",
+    "impact": "Health workers gained another way to protect children alongside mosquito nets, testing and treatment.",
+    "imageUrl": "/exhibits/malaria-vaccine-2021.webp",
+    "imageAlt": "A child's vaccination card rests on a bedside table beneath a tucked mosquito net.",
+    "tags": [
+      "malaria",
+      "vaccines",
+      "children",
+      "prevention"
+    ],
+    "roomSlug": "health"
+  },
+  {
+    "slug": "traveling-ultrasound-2032",
+    "title": "The Clinic on the Ferry",
+    "year": 2032,
+    "summary": "In this imagined 2032, a ferry nurse brings a handheld ultrasound scanner to communities along a river.",
+    "story": "Beside the ferry timetable hangs a list of clinic days. A passenger coming aboard for an examination can sit behind a curtain while a trained nurse takes a small scanner from a padded case. Ultrasound sends sound too high for people to hear into the body. Echoes return from different tissues, and a computer uses them to draw a moving picture. Portable scanners already bring that kind of examination to places far from hospitals. On this imagined river route, the nurse can save a picture for a specialist to review when a connection is available. Some passengers still need a trip to the hospital. For them, the nurse can send the images ahead and help arrange the journey before the ferry pulls away from the landing.",
+    "impact": "Bringing a first examination closer to home could spare some families a long trip and help others reach specialist care sooner.",
+    "imageUrl": "/exhibits/traveling-ultrasound-2032.webp",
+    "imageAlt": "A nurse holds a small ultrasound scanner inside a curtained cabin on a river ferry.",
+    "tags": [
+      "ultrasound",
+      "rivers",
+      "care",
+      "access"
     ],
     "roomSlug": "health"
   },
@@ -34,6 +102,40 @@
     "roomSlug": "health"
   },
   {
+    "slug": "touch-cup-2040",
+    "title": "The Cup with a Thin Rim",
+    "year": 2040,
+    "summary": "In this imagined 2040 workshop, someone learning to use an artificial hand can feel how firmly the fingers hold a cup.",
+    "story": "The practice cupboard holds a metal mug, a paper cup and a peach. Each calls for a different grip. A person using an artificial hand can often judge pressure by watching what happens to the object. Look away, though, and a paper cup may begin to buckle before anyone hears it. Researchers have tried sending signals from sensors in artificial fingers back to the person wearing the hand. In this imagined workshop, a soft band against the arm gives a stronger tap as the grip tightens. The wearer can adjust the signal until different pressures are easy to tell apart. After practicing with the metal mug, she picks up the paper cup and turns toward her friend. This time she can keep listening to the story while she takes a sip.",
+    "impact": "A reliable sense of grip could free a person's eyes and attention for the people and tasks around them.",
+    "imageUrl": "/exhibits/touch-cup-2040.webp",
+    "imageAlt": "An artificial hand holds a paper cup beside a peach and a metal mug.",
+    "tags": [
+      "touch",
+      "design",
+      "senses",
+      "movement"
+    ],
+    "roomSlug": "health"
+  },
+  {
+    "slug": "renewable-energy-agency-2009",
+    "title": "A Place to Compare Notes",
+    "year": 2009,
+    "summary": "In 2009, countries gathered in Bonn, Germany, to found the International Renewable Energy Agency.",
+    "story": "Imagine a town planning its first wind farm. Someone needs to know how much wind reaches the hill in winter, how to connect a turbine to the wires and who will look after it when a part wears out. Other towns may already have answers to some of those questions. In January 2009, delegates meeting in Bonn founded an agency to help countries share what they knew about renewable energy. Its founding document carried signatures from countries with very different landscapes and needs. A sunny island and a windy inland plain might choose quite different machines. They could still learn from each other about training workers, comparing costs and keeping power flowing. A name written on a page began a practical exchange that could continue long after the delegates went home.",
+    "impact": "Countries gained a shared place to ask for advice as they worked out which sources of energy would suit their communities.",
+    "imageUrl": "/exhibits/renewable-energy-agency-2009.webp",
+    "imageAlt": "A conference table holds an open document and rows of country nameplates.",
+    "tags": [
+      "energy",
+      "cooperation",
+      "wind",
+      "solar"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
     "slug": "paris-agreement-2015",
     "title": "The Paris Agreement",
     "year": 2015,
@@ -47,6 +149,57 @@
       "diplomacy",
       "energy",
       "warming"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
+    "slug": "climate-stocktake-2023",
+    "title": "Taking Stock in Dubai",
+    "year": 2023,
+    "summary": "In 2023, the first global stocktake under the Paris Agreement ended in Dubai with a call to move away from fossil fuels in energy systems.",
+    "story": "A stocktake is what a shopkeeper does when she counts what is actually on the shelves. The Paris Agreement calls for something similar on a worldwide scale. Countries look together at how far their actions have taken them toward the goals they set in Paris. The first such review ended at the climate conference in Dubai in 2023. Its findings helped explain why adding wind turbines and solar panels was only part of the job. Countries also needed to consider what would happen to the coal, oil and gas already supplying much of their energy. The conference called for a move away from those fuels in a fair and orderly way. For a town built around a coal mine, that raises a question as concrete as any power line. Where will the next generation find work?",
+    "impact": "The review gave citizens a public record against which to read their country's next climate plan.",
+    "imageUrl": "/exhibits/climate-stocktake-2023.webp",
+    "imageAlt": "Delegates look up at a large conference screen in a hall lined with national flags.",
+    "tags": [
+      "climate",
+      "energy",
+      "jobs",
+      "cooperation"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
+    "slug": "cool-roof-2028",
+    "title": "Two Tiles in the Sun",
+    "year": 2028,
+    "summary": "In this imagined 2028 school, roof tiles and classroom thermometers help pupils choose a cooler roof for summer.",
+    "story": "Put a dark tile and a pale tile in the same patch of sunshine. After a while the darker one will often feel hotter because it absorbs more of the light. Researchers already measure how roof materials reflect sunlight and how readily they release heat. At this imagined school, two otherwise similar classrooms become a fairer test than a pair of loose tiles. The caretakers coat one roof section and keep a record of shade, open windows and weather. Pupils compare the afternoon temperatures on days when both rooms have been used. A surprise appears on a chart after a dusty week. The class asks the caretakers to check the roof before drawing a conclusion. By autumn the school has a record of its own building that a neighboring school can borrow.",
+    "impact": "Local measurements could help schools spend their repair budgets on roofs that keep children more comfortable in hot weather.",
+    "imageUrl": "/exhibits/cool-roof-2028.webp",
+    "imageAlt": "A pale tile and a dark tile sit beside two thermometers on a sunny school roof.",
+    "tags": [
+      "heat",
+      "roofs",
+      "schools",
+      "sunlight"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
+    "slug": "sewer-heat-2035",
+    "title": "Where Yesterday's Bathwater Went",
+    "year": 2035,
+    "summary": "An imagined town in 2035 warms its swimming pool with heat recovered from water on its way out of town.",
+    "story": "A swimmer dipping a toe into the pool would never guess where some of the warmth came from. Water leaving showers and washing machines still carries heat. Engineers already study ways to collect that heat from wastewater. In this imagined pool, used water passes one side of a metal barrier while a separate, clean circuit runs past the other side. Warmth crosses the barrier and the two liquids stay apart. A heat pump uses electricity to lift that warmth to a temperature the pool can use. The caretaker keeps an ordinary boiler ready for cold mornings when the system needs help. On the wall by the lockers, swimmers can see how much heat the pumps collected during yesterday's practice and how much electricity the equipment used.",
+    "impact": "Using heat that would have flowed away could reduce the fuel needed to keep a public pool open through winter.",
+    "imageUrl": "/exhibits/sewer-heat-2035.webp",
+    "imageAlt": "Colored pipes pass through a heat exchanger beside a window looking onto a swimming pool.",
+    "tags": [
+      "heat",
+      "water",
+      "swimming",
+      "energy"
     ],
     "roomSlug": "climate-energy"
   },
@@ -68,6 +221,40 @@
     "roomSlug": "climate-energy"
   },
   {
+    "slug": "marsh-ruler-2045",
+    "title": "The Ruler in the Reeds",
+    "year": 2045,
+    "summary": "In this imagined 2045, a coastal village measures how a restored strip of marsh changes the edge of its shore.",
+    "story": "At low tide you can walk far enough along the boardwalk to read the marks on a post. The pupils who first planted the reeds are adults now. They chose a sheltered stretch where a living shoreline had a chance to grow. Researchers already study how marsh plants and low reefs can soften waves and hold sediment. In this imagined village, residents placed posts by both the planted stretch and a nearby bare bank. After storms they photograph the same view from the same spot. Some seasons the bank grows wider. Other seasons the water cuts a new channel that nobody predicted. The pictures help the village decide where to leave room for the marsh to move inland and where a footpath needs to be moved first.",
+    "impact": "Keeping a record of a changing shore could help residents protect homes while leaving space for fish, birds and tides.",
+    "imageUrl": "/exhibits/marsh-ruler-2045.webp",
+    "imageAlt": "A striped measuring post rises from salt-marsh grass beside a wooden boardwalk.",
+    "tags": [
+      "coasts",
+      "marshes",
+      "tides",
+      "habitat"
+    ],
+    "roomSlug": "climate-energy"
+  },
+  {
+    "slug": "philae-landing-2014",
+    "title": "A Bounce on a Comet",
+    "year": 2014,
+    "summary": "In 2014, the Philae lander touched down on comet 67P after separating from the Rosetta spacecraft.",
+    "story": "Drop a pebble on Earth and it falls back before you have much time to wonder where it will go. A little comet has far less gravity. When Philae touched the surface of comet 67P on 12 November 2014, it bounced away from the first landing spot. The equipment meant to hold it down had failed to secure it. The lander eventually came to rest somewhere much shadier than the team had planned. Sunlight mattered because its solar cells could charge its battery. While the lander had power, its instruments gathered information and sent it back through the Rosetta spacecraft. Pictures taken from above and signals sent during the bounces later gave researchers clues to its travels across a world that had once looked like a dot from Earth.",
+    "impact": "Philae made the first landing on a comet and gave scientists measurements taken directly on its surface.",
+    "imageUrl": "/exhibits/philae-landing-2014.webp",
+    "imageAlt": "A three-legged lander hovers above a rough gray surface in an illustration of its first bounce.",
+    "tags": [
+      "comets",
+      "gravity",
+      "landing",
+      "space"
+    ],
+    "roomSlug": "space"
+  },
+  {
     "slug": "black-hole-image-2019",
     "title": "The Dark Center of M87",
     "year": 2019,
@@ -81,6 +268,57 @@
       "gravity",
       "astronomy",
       "light"
+    ],
+    "roomSlug": "space"
+  },
+  {
+    "slug": "rubin-first-look-2025",
+    "title": "The Sky Between Pictures",
+    "year": 2025,
+    "summary": "In 2025, the Vera C. Rubin Observatory in Chile released its first public images of the sky.",
+    "story": "At first glance an astronomical photograph seems to ask you to stand still and look. The telescope on this mountain in Chile was built to do something that takes more than a single look. It returns to patches of sky so that astronomers can compare what was there on different nights. A point that shifts against the distant stars may be an asteroid. A point that brightens and fades may be a star caught during a change. In June 2025, the observatory gave the public its first look at pictures from its enormous digital camera. One view brought the Lagoon and Trifid nebulae into the same frame. Amid all that glowing gas, imagine trying to spot a single point that has moved since your last visit.",
+    "impact": "Wide views taken again and again give astronomers a way to find moving objects and catch changes that a single portrait of the sky could miss.",
+    "imageUrl": "/exhibits/rubin-first-look-2025.webp",
+    "imageAlt": "Bright clouds of pink and blue gas fill a star field around the Lagoon and Trifid nebulae.",
+    "tags": [
+      "astronomy",
+      "cameras",
+      "stars",
+      "light"
+    ],
+    "roomSlug": "space"
+  },
+  {
+    "slug": "shadow-line-2029",
+    "title": "The Star That Blinked",
+    "year": 2029,
+    "summary": "In an imagined observing campaign in 2029, school astronomy clubs trace the outline of an asteroid by timing a star's disappearance.",
+    "story": "The star on the screen is so far away that it looks like a dot. The asteroid passing in front of it is too faint for this little telescope to show clearly. For a few moments, though, the dot vanishes. Astronomers already time events like this to study distant objects. In this imagined campaign, the school teams have set up along different parts of a predicted shadow path. Each records the moment the star goes out and the moment it comes back. Later they turn those times into lines across a drawing. A team whose star stayed bright contributes a mark outside the shadow. Together the marks begin to show the width and outline of the passing rock. Nobody saw the rock itself through an eyepiece that evening.",
+    "impact": "Well-timed observations from small telescopes could help measure an object whose shape is hard to see even with much larger instruments.",
+    "imageUrl": "/exhibits/shadow-line-2029.webp",
+    "imageAlt": "Short parallel lines trace an uneven oval on a star chart beside a small telescope.",
+    "tags": [
+      "asteroids",
+      "shadows",
+      "teamwork",
+      "astronomy"
+    ],
+    "roomSlug": "space"
+  },
+  {
+    "slug": "moonquake-bell-2036",
+    "title": "Listening Through the Moon",
+    "year": 2036,
+    "summary": "In this imagined 2036, lunar instruments send the same moonquake to classrooms as a set of wavy lines.",
+    "story": "The room is quiet until a pupil drags a finger along the first trace on the screen. A speaker turns the shaking recorded on the Moon into a sound the class can follow. Space carries no ordinary sound across the gap to Earth. The recording began as a movement in the ground, picked up by an instrument called a seismometer and sent home as data. Apollo astronauts left instruments that recorded real moonquakes. In this imagined network, detectors stand far apart on the lunar surface. The class lines up their records and notices that the shaking reaches each place at a different time. Those delays carry clues about where the quake began and the materials the waves crossed deep below the footprints and dust.",
+    "impact": "A wider set of listening posts could help scientists study the Moon's hidden layers and learn where its ground shakes most.",
+    "imageUrl": "/exhibits/moonquake-bell-2036.webp",
+    "imageAlt": "Three colored wave traces run across a screen above a diagram of the Moon.",
+    "tags": [
+      "moon",
+      "geology",
+      "waves",
+      "listening"
     ],
     "roomSlug": "space"
   },
@@ -102,6 +340,57 @@
     "roomSlug": "space"
   },
   {
+    "slug": "quiet-side-radio-2046",
+    "title": "The Quiet Side of the Moon",
+    "year": 2046,
+    "summary": "In an imagined 2046, a radio observatory on the far side of the Moon listens behind a natural shield.",
+    "story": "From the far side of the Moon, Earth stays below the horizon. That makes calling home difficult, but it offers a gift to radio astronomy. The Moon's bulk can block much of the radio noise made on Earth. Scientists have studied designs for instruments that could take advantage of that quiet. In this imagined observatory, a rover has laid out antennas across the dusty ground. Each one collects a small part of a very faint signal. The team sets aside listening periods when its own nearby equipment keeps radio chatter to a minimum. Later a relay spacecraft carries the observations home. One of the most important entries in the station log looks almost empty. It marks an interval when the sky was being measured and every transmitter nearby kept quiet.",
+    "impact": "Observations at very low radio frequencies could let astronomers investigate parts of the universe that Earth's air and radio noise make hard to study.",
+    "imageUrl": "/exhibits/quiet-side-radio-2046.webp",
+    "imageAlt": "Thin antennas fan out across gray lunar soil beneath a black sky.",
+    "tags": [
+      "moon",
+      "radio",
+      "astronomy",
+      "signals"
+    ],
+    "roomSlug": "space"
+  },
+  {
+    "slug": "watson-quiz-2011",
+    "title": "The Hand on the Buzzer",
+    "year": 2011,
+    "summary": "In 2011, a computer called Watson won a televised quiz match against two champions of the game show Jeopardy!",
+    "story": "A good quiz player has to do two things in a hurry. First comes a possible answer. Then comes the decision about whether to risk pressing the buzzer. In 2011, a computer faced those choices on a television stage beside champions Ken Jennings and Brad Rutter. Watson received the clues as text and searched information stored ahead of time. A clue might contain a pun, a quotation or a word that means one thing in a kitchen and quite another on a ship. Different parts of the program suggested answers and weighed the evidence for each. When its confidence was high enough, Watson could buzz in. Watching the match gave viewers an unusual glimpse of uncertainty. Even the winning player could make a confident mistake that sounded funny to a human ear.",
+    "impact": "The match made a difficult computing problem easy to see whenever a contestant had to choose whether to press the buzzer.",
+    "imageUrl": "/exhibits/watson-quiz-2011.webp",
+    "imageAlt": "A mechanical buzzer button sits in front of a blue quiz board filled with clues.",
+    "tags": [
+      "computing",
+      "questions",
+      "language",
+      "games"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
+    "slug": "alphago-move-2016",
+    "title": "The Stone on the Fifth Line",
+    "year": 2016,
+    "summary": "In 2016, AlphaGo beat champion Lee Sedol in a five-game Go match in Seoul.",
+    "story": "A Go stone is simple enough to hold between two fingers. Where to place it is a harder question. Black and white stones spread along the crossing lines of a board, and a move in one corner can matter much later somewhere else. AlphaGo learned from games played by people and from practice games against versions of itself. It used that experience to decide which possible moves deserved a closer look. In the second game of its 2016 match with Lee Sedol, its thirty-seventh move placed a black stone on the fifth line from the edge. Experienced viewers were surprised by the choice. Following the game afterward, a learner could put a stone at that same crossing and explore what happened when white replied in different ways.",
+    "impact": "The match gave Go players an unexpected move to study and showed how a computer could combine practice with a search through possible plays.",
+    "imageUrl": "/exhibits/alphago-move-2016.webp",
+    "imageAlt": "A single black stone on a wooden Go board is marked with a small white triangle.",
+    "tags": [
+      "games",
+      "learning",
+      "patterns",
+      "computing"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
     "slug": "chatgpt-2022",
     "title": "A Question with a Follow-Up",
     "year": 2022,
@@ -115,6 +404,40 @@
       "computing",
       "code",
       "conversation"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
+    "slug": "pattern-memory-2024",
+    "title": "A Memory with Missing Squares",
+    "year": 2024,
+    "summary": "The 2024 Nobel Prize in Physics recognized work by John Hopfield and Geoffrey Hinton that helped lay the foundations of machine learning.",
+    "story": "Cover part of a familiar pattern with your thumb. You might still recognize the shape even though several squares have disappeared. In work recognized by the 2024 physics prize, John Hopfield described a network that can store patterns and recover them from incomplete clues. Its connected parts influence each other until the network settles into a state that can stand for a stored pattern. One way to imagine the process is to roll a marble into a bowl. Even from different starting places it may settle in the same hollow. Geoffrey Hinton drew on ideas from physics to build a different kind of network that could learn features in data. The prize looked back on work done many years earlier, when a pattern made of simple squares already posed plenty of puzzles.",
+    "impact": "These early networks helped researchers understand how connections among simple parts could store patterns and learn from examples.",
+    "imageUrl": "/exhibits/pattern-memory-2024.webp",
+    "imageAlt": "A grid with missing black squares sits next to a completed version of the same shape.",
+    "tags": [
+      "patterns",
+      "physics",
+      "learning",
+      "memory"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
+    "slug": "dawn-notebook-2030",
+    "title": "A Notebook for the Dawn Chorus",
+    "year": 2030,
+    "summary": "In this imagined 2030, a park's listening post gives birdwatchers a short list of calls to check each morning.",
+    "story": "Before the gate opens, the park is already noisy. Some notes belong to birds, some to a squeaky bicycle brake and some to rain striking the microphone cover. Computers trained on recordings can already suggest which birds appear in a sound clip. In this imagined park, a small listening post saves likely calls and gives each one a place in a morning notebook. Volunteers put on headphones and compare a suggestion with calls they know. A confident label can turn out to be two birds singing at once. The volunteers keep that clip too, with a note explaining the disagreement. Over the season the notebook shows when different songs first appeared. A quiet page can also tell the team that it is time to check a wet microphone.",
+    "impact": "Local listeners could build a better record of seasonal changes while keeping enough evidence for someone else to check each identification.",
+    "imageUrl": "/exhibits/dawn-notebook-2030.webp",
+    "imageAlt": "A birdwatcher wearing headphones points to a sound trace beneath a sketch of a thrush.",
+    "tags": [
+      "birds",
+      "sound",
+      "learning",
+      "seasons"
     ],
     "roomSlug": "ai-computing"
   },
@@ -136,6 +459,23 @@
     "roomSlug": "ai-computing"
   },
   {
+    "slug": "chart-under-hand-2041",
+    "title": "A Graph You Can Feel",
+    "year": 2041,
+    "summary": "In this imagined 2041 classroom, a desk display raises a line of small pins so a student can explore a graph by touch.",
+    "story": "Start at the left edge and follow the ridge with a fingertip. It rises, dips and ends at a notch beside the last day of the month. The class has been collecting rainfall, and this is another way to read the results. Researchers already build displays with movable pins and study how touch and speech can work together to explain a chart. At this imagined desk, a student can pause at any point and ask for the date and amount. The answer comes from the class table, and the pins stay in place while the student checks it. When someone asks whether the biggest storm fell on a weekend, the student can follow the line back to its highest ridge and answer from the same evidence as everyone else.",
+    "impact": "A changing display could give blind students direct access to newly collected data while a class is still discussing it.",
+    "imageUrl": "/exhibits/chart-under-hand-2041.webp",
+    "imageAlt": "A student's fingertip follows a raised line across a desk display covered in small pins.",
+    "tags": [
+      "touch",
+      "graphs",
+      "learning",
+      "access"
+    ],
+    "roomSlug": "ai-computing"
+  },
+  {
     "slug": "spotify-2008",
     "title": "Pass Me That Song",
     "year": 2008,
@@ -149,6 +489,74 @@
       "streaming",
       "listening",
       "culture"
+    ],
+    "roomSlug": "society-culture"
+  },
+  {
+    "slug": "washoku-table-2013",
+    "title": "A New Year at the Table",
+    "year": 2013,
+    "summary": "In 2013, UNESCO added washoku, Japan's traditional food culture, to its list of living cultural heritage.",
+    "story": "How do you put a family meal in a museum? You can keep a bowl and a photograph of what went into it. It is harder to keep the moment when a grandparent guides a child's hands or a neighbor arrives with something grown nearby. In 2013, UNESCO recognized washoku, a collection of skills and traditions around preparing and sharing food in Japan. New Year celebrations offer one example. Families prepare special dishes, pound rice for rice cakes and share foods with meanings passed down through generations. The ingredients and customs can differ from one place to another. What connects them is the knowledge people pass along as they gather, cook and eat. An empty bowl can hold a surprising amount of that story if someone is there to tell it.",
+    "impact": "The listing recognized the people and shared knowledge that keep a food tradition alive each time someone prepares a meal.",
+    "imageUrl": "/exhibits/washoku-table-2013.webp",
+    "imageAlt": "Lacquered bowls, rice cakes and a box of small New Year dishes are arranged on a Japanese table.",
+    "tags": [
+      "food",
+      "heritage",
+      "japan",
+      "family"
+    ],
+    "roomSlug": "society-culture"
+  },
+  {
+    "slug": "reggae-heritage-2018",
+    "title": "The Beat Between the Beats",
+    "year": 2018,
+    "summary": "In 2018, UNESCO added reggae music of Jamaica to its list of living cultural heritage.",
+    "story": "Tap a steady beat on your knee and listen for the short guitar sounds that fall between your taps. That lift is one way to find your feet inside a reggae song. Reggae grew in Jamaica, with roots in communities of western Kingston and sounds drawn from earlier Jamaican music and other traditions. A song could carry a joke, a prayer, a love story or a demand for justice. In 2018, UNESCO recognized reggae music of Jamaica as living cultural heritage. No single recording could stand for all the things the music does. Listen to a bass player rehearse with a drummer and you can hear another part of the story. Both musicians have to leave room for the other person's sound to land.",
+    "impact": "The listing drew attention to the communities that keep reggae alive through playing, teaching, listening and dancing.",
+    "imageUrl": "/exhibits/reggae-heritage-2018.webp",
+    "imageAlt": "A bass player and a drummer face each other on a small stage in Jamaica.",
+    "tags": [
+      "music",
+      "rhythm",
+      "jamaica",
+      "heritage"
+    ],
+    "roomSlug": "society-culture"
+  },
+  {
+    "slug": "hands-on-map-2031",
+    "title": "The Map at the Museum Door",
+    "year": 2031,
+    "summary": "In an imagined 2031 museum, visitors help shape a raised map that fits the way they actually move through the building.",
+    "story": "The most worn part of this map is the little brass circle that says where you are. A visitor starts there, follows a raised line past the ticket desk and finds a square for the lift. Tactile maps and touchable models already help people explore buildings and collections. In this imagined museum, a workshop behind the desk makes small changes whenever the route changes. Blind visitors try a new section before it is fixed in place. During one trial, two textures that looked very different felt almost the same under a moving finger. The group chose a wider ridge for the ramp and a row of bumps for the stairs. The front desk keeps the trial pieces in a drawer so new staff can feel how the choice was made.",
+    "impact": "Visitors could plan their own routes, and the museum could learn about awkward turns that its printed floor plan had missed.",
+    "imageUrl": "/exhibits/hands-on-map-2031.webp",
+    "imageAlt": "A hand follows a raised route from a brass starting circle to a square lift symbol.",
+    "tags": [
+      "maps",
+      "museums",
+      "touch",
+      "access"
+    ],
+    "roomSlug": "society-culture"
+  },
+  {
+    "slug": "caption-cue-2038",
+    "title": "The Line That Waits for a Laugh",
+    "year": 2038,
+    "summary": "In an imagined 2038 theater cooperative, a caption operator makes sure a written punch line arrives when the actor tells it.",
+    "story": "A joke has a rhythm you can spoil by reading its last word too soon. In the booth above this imagined stage, the caption operator listens for the moment the actor takes a breath. The words are ready, but the operator can hold them when the audience is still laughing at the previous line. Theaters already use live captions and systems that follow a script as a performance unfolds. Here the traveling company brings its own small display when it visits halls without one. At rehearsal, deaf audience members help decide how to describe the sound of boots approaching behind a closed door. Giving away the character's name would spoil the surprise. They settle on a few words about the slow, uneven steps, then wait for the handle to turn.",
+    "impact": "Careful timing could let more people in the room share the same moment of surprise, suspense or laughter.",
+    "imageUrl": "/exhibits/caption-cue-2038.webp",
+    "imageAlt": "A caption operator watches an actor reach for a door as a short line glows above the stage.",
+    "tags": [
+      "theater",
+      "captions",
+      "language",
+      "access"
     ],
     "roomSlug": "society-culture"
   },
@@ -187,6 +595,57 @@
     "roomSlug": "everyday-life"
   },
   {
+    "slug": "london-cycle-hire-2010",
+    "title": "A Bicycle with Two Addresses",
+    "year": 2010,
+    "summary": "London's public cycle hire scheme opened in July 2010 with bicycles that riders could borrow at one docking station and return at another.",
+    "story": "Look beside the front wheel and you can see where this bicycle fits into its dock. A dock gives a borrowed bicycle a temporary address. A rider can take it out near a train station, pedal to work and leave it at a different stand for someone else. When London's scheme opened in July 2010, its first members could use a key to release a bicycle. The ride was only one part of making the system work. A row of empty spaces is handy for someone arriving and useless to someone hoping to leave. A row full of bicycles creates the opposite problem. Each ordinary trip therefore changes the starting point for the next rider. The city's map of docking stations is also a map of those daily movements.",
+    "impact": "Cycle hire gave Londoners another way to make a short journey without owning a bicycle or finding somewhere to store it at home.",
+    "imageUrl": "/exhibits/london-cycle-hire-2010.webp",
+    "imageAlt": "A row of hire bicycles sits locked into docking stands beside a London pavement.",
+    "tags": [
+      "cycling",
+      "cities",
+      "travel",
+      "sharing"
+    ],
+    "roomSlug": "everyday-life"
+  },
+  {
+    "slug": "roaming-home-2017",
+    "title": "The Message After the Border",
+    "year": 2017,
+    "summary": "In June 2017, new European Union roaming rules let travelers use their mobile plans at home prices on temporary trips within the EU, subject to fair-use rules.",
+    "story": "Imagine sending a message from a train as it crosses a border. Your fingers do exactly the same thing on either side, but the phone may have to borrow a different company's network to carry the message. That is called roaming. For years, a traveler in Europe could pay extra for using a phone that way. In June 2017, the European Union's roam like at home rules took effect. A traveler with an eligible home plan could make calls, send texts and use mobile data on a temporary visit to another EU country at domestic prices, within the rules of the plan. The change was easy to miss through a train window. Its effect was easier to spot later, when the bill arrived at home.",
+    "impact": "A shared rule made it easier for travelers to look up a platform or tell someone they had arrived without facing a separate roaming surcharge.",
+    "imageUrl": "/exhibits/roaming-home-2017.webp",
+    "imageAlt": "A phone showing a message sits on a train table beside a window overlooking a border sign.",
+    "tags": [
+      "travel",
+      "phones",
+      "europe",
+      "communication"
+    ],
+    "roomSlug": "everyday-life"
+  },
+  {
+    "slug": "repair-drawer-2027",
+    "title": "The Drawer of Spare Handles",
+    "year": 2027,
+    "summary": "An imagined repair club in 2027 gives worn household objects a label that leads to the exact spare part they need.",
+    "story": "A cracked handle is a small reason to lose the use of a whole laundry basket. At this imagined repair club, the volunteer at the desk turns the basket over and reads a little mark molded into its base. A shared parts list shows the shape of the handle, the kind of fastener it needs and the drawer that holds a replacement. The idea borrows from repair guides and from rules that already make some spare parts available for household appliances. What the club adds is a record of what actually fitted. Someone has penciled in a warning that two handles in neighboring drawers look alike until you measure the gap between their holes. The owner leaves with a basket ready for another load of washing and a useful correction for the next visitor.",
+    "impact": "Clear parts information could turn small local repairs into an ordinary errand and keep useful objects out of the rubbish.",
+    "imageUrl": "/exhibits/repair-drawer-2027.webp",
+    "imageAlt": "A cracked basket handle lies beside a ruler and a drawer of labeled replacement handles.",
+    "tags": [
+      "repair",
+      "reuse",
+      "parts",
+      "design"
+    ],
+    "roomSlug": "everyday-life"
+  },
+  {
     "slug": "sunset-stove-2034",
     "title": "Supper After Sunset",
     "year": 2034,
@@ -200,6 +659,23 @@
       "solar",
       "storage",
       "heat"
+    ],
+    "roomSlug": "everyday-life"
+  },
+  {
+    "slug": "rainwater-bell-2043",
+    "title": "Where the Playground Rain Goes",
+    "year": 2043,
+    "summary": "In this imagined 2043 school, a wall display lets pupils follow roof water all the way to the toilet cisterns.",
+    "story": "When rain drums on the school roof, a painted float behind a window in the corridor begins to rise. It shows the level in a tank beneath the yard. Buildings already collect rainwater for uses such as flushing toilets. In this imagined school, a screen catches leaves, the collected water is treated for its intended use and separate pipes carry it to the cisterns. Drinking fountains have their own supply. The pupils keep a paper record of the tank level alongside the weather diary. After a wet holiday, they notice that the tank stayed full for days. Rain alone cannot explain the line on their chart. The building was empty, so nobody came through the doors to use the water they had collected.",
+    "impact": "Watching the tank rise and fall could show children how a building can save drinking water for the uses that need it.",
+    "imageUrl": "/exhibits/rainwater-bell-2043.webp",
+    "imageAlt": "A blue float gauge on a school wall stands beside a drawing of roof gutters and a buried tank.",
+    "tags": [
+      "rain",
+      "water",
+      "schools",
+      "reuse"
     ],
     "roomSlug": "everyday-life"
   }
