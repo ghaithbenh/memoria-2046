@@ -3,10 +3,9 @@ import { ConfigService } from '@nestjs/config';
 import { HealthIndicator, HealthIndicatorResult } from '@nestjs/terminus';
 
 /**
- * Placeholder for the Anthropic (AI guide) dependency.
- * Reports "up" even without a key because the guide falls back to
- * pre-written answers; a missing key is degraded, not a failure.
- * TODO (P4): replace with a real, cheap API check (or a cached last-call status).
+ * The AI guide has a pre-written fallback, so a missing key is a degraded
+ * mode rather than an unhealthy API. We check configuration only: probing
+ * Anthropic on every health request would cost money and add latency.
  */
 @Injectable()
 export class LlmHealthIndicator extends HealthIndicator {
@@ -19,8 +18,9 @@ export class LlmHealthIndicator extends HealthIndicator {
 
     return this.getStatus(key, true, {
       configured,
+      mode: configured ? 'live' : 'fallback',
       message: configured
-        ? 'API key configured (not probed yet)'
+        ? 'API key configured (not probed)'
         : 'No API key — AI guide will use its fallback',
     });
   }

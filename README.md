@@ -79,6 +79,31 @@ Unknown slugs return 404 and every error has the shape
 `ExhibitsService` exposes `findAllForGuide()` (cached catalogue for P4) and
 `findBySlugs(slugs)` (ordered lookup for P7).
 
+## API hardening
+
+- **Request logs** — one line per request (`method path status duration size
+  request=<id>`). Query strings, headers, cookies and bodies (including
+  uploads) are never logged, so secrets and image bytes stay out of the logs.
+  Every response carries `X-Request-Id`.
+- **Compression** — gzip/brotli when the client asks for it. Server-Sent Events
+  (`text/event-stream`, used by the streaming guide) are excluded so tokens are
+  never buffered.
+- **Caching** — successful GETs send `Cache-Control: public, max-age=60,
+  stale-while-revalidate=30` and a strong `ETag`, so conditional requests get a
+  `304`. `/api/health`, errors and non-GET requests are `no-store`.
+- **Body limits** — JSON/form bodies up to 1 MB, a hard 9 MB ceiling before any
+  parser runs, and `VISION_UPLOAD_LIMITS` (8 MB, one file) for the future
+  vision upload route. An oversized body returns `413` with the usual error
+  shape.
+- **Rate limits** (per IP, per route) — `100/min` by default, `10/min` for
+  `/api/guide/*`, `20/min` for `/api/vision/*`. Limits are applied by path so
+  P4 and P7 get them without extra decorators; blocked requests return `429`
+  and `Retry-After`.
+- **Health** — `GET /api/health` reports `database`, `vision` and `llm`.
+  Vision is probed with a 1.5 s timeout and degrades to `mode: "fallback"`
+  instead of failing the API; the LLM check only reports whether an API key is
+  configured (no paid probe).
+
 ## Tests
 
 ```bash
