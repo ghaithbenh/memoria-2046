@@ -1,6 +1,20 @@
 {
+  "brand": {
+    "name": "Museum 2046",
+    "tagline": "Memory & future"
+  },
+  "meta": {
+    "defaultTitle": "Museum 2046 — The museum of human achievements",
+    "defaultDescription": "Museum 2046 is a fictional museum devoted to humanity's achievements from 2006 to 2046. A night visit between memory and future, created for La Nuit de l'Info 2026.",
+    "ogImageAlt": "Museum 2046, the museum of human achievements."
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
   "navigation": {
     "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
     "home": "Home",
     "timeline": "Timeline",
     "tours": "Tours",
@@ -8,99 +22,427 @@
     "scan": "Scan",
     "collection": "Collection",
     "about": "About",
-    "mobileLabel": "Mobile navigation",
     "menuTitle": "Menu",
     "menuDescription": "Browse the museum at night.",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "skipToContent": "Skip to main content",
-    "footer": {
-      "tagline": "A fictional museum of humanity's achievements, from 2006 to 2046. A project made for La Nuit de l'Info 2026.",
-      "credits": "Credits",
-      "accessibilityStatement": "Accessibility statement",
-      "aboutMuseum": "About the museum",
-      "copyright": "© 2046 Museum 2046 — a work of fiction.",
-      "event": "La Nuit de l'Info 2026"
-    }
+    "footerLabel": "Footer links"
+  },
+  "footer": {
+    "tagline": "A fictional museum of humanity's achievements, from 2006 to 2046. A project made for La Nuit de l'Info 2026.",
+    "credits": "Credits",
+    "accessibilityStatement": "Accessibility statement",
+    "aboutMuseum": "About the museum",
+    "copyright": "© 2046 Museum 2046 — a work of fiction.",
+    "event": "La Nuit de l'Info 2026"
   },
   "buttons": {
+    "enterMuseum": "Enter the museum",
+    "guidedTour": "Take a guided tour",
+    "viewCollection": "View the collection",
+    "exploreCollection": "Explore all {{count}} works",
     "exploreTimeline": "Explore the timeline",
     "guidedTours": "Guided tours",
+    "openVisit": "Open the tour",
     "backHome": "Back to the home page",
     "backToMuseum": "Back to the museum",
-    "viewCollection": "View the collection",
+    "backToCollection": "Back to the collection",
+    "allTours": "All tours",
+    "viewExample": "View a sample work",
     "search": "Search",
     "retry": "Try again",
     "close": "Close",
+    "reset": "Reset",
     "openGuide": "Open the guide",
-    "languageSwitch": "Change language"
+    "languageSwitch": "Change language",
+    "open": "Open",
+    "soon": "Coming soon"
   },
-  "empty": {
-    "searchPlaceholder": "e.g. Paris Agreement, fusion, care…",
-    "searchLabel": "Search the catalogue",
-    "searchQueryEmpty": "Type a keyword to start.",
-    "searchNoResults": "No results for this search.",
-    "searchNoResultsHint": "Try another keyword or browse the collection.",
-    "collectionEmpty": "No pieces match these filters.",
-    "roomEmpty": "This room is still empty — memories are on their way.",
-    "tourEmpty": "This tour has no stops yet."
+  "common": {
+    "loadingPage": "Loading the page…",
+    "minutes": "{{count}} min",
+    "works_one": "{{count}} work",
+    "works_other": "{{count}} works",
+    "step": "P{{step}} — coming soon",
+    "period": "2006—2046",
+    "fortyYears": "40 years",
+    "language": "Language",
+    "switchToFrench": "Switch to French",
+    "switchToEnglish": "Switch to English"
   },
-  "error": {
-    "pageLoadFailed": "The page could not be loaded.",
-    "genericTitle": "Something went wrong",
-    "networkLost": "The connection to the museum was lost. Please try again in a moment.",
-    "guideOffline": "The guide is briefly offline — please try again in a moment.",
-    "imageUnavailable": "Image unavailable right now."
+  "card": {
+    "roomImageAlt": "{{name}} — view of the room"
   },
-  "hero": {
-    "eventBadge": "La Nuit de l'Info 2026",
-    "titleLead": "The museum of what",
-    "titleHighlight": "we have accomplished",
-    "lead": "A night visit through a vault of memory: the inventions, promises and ordinary gestures that shaped 2006–2046.",
-    "quote": "\u201cWhat we keep says what we want to become.\u201d",
-    "quoteCaption": "Night opening — permanent collection",
-    "vaultLabel": "Vault / 2046",
-    "sectionEyebrow": "Collection",
-    "sectionTitle": "Enter the vault",
-    "entryTimeline": {
-      "title": "Timeline",
-      "description": "Forty years of inventions, from 2006 to 2046."
+  "era": {
+    "past": "PAST",
+    "future": "FUTURE"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "activateLight": "Switch to the light theme",
+    "activateDark": "Switch to the dark theme"
+  },
+  "accessibility": {
+    "menuButton": "Open the accessibility menu",
+    "menuTitle": "Accessibility",
+    "menuDescription": "Adjust the museum to the way you read. Your choices are saved on this device.",
+    "textSize": "Text size",
+    "textSize100": "100%",
+    "textSize115": "115%",
+    "textSize130": "130%",
+    "highContrast": "High contrast",
+    "highContrastDescription": "Opaque backgrounds and stronger text.",
+    "dyslexicFont": "Dyslexia-friendly font",
+    "dyslexicFontDescription": "Uses Atkinson Hyperlegible.",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionDescription": "Freezes movement and transitions.",
+    "underlineLinks": "Underline links",
+    "underlineLinksDescription": "Find links without relying on colour.",
+    "reset": "Reset settings"
+  },
+  "home": {
+    "eyebrow": "La Nuit de l'Info 2026 · Fictional museum",
+    "titleLead": "You saw 2046.",
+    "titleHighlight": "Now help us remember it.",
+    "lead": "A night visit through a vault of memory: the inventions, the promises and the ordinary gestures that shaped 2006—2046.",
+    "stats": {
+      "works": "works",
+      "rooms": "rooms",
+      "years": "40 years",
+      "period": "2006—2046"
     },
-    "entryCollection": {
-      "title": "Collection",
-      "description": "Browse the pieces by era, from past to future."
+    "roomsEyebrow": "The six rooms",
+    "roomsTitle": "Six ways to remember.",
+    "roomsLead": "Each room gathers works that answer one another: a vaccine, a cool roof, a rover, a song.",
+    "roomsCta": "View the collection",
+    "featuredEyebrow": "Three works to begin",
+    "featuredTitle": "Enter through a single work.",
+    "featuredLead": "A treaty, an image of the sky and an everyday gesture: three different doors to the same question.",
+    "featuredCta": "Explore all {{count}} works",
+    "visitEyebrow": "How to visit",
+    "visitTitle": "Four ways in, one night.",
+    "visitLead": "Walk the museum in order, at random, or while listening to someone else tell the story.",
+    "steps": {
+      "timeline": {
+        "title": "Timeline",
+        "description": "Cross forty years of inventions, year after year, from 2006 to 2046."
+      },
+      "tours": {
+        "title": "Guided tours",
+        "description": "Follow an audio story through the rooms, without rushing."
+      },
+      "guide": {
+        "title": "Guide",
+        "description": "Ask the museum guide a question and go deeper into the details."
+      },
+      "camera": {
+        "title": "Camera mode",
+        "description": "Frame a work so the museum recognises it and opens its story."
+      }
     },
-    "entrySearch": {
-      "title": "Search",
-      "description": "Find a room, a piece or a keyword."
-    },
-    "entryScan": {
-      "title": "Scan",
-      "description": "Recognise a piece with your camera."
+    "closingEyebrow": "Last stop",
+    "closingTitle": "The night only lasts so long.",
+    "closingLead": "Enter through the timeline, then let the rooms decide what comes next.",
+    "visual": {
+      "label": "Museum 2046 time dial: the years 2006 to 2046 orbit a luminous portal.",
+      "past": "Past · 2006",
+      "future": "Future · 2046",
+      "vault": "VAULT"
     }
   },
   "about": {
+    "seoTitle": "About",
+    "seoDescription": "The concept of Museum 2046, the seven-person team, the tech stack, the image credits and the accessibility statement.",
     "eyebrow": "About",
     "title": "The museum, at night, in 2046",
-    "lead": "Museum 2046 is an interactive work of fiction: a vault where collective memory becomes a place you can visit.",
-    "creditsTitle": "Credits",
-    "creditsBody1": "Museum 2046 was imagined and developed for La Nuit de l'Info 2026. The catalogue, the stories and the tours are demonstration content.",
-    "creditsBody2": "Interface: React, Vite, Tailwind CSS and shadcn/ui components. Data: NestJS API and PostgreSQL. Art direction \u201cNocturne Vault\u201d.",
-    "creditsBody3": "The brands and institutions cited belong to their respective owners; any resemblance to a real museum would be purely coincidental."
+    "lead": "Museum 2046 is an interactive work of fiction: a vault where collective memory becomes a place you can visit, between the real achievements of 2006 and the promises of 2046.",
+    "concept": {
+      "fiction": {
+        "title": "A fictional museum",
+        "description": "Museum 2046 imagines a place built in 2046 to look back at what humanity accomplished between 2006 and that date. Nothing is invented without a root in reality."
+      },
+      "eras": {
+        "title": "Two eras, one room",
+        "description": "PAST works tell what happened. FUTURE works push a technology or a promise to its plausible consequence. Visitors move from one to the other without a wall."
+      },
+      "memory": {
+        "title": "An active memory",
+        "description": "The vault is not a tomb: every object is linked to a story, an impact and other objects. Remembering becomes a way of choosing what we still want to do."
+      }
+    },
+    "team": {
+      "eyebrow": "The team",
+      "title": "Seven roles, one night.",
+      "lead": "A La Nuit de l'Info project is built by several people. These are the seven roles that carried the museum, from the story to going live.",
+      "roles": {
+        "direction": {
+          "title": "Project direction",
+          "description": "Keeps the course, the deadlines and the coherence between the museum's eight steps."
+        },
+        "narrative": {
+          "title": "Story & mediation",
+          "description": "Writes the texts, checks the facts and gives each work a clear voice."
+        },
+        "design": {
+          "title": "Design & accessibility",
+          "description": "Shapes the interface and defends a museum that is readable, contrasted and usable by everyone."
+        },
+        "frontend": {
+          "title": "Front-end",
+          "description": "Assembles the pages with React, shared components and transitions."
+        },
+        "api": {
+          "title": "API & data",
+          "description": "Builds the catalogue, the shared contracts and the PostgreSQL database."
+        },
+        "ai": {
+          "title": "AI & vision",
+          "description": "Prepares the conversational guide and visual recognition of the works."
+        },
+        "quality": {
+          "title": "Quality & launch",
+          "description": "Tests, measures, documents and prepares the night's deployment."
+        }
+      }
+    },
+    "stack": {
+      "eyebrow": "Tech stack",
+      "title": "Simple tools, a readable story.",
+      "lead": "The museum favours technologies that keep content at the centre: shared components, typed contracts and verifiable data.",
+      "groups": {
+        "interface": {
+          "title": "Interface",
+          "items": [
+            "React 18",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS",
+            "shadcn/ui",
+            "Framer Motion",
+            "TanStack Query"
+          ]
+        },
+        "data": {
+          "title": "Data",
+          "items": [
+            "NestJS",
+            "Prisma",
+            "PostgreSQL",
+            "Zod",
+            "Shared contracts",
+            "HTTP cache"
+          ]
+        },
+        "vision": {
+          "title": "Vision & AI",
+          "items": [
+            "FastAPI",
+            "CLIP",
+            "Conversational guide",
+            "SSE",
+            "Visual recognition"
+          ]
+        },
+        "quality": {
+          "title": "Quality",
+          "items": [
+            "API tests",
+            "Lighthouse",
+            "WCAG 2.2 AA",
+            "npm workspaces",
+            "Documentation"
+          ]
+        }
+      }
+    },
+    "credits": {
+      "eyebrow": "Credits",
+      "title": "The images and their sources.",
+      "lead": "Every visual in the catalogue is traced in packages/content/credits.json. Photographs come from Wikimedia Commons; future works were illustrated by AI from documented prompts.",
+      "commonsTitle": "Wikimedia Commons images",
+      "commonsDescription": "Free photographs and documents, referenced one by one in packages/content/credits.json.",
+      "generatedTitle": "Generated illustrations",
+      "generatedDescription": "Speculative visuals created for future works from the prompts kept in the repository.",
+      "showEntries": "View the {{count}} entries",
+      "commonsSource": "Wikimedia Commons",
+      "generatedSource": "Generated illustration",
+      "note": "The brands and institutions cited belong to their respective owners. Future works are fiction; any resemblance to a real museum would be purely coincidental."
+    },
+    "accessibility": {
+      "eyebrow": "Accessibility",
+      "title": "A museum for everyone.",
+      "lead": "We target WCAG 2.2 AA and fix barriers as soon as they appear.",
+      "body": "The museum can be explored entirely by keyboard, with a skip link to the content, visible focus and a coherent heading structure. Catalogue images have alt text; era badges are always written out, never signalled by colour alone.",
+      "points": {
+        "contrast": "Sufficient contrast in light and dark themes.",
+        "motion": "Animations disabled with “reduce motion”.",
+        "text": "Text can be resized without losing content.",
+        "navigation": "Mobile navigation and accessibility menu usable by keyboard."
+      },
+      "feedback": "Found an access problem? Open an <0>issue on the GitHub repository</0>. Feedback is reviewed and addressed in a future version of the museum."
+    }
   },
-  "accessibility": {
-    "title": "Accessibility statement",
-    "body1": "We target WCAG 2.2 AA: sufficient contrast, full keyboard navigation, a skip link to the content, visible focus and a coherent heading structure.",
-    "body2": "Animations automatically respect the system preference to reduce motion. An equivalent setting is available in the header's accessibility menu.",
-    "body3": "Found an access problem? Feedback is welcome: it will be addressed in a future version of the museum.",
-    "menuTitle": "Accessibility menu",
-    "reduceMotion": "Reduce motion",
-    "highContrast": "High contrast",
-    "largeText": "Larger text"
+  "timeline": {
+    "seoTitle": "Timeline",
+    "seoDescription": "Forty years of human achievements, from 2006 to 2046: explore the Museum 2046 timeline, year after year.",
+    "eyebrow": "2006 — 2046",
+    "title": "Timeline",
+    "lead": "Forty years of human achievements, from the known present to the promises of the future.",
+    "placeholderStep": "P2 — coming soon",
+    "placeholder": "The interactive timeline, era filters and links to each work arrive in the next step. This route is already lazy-loaded and ready to receive the chronology.",
+    "exampleCta": "View a sample work"
+  },
+  "collection": {
+    "seoTitle": "The collection",
+    "seoDescription": "The permanent collection of Museum 2046: the achievements of the past (2006–2026) and the promises of the future (2027–2046).",
+    "eyebrow": "Permanent collection",
+    "title": "The collection",
+    "lead": "Two eras, one question: what do we choose to keep?",
+    "pastTab": "Past — 2006 to 2026",
+    "futureTab": "Future — 2027 to 2046",
+    "pastLead": "What has already happened.",
+    "futureLead": "What 2046 says about us.",
+    "placeholderStep": "P3 — coming soon",
+    "pastPlaceholder": "Past works, sorted and filterable by room, arrive with the collection page. Example route: <0>{{example}}</0>.",
+    "futurePlaceholder": "Speculative future works will be presented with the same rigour as the past. Example route: <0>{{example}}</0>.",
+    "exampleParis": "The Paris Agreement (2015)",
+    "exampleRoof": "Cool roof (2028)"
+  },
+  "room": {
+    "seoTitle": "{{name}} — Room",
+    "seoDescription": "The {{name}} room at Museum 2046: its works, its story and the human achievements it gathers.",
+    "eyebrow": "Room",
+    "titleFallback": "Room",
+    "lead": "A chamber of the vault, devoted to one field of human achievement.",
+    "placeholderStep": "P3 — coming soon",
+    "placeholderBefore": "This room will show its description, its works sorted by year and its own colours. The route ",
+    "placeholderAfter": " is already resolved and loaded on demand.",
+    "back": "Back to the collection"
+  },
+  "exhibit": {
+    "seoTitle": "{{name}} — Work",
+    "seoDescription": "Discover {{name}} at Museum 2046: its story, its impact and the works that answer it.",
+    "eyebrow": "Work",
+    "titleFallback": "Work",
+    "lead": "An object of memory, told through its story, its impact and its links.",
+    "placeholderStep": "P3 — coming soon",
+    "placeholderBefore": "The full record — image, story, impact, room and related works — arrives with the collection step. The route ",
+    "placeholderAfter": " is already in place.",
+    "back": "Back to the collection"
+  },
+  "tours": {
+    "seoTitle": "Guided tours",
+    "seoDescription": "Narrative routes through Museum 2046: climate, medicine, space and a full five-minute tour.",
+    "eyebrow": "Guided tours",
+    "title": "Routes",
+    "lead": "Narrative routes through the museum, designed to be listened to as much as looked at.",
+    "sampleTitle": "Climate saved",
+    "sampleDescription": "A climate promise, from the conference hall to a school roof.",
+    "open": "Open the tour",
+    "placeholderStep": "P5 — coming soon",
+    "placeholderBefore": "The full list of tours and the audio player arrive with narration. This page already consumes ",
+    "placeholderAfter": "."
+  },
+  "tour": {
+    "seoTitle": "{{name}} — Guided tour",
+    "seoDescription": "Follow the {{name}} guided tour at Museum 2046, stop after stop.",
+    "eyebrow": "Guided tour",
+    "titleFallback": "Tour",
+    "lead": "An ordered route, with narration and stops in front of the works.",
+    "placeholderStep": "P5 — coming soon",
+    "placeholderBefore": "The stops, audio narration and progress arrive with the tour step. The route ",
+    "placeholderMiddle": " already loads its data through ",
+    "placeholderAfter": ".",
+    "backAll": "All tours"
+  },
+  "search": {
+    "seoTitle": "Search",
+    "seoDescription": "Search for a room, a work or a word from the story in the Museum 2046 catalogue.",
+    "eyebrow": "Search",
+    "title": "Search the museum",
+    "lead": "A room, a work, a word from the story: find any fragment of the collection.",
+    "label": "Search the catalogue",
+    "placeholder": "e.g. Paris Agreement, fusion, care…",
+    "submit": "Search",
+    "toastTitle": "Search",
+    "toastQuery": "“{{query}}” — full-text search arrives with the next step.",
+    "toastEmpty": "Type a keyword to start.",
+    "placeholderStep": "P5 — coming soon",
+    "placeholderBefore": "Search will query ",
+    "placeholderMiddle": " through the ",
+    "placeholderAfter": " hook, with results, filters and an empty state."
+  },
+  "scan": {
+    "seoTitle": "Scan a work",
+    "seoDescription": "Frame a work with your camera: Museum 2046 recognises the piece and opens its story.",
+    "eyebrow": "Vision",
+    "title": "Scan a work",
+    "lead": "Frame a work with your camera: the museum recognises the piece and opens its story.",
+    "cameraTitle": "Camera waiting",
+    "cameraBody": "Camera access, capture and visual matching arrive in step P7. The header camera button is already an entry point.",
+    "module": "Vision module — coming soon",
+    "placeholderStep": "P7 — coming soon",
+    "placeholderBefore": "This page will consume ",
+    "placeholderMiddle": " and display matches with a confidence score."
   },
   "notFound": {
-    "code": "Error 404",
-    "title": "Room not found",
-    "line": "This room hasn't been built yet... come back in 2046"
+    "seoTitle": "Room not found",
+    "seoDescription": "This room of Museum 2046 has not been built yet. Come back in 2046 or explore the wings already open.",
+    "code": "Error 404 · Unbuilt wing",
+    "title": "This room hasn't been built yet.",
+    "lead": "Come back in 2046 — or choose a wing that is already open. The museum's memory keeps being written elsewhere.",
+    "backHome": "Back to the home page",
+    "viewCollection": "View the collection",
+    "openTimeline": "Open the timeline"
+  },
+  "guide": {
+    "tooltip": "AI guide",
+    "aria": "Open the guide (coming soon)",
+    "toastTitle": "AI guide",
+    "toastDescription": "The conversational guide arrives with the next step."
+  },
+  "camera": {
+    "tooltip": "Visual recognition",
+    "aria": "Visual recognition",
+    "toastTitle": "Visual recognition",
+    "toastDescription": "The camera arrives with the next step."
+  },
+  "memory": {
+    "label": "Museum memory — module coming soon",
+    "short": "Memory"
+  },
+  "dev": {
+    "seoTitle": "Component kit",
+    "seoDescription": "Development gallery of the shared components of Museum 2046.",
+    "eyebrow": "Dev only",
+    "title": "Component kit",
+    "lead": "Every shared component is rendered side by side in light and dark themes. This route is only available in development.",
+    "component": "Component",
+    "pageTitle": "Page title",
+    "pageLead": "Eyebrow, title, lead and actions — the same structure on every page.",
+    "action": "Action",
+    "eraBadge": "EraBadge",
+    "exhibitCard": "ExhibitCard",
+    "roomCard": "RoomCard",
+    "skeletonCards": "Skeletons — cards",
+    "skeletonDetail": "Skeletons — detail pages",
+    "emptyState": "EmptyState",
+    "emptyTitle": "No works found",
+    "emptyDescription": "Try another keyword or remove the filters to find the full collection again.",
+    "resetFilters": "Reset filters",
+    "errorState": "ErrorState",
+    "visuallyHidden": "VisuallyHidden",
+    "visibleText": "Visible text.",
+    "hiddenText": "This addition is for screen readers only.",
+    "toastTitle": "New attempt",
+    "toastDescription": "Demonstration component."
+  },
+  "errors": {
+    "genericTitle": "Something went wrong",
+    "pageLoadFailed": "The page could not be loaded.",
+    "catalogTitle": "The catalogue is temporarily unavailable",
+    "catalogDescription": "The connection to the museum failed. Check your network, then try again."
   }
 }

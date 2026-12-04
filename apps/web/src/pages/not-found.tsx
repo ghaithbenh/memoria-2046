@@ -1,4 +1,5 @@
 import { ArrowLeft, Compass } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { Container } from '@/components/container';
@@ -7,11 +8,13 @@ import { Seo } from '@/components/seo';
 import { Button } from '@/components/ui/button';
 
 export default function NotFoundPage() {
+  const { t } = useTranslation();
+
   return (
     <>
       <Seo
-        title="Salle introuvable"
-        description="Cette salle du Museum 2046 n'a pas encore été construite. Revenez en 2046 ou explorez les ailes déjà ouvertes."
+        title={t('notFound.seoTitle')}
+        description={t('notFound.seoDescription')}
         noindex
       />
 
@@ -26,34 +29,31 @@ export default function NotFoundPage() {
 
             <div className="relative">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
-                Erreur 404 · Aile non construite
+                {t('notFound.code')}
               </p>
               <p className="mt-6 font-display text-7xl leading-none text-primary/30 md:text-8xl">
                 404
               </p>
-              <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">
-                Cette salle n&apos;a pas encore été construite.
-              </h1>
+              <h1 className="mt-3 text-4xl leading-[1.05] md:text-5xl">{t('notFound.title')}</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Revenez en 2046 — ou choisissez une aile déjà ouverte. La mémoire du musée continue
-                de s&apos;écrire ailleurs.
+                {t('notFound.lead')}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild>
                   <Link to="/">
                     <ArrowLeft aria-hidden="true" />
-                    Retour à l&apos;accueil
+                    {t('notFound.backHome')}
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
                   <Link to="/collection">
                     <Compass aria-hidden="true" />
-                    Voir la collection
+                    {t('notFound.viewCollection')}
                   </Link>
                 </Button>
                 <Button asChild variant="ghost">
-                  <Link to="/timeline">Ouvrir la chronologie</Link>
+                  <Link to="/timeline">{t('notFound.openTimeline')}</Link>
                 </Button>
               </div>
             </div>

@@ -48,6 +48,11 @@
     @apply text-pretty;
   }
 
+  /* Long file paths and URLs must wrap instead of widening the page at 130% text. */
+  :where(p, li, dd, dt, figcaption, td, th) {
+    overflow-wrap: anywhere;
+  }
+
   ::selection {
     background: hsl(var(--primary) / 0.35);
     color: hsl(var(--foreground));
@@ -59,7 +64,7 @@
 
   /* Skip link: hidden until keyboard focus. */
   .skip-link {
-    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground shadow-vault transition-transform duration-200 focus-visible:translate-y-0;
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground shadow-vault transition-transform duration-200 focus-visible:translate-y-0;
   }
 }
 
@@ -177,9 +182,149 @@
 /* Explicit user preference from the accessibility menu. */
 [data-reduce-motion='true'] *,
 [data-reduce-motion='true'] *::before,
-[data-reduce-motion='true'] *::after {
+[data-reduce-motion='true'] *::after,
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+html.reduce-motion {
+  scroll-behavior: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility preferences (Step 4). Classes live on <html> and are applied
+   before first paint by the inline script in index.html.
+   -------------------------------------------------------------------------- */
+html.text-size-115 {
+  font-size: 115%;
+}
+
+html.text-size-130 {
+  font-size: 130%;
+}
+
+html.font-dyslexic {
+  --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-display: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible', ui-monospace, monospace;
+}
+
+html.font-dyslexic body {
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+}
+
+/*
+ * Underline every link so colour is never the only cue, but never underline
+ * whole cards or image links — their titles stay readable as blocks.
+ */
+html.underline-links a:not(.skip-link) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+html.underline-links a:has(article),
+html.underline-links a:has(img) {
+  text-decoration-line: none;
+}
+
+/* High contrast: opaque surfaces, near-black/near-white ink, strong outlines. */
+html.high-contrast {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --primary: 38 100% 23%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 228 100% 32%;
+  --accent-foreground: 0 0% 100%;
+  --secondary: 0 0% 92%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 16%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 228 100% 32%;
+  --past: 27 100% 24%;
+  --past-foreground: 0 0% 100%;
+  --future: 228 100% 30%;
+  --future-foreground: 0 0% 100%;
+  --atmosphere-bottom: 0 0% 100%;
+}
+
+html.high-contrast.dark {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 48 100% 62%;
+  --primary-foreground: 0 0% 0%;
+  --accent: 228 100% 78%;
+  --accent-foreground: 0 0% 0%;
+  --secondary: 0 0% 14%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 86%;
+  --border: 0 0% 70%;
+  --input: 0 0% 70%;
+  --ring: 48 100% 62%;
+  --past: 27 100% 70%;
+  --past-foreground: 0 0% 0%;
+  --future: 228 100% 80%;
+  --future-foreground: 0 0% 0%;
+  --atmosphere-bottom: 0 0% 0%;
+}
+
+html.high-contrast body::before {
+  background: hsl(var(--background));
+}
+
+html.high-contrast .vault-grid {
+  background-image: none;
+}
+
+html.high-contrast [class*='bg-background/'],
+html.high-contrast [class*='bg-card/'] {
+  background-color: hsl(var(--background));
+}
+
+/* A thicker, persistent focus ring for the whole museum. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Header reflow. Scaling the root font size also enlarges the header; keep the
+   essential controls (language, accessibility, menu) on screen rather than
+   letting them overflow.
+   -------------------------------------------------------------------------- */
+html.text-size-115 .header-secondary,
+html.text-size-130 .header-secondary {
+  display: none;
+}
+
+@media (max-width: 379px) {
+  .brand-copy {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  html.text-size-115 .brand-copy,
+  html.text-size-130 .brand-copy {
+    display: none;
+  }
+}
+

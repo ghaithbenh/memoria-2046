@@ -10,17 +10,47 @@
     <meta name="msapplication-TileColor" content="#0B0D12" />
     <script>
       (function () {
+        var root = document.documentElement;
         try {
-          var stored = window.localStorage.getItem('museum:theme');
+          var storedTheme = window.localStorage.getItem('museum:theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          var isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
           var theme = isDark ? 'dark' : 'light';
-          var root = document.documentElement;
           root.classList.toggle('dark', isDark);
           root.dataset.theme = theme;
           root.style.colorScheme = theme;
+
+          var language = window.localStorage.getItem('museum:language');
+          if (language === 'en' || language === 'fr') {
+            root.lang = language;
+          }
+
+          var textSize = window.localStorage.getItem('museum:text-size');
+          if (textSize === '115' || textSize === '130') {
+            root.classList.add('text-size-' + textSize);
+          } else {
+            root.classList.add('text-size-100');
+          }
+
+          if (window.localStorage.getItem('museum:high-contrast') === 'true') {
+            root.classList.add('high-contrast');
+          }
+          if (window.localStorage.getItem('museum:dyslexic-font') === 'true') {
+            root.classList.add('font-dyslexic');
+          }
+          if (window.localStorage.getItem('museum:underline-links') === 'true') {
+            root.classList.add('underline-links');
+          }
+
+          var storedMotion = window.localStorage.getItem('museum:reduce-motion');
+          var reduceMotion =
+            storedMotion === 'true' ||
+            (storedMotion !== 'false' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          root.classList.toggle('reduce-motion', reduceMotion);
+          root.dataset.reduceMotion = String(reduceMotion);
         } catch (error) {
-          document.documentElement.classList.add('dark');
+          root.classList.add('dark', 'text-size-100');
         }
       })();
     </script>
@@ -32,7 +62,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <title>Museum 2046</title>
@@ -41,6 +71,7 @@
     <div id="root"></div>
     <noscript>
       <p style="font-family: sans-serif; padding: 2rem; text-align: center">
+        Museum 2046 needs JavaScript to open its rooms. Enable it and reload the page.<br />
         Museum 2046 a besoin de JavaScript pour ouvrir ses salles. Activez-le puis rechargez la
         page.
       </p>

@@ -1,5 +1,6 @@
 // Usage: <ThemeToggle /> in the header; reads and toggles ThemeProvider state.
 import { Moon, Sun } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/app/theme-provider';
 import { Button } from '@/components/ui/button';
@@ -7,8 +8,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 export function ThemeToggle() {
   const { resolvedTheme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
   const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
-  const label = nextTheme === 'dark' ? 'Activer le thème sombre' : 'Activer le thème clair';
+  const label = nextTheme === 'dark' ? t('theme.activateDark') : t('theme.activateLight');
 
   return (
     <Tooltip>
@@ -24,7 +26,9 @@ export function ThemeToggle() {
           {resolvedTheme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
         </Button>
       </TooltipTrigger>
-      <TooltipContent>{nextTheme === 'dark' ? 'Thème sombre' : 'Thème clair'}</TooltipContent>
+      <TooltipContent>
+        {nextTheme === 'dark' ? t('theme.dark') : t('theme.light')}
+      </TooltipContent>
     </Tooltip>
   );
 }
