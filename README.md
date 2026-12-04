@@ -173,6 +173,10 @@ They are applied as classes/attributes on `<html>` by
 Atkinson Hyperlegible is loaded for the dyslexia-friendly option. Every
 control keeps a visible focus ring and a 44 px minimum touch target.
 
+## DocAgent (document assistant)
+
+`/atelier` is DocAgent, the curator's workshop: five agents (Analyst, Corrector, Checker, Archivist, Synthesis) plus a chat Editor analyse, correct, check and restructure a draft exhibit sheet. Every change is previewed before it is accepted, and the sheet exports as Markdown, text or museum JSON. It runs on Claude (`claude-opus-5-5`, structured outputs) when `ANTHROPIC_API_KEY` is set and on deterministic rules otherwise. Architecture, agents and API: [docs/DOCAGENT.md](docs/DOCAGENT.md).
+
 ## API hardening
 
 - **Request logs** — one line per request (`method path status duration size

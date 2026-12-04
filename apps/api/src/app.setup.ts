@@ -110,6 +110,7 @@ export function configureApp(app: INestApplication): void {
     .addTag('rooms', 'Themed rooms and their exhibits')
     .addTag('exhibits', 'Search the collection and read exhibit stories')
     .addTag('tours', 'Guided tours and their ordered stops')
+    .addTag('docagent', 'DocAgent: multi-agent document assistant for exhibit sheets')
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);

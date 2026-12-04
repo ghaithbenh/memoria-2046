@@ -27,7 +27,8 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "skipToContent": "Skip to main content",
-    "footerLabel": "Footer links"
+    "footerLabel": "Footer links",
+    "atelier": "Workshop"
   },
   "footer": {
     "tagline": "A fictional museum of humanity's achievements, from 2006 to 2046. A project made for La Nuit de l'Info 2026.",
@@ -665,6 +666,219 @@
         "q": "“Offline” appears",
         "a": "The first wake needs the internet to load the model. Offline, the keyboard and buttons still work."
       }
+    }
+  },
+  "docagent": {
+    "seoTitle": "DocAgent — the curator’s workshop",
+    "seoDescription": "A multi-agent document assistant that analyses, corrects, checks and structures the museum’s exhibit sheets.",
+    "eyebrow": "DOCAGENT · CURATOR’S WORKSHOP",
+    "title": "Propose a work for the museum",
+    "lead": "Write or import the sheet for a human achievement. Five agents read it: they correct it, find inconsistencies, turn it into an exhibit sheet and sum it up. You preview every change before you accept it.",
+    "mode": {
+      "checking": "Connecting to the agents…",
+      "offline": "API unreachable",
+      "ai": "Agents connected to {{model}}",
+      "rules": "Rules mode (no Claude key)"
+    },
+    "rail": "Analysis agents",
+    "agents": {
+      "analyst": {
+        "name": "Analyst",
+        "role": "meaning, tone, readability"
+      },
+      "corrector": {
+        "name": "Corrector",
+        "role": "spelling, style"
+      },
+      "checker": {
+        "name": "Checker",
+        "role": "inconsistencies, gaps"
+      },
+      "archivist": {
+        "name": "Archivist",
+        "role": "builds the sheet"
+      },
+      "synthesizer": {
+        "name": "Synthesis",
+        "role": "verdict and priorities"
+      },
+      "editor": {
+        "name": "Editor",
+        "role": "plain-language instructions"
+      }
+    },
+    "state": {
+      "idle": "WAITING",
+      "running": "READING…",
+      "rules": "RULES",
+      "fallback": "FALLBACK"
+    },
+    "document": "Document",
+    "editorLabel": "Sheet text",
+    "placeholder": "Paste or write the sheet here, or drop a file (.txt, .md, .docx, .html, .json).\n\nTip: header lines such as “Title: …”, “Year: …”, “Room: …” help the Archivist.",
+    "count": "{{count}} / {{max}} characters",
+    "stale": "The text changed since the analysis",
+    "view": {
+      "label": "Document view",
+      "write": "WRITE",
+      "review": "PREVIEW"
+    },
+    "review": {
+      "label": "Preview of the changes",
+      "removed": "removed:",
+      "added": "added:",
+      "accept": "Accept: {{reason}}",
+      "reject": "Reject: {{reason}}",
+      "empty": "No pending changes."
+    },
+    "actions": {
+      "import": "Import",
+      "sample": "Sample",
+      "undo": "Undo",
+      "clear": "Clear",
+      "run": "Run the agents",
+      "rerun": "Run again",
+      "running": "The agents are working…"
+    },
+    "export": {
+      "label": "EXPORT",
+      "md": "Report .md",
+      "json": "Sheet .json",
+      "txt": "Text .txt",
+      "report": "DocAgent report",
+      "generated": "Generated on",
+      "verdict": "Verdict:",
+      "text": "Final text",
+      "stats": "Words · sentences · readability"
+    },
+    "results": "Agent results",
+    "tabs": {
+      "synthesis": "Synthesis",
+      "edits": "Corrections",
+      "issues": "Consistency",
+      "sheet": "Sheet",
+      "chat": "Chat"
+    },
+    "empty": "Run the agents to see the analysis. No idea? Load the sample: it has deliberate mistakes and inconsistencies.",
+    "synthesis": {
+      "readiness": "Museum readiness",
+      "strengths": "Strengths",
+      "priorities": "Priorities",
+      "summary": "What the text says",
+      "tone": "Tone",
+      "audience": "Audience",
+      "trace": "What each agent did"
+    },
+    "stats": {
+      "words": "WORDS",
+      "sentences": "SENTENCES",
+      "avg": "WORDS/SENT.",
+      "long": "LONG",
+      "readability": "READABILITY",
+      "minutes": "MIN"
+    },
+    "edits": {
+      "none": "No corrections proposed.",
+      "count_one": "{{count}} pending correction",
+      "count_other": "{{count}} pending corrections",
+      "acceptAll": "Accept all",
+      "accept": "Accept",
+      "reject": "Reject",
+      "dismiss": "Dismiss",
+      "stale": "No longer applies to the text."
+    },
+    "kinds": {
+      "spelling": "spelling",
+      "grammar": "grammar",
+      "typography": "typography",
+      "style": "style",
+      "clarity": "clarity",
+      "consistency": "consistency",
+      "rewrite": "rewrite"
+    },
+    "issues": {
+      "none": "No inconsistency found."
+    },
+    "severity": {
+      "error": "Blocking",
+      "warning": "Check",
+      "info": "Tip"
+    },
+    "issueKinds": {
+      "contradiction": "contradiction",
+      "missing": "missing",
+      "date": "date",
+      "era": "era",
+      "duplicate": "duplicate",
+      "length": "length",
+      "readability": "readability",
+      "other": "other"
+    },
+    "fields": {
+      "title": "Title",
+      "year": "Year",
+      "era": "Era",
+      "room": "Room",
+      "tags": "Tags",
+      "summary": "Summary",
+      "impact": "Impact",
+      "imageAlt": "Image",
+      "story": "Full story"
+    },
+    "era": {
+      "PAST": "Past (≤ 2026)",
+      "FUTURE": "Future (2027–2046)"
+    },
+    "sheet": {
+      "missing": "To fill in",
+      "similar": "Similar works already on display",
+      "noSimilar": "No similar work in the collection: this one is new."
+    },
+    "chat": {
+      "empty": "Give the Editor an instruction: it proposes changes that you preview before accepting.",
+      "you": "You",
+      "thinking": "THE EDITOR IS THINKING…",
+      "suggestions": "Quick instructions",
+      "label": "Your instruction",
+      "placeholder": "E.g. make the second paragraph shorter",
+      "needText": "Write a text first",
+      "send": "Send",
+      "review_one": "Preview {{count}} change",
+      "review_other": "Preview {{count}} changes",
+      "ask": {
+        "correct": "Fix the mistakes",
+        "kids": "Simplify it for 10-year-olds",
+        "sheet": "Turn the text into a sheet",
+        "dates": "Check the dates are consistent",
+        "summary": "Summarise it in one sentence",
+        "title": "Suggest a title"
+      }
+    },
+    "announce": {
+      "running": "The agents are analysing the document.",
+      "done": "Analysis done: score {{score}} out of 100, {{edits}} corrections and {{issues}} consistency points.",
+      "accepted": "Change accepted.",
+      "rejected": "Change rejected.",
+      "acceptedAll": "{{count}} changes accepted.",
+      "undone": "Last change undone.",
+      "imported": "File {{name}} imported."
+    },
+    "errors": {
+      "analyze": "The analysis failed. Check that the API is running, then try again.",
+      "chat": "I couldn’t reach the API. Try again.",
+      "import": {
+        "type": "Unsupported format: .txt, .md, .docx, .html or .json.",
+        "size": "File too large (2 MB maximum).",
+        "empty": "The file contains no text.",
+        "broken": "This file can’t be read."
+      }
+    },
+    "how": {
+      "title": "How does DocAgent work?",
+      "s1": "The Analyst, Corrector, Checker and Archivist read the text in parallel; the Synthesis agent then reads their results.",
+      "s2": "With a Claude key, each agent asks the model with its own instructions and answers in a validated format. Without a key, or if a call fails, it falls back to its deterministic rules: the workshop always works.",
+      "s3": "The Checker holds the sheet against the museum’s rules (2006–2046, past up to 2026) and against the collection to spot duplicates.",
+      "s4": "Nothing changes without you: each correction is previewed in the text and accepted or rejected. The JSON export follows the museum’s sheet format."
     }
   }
 }

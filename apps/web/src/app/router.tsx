@@ -17,6 +17,7 @@ const SearchPage = lazy(() => import('@/pages/search'));
 const ScanPage = lazy(() => import('@/pages/scan'));
 const CollectionPage = lazy(() => import('@/pages/collection'));
 const AboutPage = lazy(() => import('@/pages/about'));
+const DocAgentPage = lazy(() => import('@/pages/docagent'));
 const NotFoundPage = lazy(() => import('@/pages/not-found'));
 
 function withSuspense(element: ReactNode) {
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([
       { path: 'scan', element: withSuspense(<ScanPage />) },
       { path: 'collection', element: withSuspense(<CollectionPage />) },
       { path: 'about', element: withSuspense(<AboutPage />) },
+      { path: 'atelier', element: withSuspense(<DocAgentPage />) },
       ...devRoutes,
       { path: '*', element: withSuspense(<NotFoundPage />) },
     ],
