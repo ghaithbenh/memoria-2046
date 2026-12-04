@@ -40,17 +40,30 @@ const REST_POSE: Point2[] = [
   { x: 0.62, y: 0.66 }, { x: 0.64, y: 0.58 }, { x: 0.655, y: 0.52 }, { x: 0.67, y: 0.47 },
 ];
 
+export type DemoPose = 'one' | 'two' | 'open' | 'fist' | 'thumb';
+
 /**
- * A demo hand for the intro, in the same space as MediaPipe landmarks:
- * 'one' = index raised, 'two' = index + middle, 'open' = all fingers.
+ * A demo hand for the intro, in the same space as MediaPipe landmarks.
  * `dy` shifts the whole hand down (a flick).
  */
-export function demoHand(kind: 'one' | 'two' | 'open', dy = 0): Point2[] {
-  const raised = { one: [true, false, false, false], two: [true, true, false, false], open: [true, true, true, true] }[kind];
+export function demoHand(kind: DemoPose, dy = 0): Point2[] {
+  const raised = {
+    one: [true, false, false, false],
+    two: [true, true, false, false],
+    open: [true, true, true, true],
+    fist: [false, false, false, false],
+    thumb: [false, false, false, false],
+  }[kind];
+  const thumb: [number, number][] =
+    kind === 'thumb'
+      ? [[0.42, 0.78], [0.4, 0.68], [0.39, 0.59], [0.385, 0.5]]
+      : kind === 'fist'
+        ? [[0.44, 0.8], [0.46, 0.74], [0.49, 0.7], [0.52, 0.68]]
+        : [[0.42, 0.82], [0.37, 0.75], [0.33, 0.7], [0.3, 0.65]];
   const points: Point2[] = [];
   const add = (x: number, y: number) => points.push({ x: x - 0.12, y: y - 0.1 + dy, z: 0 });
   add(0.5, 0.9);
-  add(0.42, 0.82); add(0.37, 0.75); add(0.33, 0.7); add(0.3, 0.65);
+  thumb.forEach(([x, y]) => add(x, y));
   [0.44, 0.5, 0.56, 0.62].forEach((x, i) => {
     add(x, 0.64);
     add(x, 0.54);

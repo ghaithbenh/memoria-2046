@@ -342,11 +342,15 @@
       "label": "The Beyonder introduces itself",
       "tag": "Beyonder · Initialising",
       "hello": "I am the Beyonder.",
-      "carry": "I carry you through forty years of memories.",
+      "carry": "I carry you through forty years of memories, from 2006 to 2046.",
+      "how": "I follow your hand through the camera. No image is ever shown or sent.",
       "one": "☝ One finger down: one year into the future.",
       "two": "✌ Two fingers down: one year back into the past.",
+      "thumb": "👍 Thumb up, held: I jump to the other era.",
       "open": "✋ Open hand, held: I open the work.",
-      "camera": "Your camera is never shown. Show me your hand.",
+      "fist": "✊ Fist, held: I fall asleep and the camera turns off.",
+      "keyboard": "No camera? The arrow keys are enough.",
+      "ready": "Show me your hand.",
       "skip": "Skip",
       "start": "Start",
       "replay": "Replay the Beyonder intro"
@@ -549,6 +553,7 @@
     "label": "Museum 2046 introduction",
     "archive": "Archive 2046 · Mnemosyne",
     "boot": "Restoring memory…",
+    "years": "Forty years of human achievements.",
     "story1": "In 2046, memories of the future are fading.",
     "story2": "This museum keeps forty years of human achievements, from 2006 to 2046, so they are not forgotten.",
     "welcome": "Welcome to",
@@ -556,5 +561,8 @@
     "skip": "Skip intro",
     "escHint": "Esc to skip",
     "replay": "Replay the intro"
+  },
+  "voice": {
+    "label": "Beyonder voice"
   }
 }

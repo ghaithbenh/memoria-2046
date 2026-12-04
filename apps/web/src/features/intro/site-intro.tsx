@@ -4,13 +4,16 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { useScramble } from '@/features/vision/use-scramble';
+import { setVoicePreference, speak, stopSpeaking, voicePreference } from '@/features/voice/narrator';
+import { VoiceToggle } from '@/features/voice/voice-toggle';
 import '@/features/vision/vision-hud.css';
 import './intro.css';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
-/** Stage start times, in ms. */
-const STAGES = [0, 2600, 6800, 11600] as const;
-const END_MS = 15000;
+/** Shortest time each stage stays on screen (ms). With the voice on, a stage
+ *  also waits for its sentence to finish. */
+const STAGE_MIN = [2600, 4200, 5600, 3600] as const;
+const LAST = STAGE_MIN.length - 1;
 const YEARS_MS = 3800;
 
 function ScrambleText({ text, reduced, className }: { text: string; reduced: boolean; className?: string }) {
@@ -52,19 +55,60 @@ function YearCounter({ reduced }: { reduced: boolean }) {
  * counting up, the premise, then the museum. Skippable at any time.
  */
 export function SiteIntro({ onDone }: { onDone: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(voicePreference);
+  const [voiceBlocked, setVoiceBlocked] = useState(false);
   const skipRef = useRef<HTMLButtonElement>(null);
   const enterRef = useRef<HTMLButtonElement>(null);
+  const voiceRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<Element | null>(null);
+  const lineSignal = useRef<AbortController | null>(null);
+
+  /** What the Beyonder says on each stage. */
+  const stageText = (index: number) =>
+    [
+      t('intro.boot'),
+      t('intro.years'),
+      `${t('intro.story1')} ${t('intro.story2')}`,
+      `${t('intro.welcome')} ${t('brand.name')}.`,
+    ][index] ?? '';
+  const live = useRef({ stageText, lang: i18n.language, voiceOn, stage });
+  live.current = { stageText, lang: i18n.language, voiceOn, stage };
+
+  const say = useCallback(async (index: number) => {
+    lineSignal.current?.abort();
+    const controller = new AbortController();
+    lineSignal.current = controller;
+    const { stageText: text, lang } = live.current;
+    const result = await speak(text(index), lang, controller.signal);
+    // First visits have had no click yet: browsers refuse to speak until one.
+    if (result === 'blocked') setVoiceBlocked(true);
+  }, []);
+
+  const toggleVoice = () => {
+    const next = voiceBlocked ? true : !voiceOn;
+    setVoiceBlocked(false);
+    setVoiceOn(next);
+    setVoicePreference(next);
+    if (next) void say(live.current.stage);
+    else {
+      lineSignal.current?.abort();
+      stopSpeaking();
+    }
+  };
 
   const finish = useCallback(() => {
     if (leaving) return;
+    lineSignal.current?.abort();
+    stopSpeaking();
     setLeaving(true);
     window.setTimeout(onDone, reduced ? 0 : 600);
   }, [leaving, onDone, reduced]);
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
 
   // Modal behaviour: page behind is inert and does not scroll.
   useEffect(() => {
@@ -88,18 +132,34 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
   // The sequence. Reduced motion: one still screen, the visitor decides.
   useEffect(() => {
     if (reduced) {
-      setStage(STAGES.length - 1);
+      setStage(LAST);
       return;
     }
-    const timers = STAGES.slice(1).map((at, i) => window.setTimeout(() => setStage(i + 1), at));
-    timers.push(window.setTimeout(finish, END_MS));
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-    // `finish` changes when leaving starts; the schedule must not restart.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+    const controller = new AbortController();
+    const timers: number[] = [];
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => timers.push(window.setTimeout(resolve, ms)));
+
+    void (async () => {
+      for (let index = 0; index <= LAST; index++) {
+        if (controller.signal.aborted) return;
+        setStage(index);
+        await Promise.all([wait(STAGE_MIN[index]!), live.current.voiceOn ? say(index) : null]);
+        await wait(300);
+      }
+      if (!controller.signal.aborted) finishRef.current();
+    })();
+
+    return () => {
+      controller.abort();
+      lineSignal.current?.abort();
+      stopSpeaking();
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [reduced, say]);
 
   useEffect(() => {
-    if (stage === STAGES.length - 1) enterRef.current?.focus();
+    if (stage === LAST) enterRef.current?.focus();
   }, [stage]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -108,7 +168,7 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
       finish();
     } else if (event.key === 'Tab') {
       // Keep focus inside the intro.
-      const buttons = [skipRef.current, enterRef.current].filter(Boolean) as HTMLElement[];
+      const buttons = [voiceRef.current, enterRef.current, skipRef.current].filter(Boolean) as HTMLElement[];
       const at = buttons.indexOf(document.activeElement as HTMLElement);
       event.preventDefault();
       buttons[(at + (event.shiftKey ? buttons.length - 1 : 1)) % buttons.length]?.focus();
@@ -131,7 +191,7 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
       </h2>
       {/* Screen readers get the whole story at once instead of the animation. */}
       <p id="site-intro-text" className="sr-only">
-        {t('intro.boot')} {t('intro.story1')} {t('intro.story2')} {t('intro.welcome')}
+        {t('intro.boot')} {t('intro.years')} {t('intro.story1')} {t('intro.story2')} {t('intro.welcome')}
       </p>
 
       <div className="flex min-h-[20rem] w-full max-w-3xl flex-col items-center justify-center gap-8 text-center" aria-hidden="true">
@@ -146,7 +206,12 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
           </div>
         ) : null}
 
-        {stage === 1 ? <YearCounter reduced={reduced} /> : null}
+        {stage === 1 ? (
+          <div className="flex flex-col items-center gap-6">
+            <YearCounter reduced={reduced} />
+            <p className="intro-fade vh-mono vh-ash text-[11px] [animation-delay:0.8s]">{t('intro.years')}</p>
+          </div>
+        ) : null}
 
         {stage === 2 ? (
           <div className="flex flex-col items-center gap-5">
@@ -183,7 +248,10 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
           {t('intro.escHint')}
         </span>
         <div className="flex flex-wrap gap-3">
-          {stage === STAGES.length - 1 ? (
+          {!reduced ? (
+            <VoiceToggle ref={voiceRef} on={voiceOn} blocked={voiceBlocked} onToggle={toggleVoice} />
+          ) : null}
+          {stage === LAST ? (
             <button ref={enterRef} type="button" className="vh-btn" onClick={finish}>
               {t('intro.enter')}
             </button>

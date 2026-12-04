@@ -342,11 +342,15 @@
       "label": "Présentation du Beyonder",
       "tag": "Beyonder · Initialisation",
       "hello": "Je suis le Beyonder.",
-      "carry": "Je vous fais traverser quarante ans de souvenirs.",
+      "carry": "Je vous fais traverser quarante ans de souvenirs, de 2006 à 2046.",
+      "how": "Je suis votre main grâce à la caméra. Aucune image n’est affichée ni envoyée.",
       "one": "☝ Un doigt vers le bas : une année vers le futur.",
       "two": "✌ Deux doigts vers le bas : une année vers le passé.",
+      "thumb": "👍 Pouce levé, tenu : je saute à l’autre époque.",
       "open": "✋ Main ouverte, tenue : j’ouvre l’œuvre.",
-      "camera": "Votre caméra n’est jamais affichée. Montrez-moi votre main.",
+      "fist": "✊ Poing tenu : je m’endors et la caméra s’éteint.",
+      "keyboard": "Sans caméra, les flèches du clavier suffisent.",
+      "ready": "Montrez-moi votre main.",
       "skip": "Passer",
       "start": "Commencer",
       "replay": "Revoir l’intro du Beyonder"
@@ -549,6 +553,7 @@
     "label": "Introduction du Museum 2046",
     "archive": "Archive 2046 · Mnémosyne",
     "boot": "Restauration de la mémoire…",
+    "years": "Quarante ans d’accomplissements humains.",
     "story1": "En 2046, les souvenirs du futur s’effacent.",
     "story2": "Ce musée garde quarante ans d’accomplissements humains, de 2006 à 2046, pour qu’on ne les oublie pas.",
     "welcome": "Bienvenue au",
@@ -556,5 +561,8 @@
     "skip": "Passer l’intro",
     "escHint": "Échap pour passer",
     "replay": "Revoir l’intro"
+  },
+  "voice": {
+    "label": "Voix du Beyonder"
   }
 }

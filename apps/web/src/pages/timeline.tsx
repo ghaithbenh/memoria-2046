@@ -411,7 +411,12 @@ export default function TimelinePage() {
         </div>
 
         {introPlaying ? (
-          <BeyonderIntro getScene={() => sceneRef.current} onStep={step} onDone={endIntro} />
+          <BeyonderIntro
+            getScene={() => sceneRef.current}
+            onStep={step}
+            onSwitchEra={switchEra}
+            onDone={endIntro}
+          />
         ) : null}
 
         <p className="sr-only" aria-live="polite" aria-atomic="true">
