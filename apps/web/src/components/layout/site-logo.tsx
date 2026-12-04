@@ -17,8 +17,9 @@ export function SiteLogo({ onNavigate }: SiteLogoProps) {
       >
         M
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-lg tracking-tight">Museum 2046</span>
+      {/* On very small screens only the "M" mark shows; the name stays readable to screen readers. */}
+      <span className="sr-only leading-none min-[400px]:not-sr-only min-[400px]:flex min-[400px]:flex-col">
+        <span className="whitespace-nowrap font-display text-lg tracking-tight">Museum 2046</span>
         <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           Mémoire &amp; futur
         </span>

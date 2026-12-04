@@ -13,7 +13,7 @@ export default function CollectionPage() {
       lead="Deux époques, une même question : que choisit-on de garder ?"
     >
       <Tabs defaultValue="past" className="max-w-4xl">
-        <TabsList>
+        <TabsList className="h-auto max-w-full flex-wrap justify-start">
           <TabsTrigger value="past">Passé — 2006 à 2026</TabsTrigger>
           <TabsTrigger value="future">Futur — 2027 à 2046</TabsTrigger>
         </TabsList>
@@ -27,7 +27,7 @@ export default function CollectionPage() {
             Les œuvres du passé, triées et filtrables par salle, arriveront avec la page collection.
             Exemple de route :{' '}
             <Link
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline underline-offset-4 hover:decoration-2"
               to="/exhibits/paris-agreement-2015"
             >
               Accord de Paris (2015)
@@ -45,7 +45,7 @@ export default function CollectionPage() {
             Les œuvres spéculatives du futur seront présentées avec la même rigueur que le passé.
             Exemple de route :{' '}
             <Link
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline underline-offset-4 hover:decoration-2"
               to="/exhibits/cool-roof-2028"
             >
               Cool roof (2028)

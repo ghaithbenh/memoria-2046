@@ -34,7 +34,7 @@ const NAV_ITEMS = [
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'rounded-md px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-foreground',
+    'whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-foreground',
     isActive ? 'bg-white/5 text-foreground' : 'text-muted-foreground',
   );
 
@@ -44,7 +44,7 @@ function MobileNavigation() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Ouvrir le menu">
+        <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Ouvrir le menu">
           <Menu aria-hidden="true" />
         </Button>
       </SheetTrigger>
@@ -81,10 +81,10 @@ function MobileNavigation() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-      <Container className="flex h-16 items-center gap-6">
+      <Container className="flex h-16 items-center gap-3 sm:gap-6">
         <SiteLogo />
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.href}
@@ -97,7 +97,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5">
           <MemoryMeterSlot />
           <GuideButtonSlot />
           <CameraToggleSlot />
