@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
+import { BeyonderDemo, type DemoAct } from '@/features/beyonder/beyonder-glyph';
 import { useScramble } from '@/features/vision/use-scramble';
 import { setVoicePreference, speak, stopSpeaking, voicePreference } from '@/features/voice/narrator';
 import { VoiceToggle } from '@/features/voice/voice-toggle';
@@ -12,7 +13,10 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 /** Shortest time each stage stays on screen (ms). With the voice on, a stage
  *  also waits for its sentence to finish. */
-const STAGE_MIN = [2600, 4200, 5600, 3600] as const;
+const STAGE_MIN = [2600, 4200, 5600, 3800, 5600, 6200, 5800, 3600] as const;
+/** Stages 3 → 6: the Beyonder introduces itself and acts out how it works. */
+const BEYONDER_ACTS: DemoAct[] = ['awake', 'how', 'gestures', 'more'];
+const BEYONDER_LINES = ['beyonderHello', 'beyonderHow', 'beyonderGestures', 'beyonderMore'] as const;
 const LAST = STAGE_MIN.length - 1;
 const YEARS_MS = 3800;
 
@@ -73,6 +77,7 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
       t('intro.boot'),
       t('intro.years'),
       `${t('intro.story1')} ${t('intro.story2')}`,
+      ...BEYONDER_LINES.map((key) => t(`intro.${key}`)),
       `${t('intro.welcome')} ${t('brand.name')}.`,
     ][index] ?? '';
   const live = useRef({ stageText, lang: i18n.language, voiceOn, stage });
@@ -191,7 +196,8 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
       </h2>
       {/* Screen readers get the whole story at once instead of the animation. */}
       <p id="site-intro-text" className="sr-only">
-        {t('intro.boot')} {t('intro.years')} {t('intro.story1')} {t('intro.story2')} {t('intro.welcome')}
+        {t('intro.boot')} {t('intro.years')} {t('intro.story1')} {t('intro.story2')}{' '}
+        {BEYONDER_LINES.map((key) => t(`intro.${key}`)).join(' ')} {t('intro.welcome')}
       </p>
 
       <div className="flex min-h-[20rem] w-full max-w-3xl flex-col items-center justify-center gap-8 text-center" aria-hidden="true">
@@ -224,14 +230,29 @@ export function SiteIntro({ onDone }: { onDone: () => void }) {
           </div>
         ) : null}
 
-        {stage === 3 && reduced ? (
+        {stage >= 3 && stage < LAST ? (
           <div className="flex flex-col items-center gap-3">
-            <p className="font-display text-2xl leading-tight sm:text-4xl">{t('intro.story1')}</p>
-            <p className="vh-ash max-w-xl text-base leading-relaxed">{t('intro.story2')}</p>
+            <p className="vh-mono vh-cyan text-[10px]">{t('intro.beyonderTag')}</p>
+            <BeyonderDemo key={stage} act={BEYONDER_ACTS[stage - 3]!} reduced={reduced} />
+            <p key={`line-${stage}`} className="intro-fade max-w-xl font-display text-xl leading-snug sm:text-3xl">
+              {t(`intro.${BEYONDER_LINES[stage - 3]!}`)}
+            </p>
           </div>
         ) : null}
 
-        {stage === 3 ? (
+        {stage === LAST && reduced ? (
+          <div className="flex max-h-[45vh] flex-col items-center gap-3 overflow-y-auto">
+            <p className="font-display text-2xl leading-tight sm:text-4xl">{t('intro.story1')}</p>
+            <p className="vh-ash max-w-xl text-base leading-relaxed">{t('intro.story2')}</p>
+            <ul className="mt-2 flex max-w-xl flex-col gap-1.5 text-left text-base leading-relaxed">
+              {BEYONDER_LINES.map((key) => (
+                <li key={key}>{t(`intro.${key}`)}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {stage === LAST ? (
           <div className="relative flex flex-col items-center gap-5">
             <span className="intro-orb absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
             <p className="intro-fade vh-mono vh-gold relative text-[11px]">{t('intro.welcome')}</p>

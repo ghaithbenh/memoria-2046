@@ -72,3 +72,25 @@
 .intro-dots > span[data-on='true'] {
   background: var(--vh-cyan);
 }
+
+/* 2D Beyonder (site intro) ------------------------------------------------- */
+.beyonder-spin,
+.beyonder-spin-reverse,
+.beyonder-spin-slow,
+.beyonder-pulse {
+  transform-box: view-box;
+}
+.beyonder-spin { animation: vh-spin 9s linear infinite; }
+.beyonder-spin-reverse { animation: vh-spin 13s linear infinite reverse; }
+.beyonder-spin-slow { animation: vh-spin 24s linear infinite; }
+.beyonder-pulse { animation: beyonder-pulse 1.1s ease-out both; }
+@keyframes beyonder-pulse {
+  from {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
