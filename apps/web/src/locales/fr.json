@@ -337,7 +337,20 @@
     "announce": "{{year}} · {{title}} · {{era}}",
     "loading": "Ouverture du couloir…",
     "error": "La frise n'a pas pu se charger.",
-    "listTitle": "Toutes les œuvres, année après année"
+    "listTitle": "Toutes les œuvres, année après année",
+    "intro": {
+      "label": "Présentation du Beyonder",
+      "tag": "Beyonder · Initialisation",
+      "hello": "Je suis le Beyonder.",
+      "carry": "Je vous fais traverser quarante ans de souvenirs.",
+      "one": "☝ Un doigt vers le bas : une année vers le futur.",
+      "two": "✌ Deux doigts vers le bas : une année vers le passé.",
+      "open": "✋ Main ouverte, tenue : j’ouvre l’œuvre.",
+      "camera": "Votre caméra n’est jamais affichée. Montrez-moi votre main.",
+      "skip": "Passer",
+      "start": "Commencer",
+      "replay": "Revoir l’intro du Beyonder"
+    }
   },
   "collection": {
     "seoTitle": "La collection",
@@ -531,5 +544,17 @@
     "pageLoadFailed": "La page n'a pas pu être chargée.",
     "catalogTitle": "Le catalogue est momentanément indisponible",
     "catalogDescription": "La connexion au musée a échoué. Vérifiez votre réseau, puis réessayez."
+  },
+  "intro": {
+    "label": "Introduction du Museum 2046",
+    "archive": "Archive 2046 · Mnémosyne",
+    "boot": "Restauration de la mémoire…",
+    "story1": "En 2046, les souvenirs du futur s’effacent.",
+    "story2": "Ce musée garde quarante ans d’accomplissements humains, de 2006 à 2046, pour qu’on ne les oublie pas.",
+    "welcome": "Bienvenue au",
+    "enter": "Entrer dans le musée",
+    "skip": "Passer l’intro",
+    "escHint": "Échap pour passer",
+    "replay": "Revoir l’intro"
   }
 }

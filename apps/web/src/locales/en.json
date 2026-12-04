@@ -337,7 +337,20 @@
     "announce": "{{year}} · {{title}} · {{era}}",
     "loading": "Opening the corridor…",
     "error": "The timeline could not load.",
-    "listTitle": "All works, year by year"
+    "listTitle": "All works, year by year",
+    "intro": {
+      "label": "The Beyonder introduces itself",
+      "tag": "Beyonder · Initialising",
+      "hello": "I am the Beyonder.",
+      "carry": "I carry you through forty years of memories.",
+      "one": "☝ One finger down: one year into the future.",
+      "two": "✌ Two fingers down: one year back into the past.",
+      "open": "✋ Open hand, held: I open the work.",
+      "camera": "Your camera is never shown. Show me your hand.",
+      "skip": "Skip",
+      "start": "Start",
+      "replay": "Replay the Beyonder intro"
+    }
   },
   "collection": {
     "seoTitle": "The collection",
@@ -531,5 +544,17 @@
     "pageLoadFailed": "The page could not be loaded.",
     "catalogTitle": "The catalogue is temporarily unavailable",
     "catalogDescription": "The connection to the museum failed. Check your network, then try again."
+  },
+  "intro": {
+    "label": "Museum 2046 introduction",
+    "archive": "Archive 2046 · Mnemosyne",
+    "boot": "Restoring memory…",
+    "story1": "In 2046, memories of the future are fading.",
+    "story2": "This museum keeps forty years of human achievements, from 2006 to 2046, so they are not forgotten.",
+    "welcome": "Welcome to",
+    "enter": "Enter the museum",
+    "skip": "Skip intro",
+    "escHint": "Esc to skip",
+    "replay": "Replay the intro"
   }
 }

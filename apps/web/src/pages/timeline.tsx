@@ -1,14 +1,16 @@
 import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
-import { ArrowLeft, ArrowRight, ChevronRight, Hand, Orbit, Power } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Hand, Orbit, Play, Power } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Container } from '@/components/container';
 import { Seo } from '@/components/seo';
+import { BeyonderIntro } from '@/features/beyonder/beyonder-intro';
 import { BeyonderScene } from '@/features/beyonder/beyonder-scene';
 import type { HandGesture, NavCommand } from '@/features/gestures/gesture-interpreter';
 import { useHandTracking, type TrackingStatus } from '@/features/gestures/use-hand-tracking';
+import { BEYONDER_INTRO_KEY, hasSeen, markSeen } from '@/features/intro/use-first-visit';
 import '@/features/vision/vision-hud.css';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useExhibits } from '@/lib/hooks';
@@ -67,6 +69,9 @@ export default function TimelinePage() {
 
   const [index, setIndex] = useState(0);
   const [beyonderOn, setBeyonderOn] = useState(false);
+  const [introPlaying, setIntroPlaying] = useState(false);
+  const wakeAfterIntro = useRef(false);
+  const wakeRef = useRef<HTMLButtonElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
@@ -115,6 +120,24 @@ export default function TimelinePage() {
   }, []);
 
   const hand = useHandTracking({ enabled: beyonderOn, onFrame, onCommand });
+
+  /** Plays the Beyonder's introduction; `wake` starts the camera afterwards. */
+  const playIntro = (wake: boolean) => {
+    wakeAfterIntro.current = wake;
+    setBeyonderOn(false); // the demo hand must not fight the real one
+    setIntroPlaying(true);
+  };
+
+  const endIntro = useCallback(() => {
+    markSeen(BEYONDER_INTRO_KEY);
+    setIntroPlaying(false);
+    // Reset the flag so a second call (Escape + timer) cannot wake twice.
+    if (wakeAfterIntro.current) {
+      wakeAfterIntro.current = false;
+      setBeyonderOn(true);
+    }
+    window.requestAnimationFrame(() => wakeRef.current?.focus());
+  }, []);
 
   // 3D stage lifecycle.
   useEffect(() => {
@@ -325,14 +348,21 @@ export default function TimelinePage() {
 
               <div className="flex flex-wrap items-center gap-3 lg:justify-end">
                 <button
+                  ref={wakeRef}
                   type="button"
                   className={beyonderOn ? 'vh-btn vh-btn--ghost' : 'vh-btn vh-btn--cyan'}
                   aria-pressed={beyonderOn}
                   onClick={() => {
-                    setBeyonderOn((on) => !on);
-                    if (beyonderOn) setAnnouncement(t('timeline.sleepAnnounce'));
+                    if (beyonderOn) {
+                      setBeyonderOn(false);
+                      setAnnouncement(t('timeline.sleepAnnounce'));
+                    } else if (!hasSeen(BEYONDER_INTRO_KEY) && !webglFailed) {
+                      playIntro(true);
+                    } else {
+                      setBeyonderOn(true);
+                    }
                   }}
-                  disabled={hand.status === 'loading'}
+                  disabled={introPlaying}
                 >
                   {beyonderOn ? (
                     <Power className="h-4 w-4" aria-hidden="true" />
@@ -341,6 +371,17 @@ export default function TimelinePage() {
                   )}
                   {beyonderOn ? t('timeline.sleep') : t('timeline.wake')}
                 </button>
+                {!webglFailed ? (
+                  <button
+                    type="button"
+                    className="vh-btn vh-btn--ghost"
+                    onClick={() => playIntro(beyonderOn)}
+                    disabled={introPlaying}
+                  >
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                    {t('timeline.intro.replay')}
+                  </button>
+                ) : null}
                 <details className="vh-panel group px-3 py-2 text-sm">
                   <summary className="vh-mono flex min-h-11 cursor-pointer items-center text-[11px]">
                     {t('timeline.legendTitle')}
@@ -368,6 +409,10 @@ export default function TimelinePage() {
             </div>
           </div>
         </div>
+
+        {introPlaying ? (
+          <BeyonderIntro getScene={() => sceneRef.current} onStep={step} onDone={endIntro} />
+        ) : null}
 
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {announcement}

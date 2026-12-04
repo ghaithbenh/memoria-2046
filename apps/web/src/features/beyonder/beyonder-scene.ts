@@ -40,6 +40,31 @@ const REST_POSE: Point2[] = [
   { x: 0.62, y: 0.66 }, { x: 0.64, y: 0.58 }, { x: 0.655, y: 0.52 }, { x: 0.67, y: 0.47 },
 ];
 
+/**
+ * A demo hand for the intro, in the same space as MediaPipe landmarks:
+ * 'one' = index raised, 'two' = index + middle, 'open' = all fingers.
+ * `dy` shifts the whole hand down (a flick).
+ */
+export function demoHand(kind: 'one' | 'two' | 'open', dy = 0): Point2[] {
+  const raised = { one: [true, false, false, false], two: [true, true, false, false], open: [true, true, true, true] }[kind];
+  const points: Point2[] = [];
+  const add = (x: number, y: number) => points.push({ x: x - 0.12, y: y - 0.1 + dy, z: 0 });
+  add(0.5, 0.9);
+  add(0.42, 0.82); add(0.37, 0.75); add(0.33, 0.7); add(0.3, 0.65);
+  [0.44, 0.5, 0.56, 0.62].forEach((x, i) => {
+    add(x, 0.64);
+    add(x, 0.54);
+    if (raised[i]) {
+      add(x, 0.46);
+      add(x, 0.39);
+    } else {
+      add(x + 0.01, 0.6);
+      add(x + 0.01, 0.64);
+    }
+  });
+  return points;
+}
+
 function cardPosition(index: number) {
   return new THREE.Vector3(Math.sin(index * 0.55) * 2.6, Math.cos(index * 0.37) * 0.45, -index * SPACING);
 }
@@ -320,6 +345,11 @@ export class BeyonderScene {
         target.set(0.75 + (p.x - 0.5) * 0.9, (0.5 - p.y) * 0.9 + 0.2, 0);
       }
     }
+  }
+
+  /** A bright pulse, as if the figure takes a breath. */
+  awaken() {
+    this.pulse = 1.4;
   }
 
   setHold(progress: number) {
