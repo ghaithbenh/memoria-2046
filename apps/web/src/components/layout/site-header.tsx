@@ -32,6 +32,7 @@ const NAV_ITEMS = [
   { href: '/search', key: 'search' },
   { href: '/scan', key: 'scan' },
   { href: '/collection', key: 'collection' },
+  { href: '/atelier', key: 'atelier' },
   { href: '/about', key: 'about' },
 ] as const;
 

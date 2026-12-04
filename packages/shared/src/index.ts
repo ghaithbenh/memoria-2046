@@ -154,3 +154,159 @@ export type RoomSeed = z.infer<typeof roomSeedSchema>;
 export type ExhibitSeed = z.infer<typeof exhibitSeedSchema>;
 export type TourStopSeed = z.infer<typeof tourStopSeedSchema>;
 export type TourSeed = z.infer<typeof tourSeedSchema>;
+
+// ---------------------------------------------------------------------------
+// DocAgent — the curator's document assistant (POST /api/docagent/*).
+// Five agents read a draft exhibit sheet; every result is a proposal the
+// visitor previews and accepts or rejects.
+// ---------------------------------------------------------------------------
+
+export type DocLang = 'fr' | 'en';
+export type DocAgentName = 'analyst' | 'corrector' | 'checker' | 'archivist' | 'synthesizer' | 'editor';
+/** `ai` = Gemini answered; `rules` = the deterministic engine (no key, or Gemini failed). */
+export type DocAgentMode = 'ai' | 'rules';
+
+export type DocEditKind = 'spelling' | 'grammar' | 'typography' | 'style' | 'clarity' | 'consistency' | 'rewrite';
+
+/** A proposed change: replace the first occurrence of `original` with `replacement`. */
+export interface DocEdit {
+  id: string;
+  agent: DocAgentName;
+  kind: DocEditKind;
+  original: string;
+  replacement: string;
+  reason: string;
+}
+
+export type DocIssueSeverity = 'error' | 'warning' | 'info';
+export type DocIssueKind =
+  | 'contradiction'
+  | 'missing'
+  | 'date'
+  | 'era'
+  | 'duplicate'
+  | 'length'
+  | 'readability'
+  | 'other';
+
+export interface DocIssue {
+  id: string;
+  agent: DocAgentName;
+  severity: DocIssueSeverity;
+  kind: DocIssueKind;
+  message: string;
+  /** Exact text from the document the issue points at, when there is one. */
+  excerpt?: string;
+}
+
+export interface DocStats {
+  words: number;
+  sentences: number;
+  paragraphs: number;
+  avgSentenceWords: number;
+  longSentences: number;
+  readingMinutes: number;
+  /** 0 (very hard) → 100 (very easy). */
+  readability: number;
+  language: DocLang | 'unknown';
+}
+
+export interface DocAnalysis {
+  stats: DocStats;
+  /** Two or three sentences: what the document says. */
+  summary: string;
+  tone: string;
+  audience: string;
+  keyPoints: string[];
+  years: number[];
+}
+
+/** The document restructured as a museum exhibit sheet (see `Exhibit`). */
+export interface ExhibitDraft {
+  title: string;
+  year: number | null;
+  era: Era | null;
+  summary: string;
+  story: string;
+  impact: string;
+  imageAlt: string;
+  tags: string[];
+  roomSlug: string | null;
+  /** Required fields still empty. */
+  missing: string[];
+}
+
+export interface DocSynthesis {
+  /** 0 → 100: how ready the sheet is for the museum. */
+  score: number;
+  verdict: string;
+  strengths: string[];
+  priorities: string[];
+}
+
+export interface DocAgentTrace {
+  agent: DocAgentName;
+  mode: DocAgentMode;
+  status: 'ok' | 'fallback';
+  ms: number;
+  /** Why the agent fell back to rules, when it did. */
+  note?: string;
+}
+
+export interface DocSimilarExhibit {
+  slug: string;
+  title: string;
+  year: number;
+  score: number;
+}
+
+export interface DocReport {
+  mode: DocAgentMode;
+  lang: DocLang;
+  analysis: DocAnalysis;
+  edits: DocEdit[];
+  issues: DocIssue[];
+  draft: ExhibitDraft;
+  synthesis: DocSynthesis;
+  similar: DocSimilarExhibit[];
+  trace: DocAgentTrace[];
+}
+
+export interface DocAnalyzeRequest {
+  text: string;
+  lang?: DocLang;
+}
+
+// Analyze SSE events:
+// {"type":"agent","agent":DocAgentName,"state":"running"} |
+// {"type":"agent","agent":DocAgentName,"state":"done","trace":DocAgentTrace} |
+// {"type":"report","report":DocReport} | {"type":"error","message":string}
+export type DocAnalyzeEvent =
+  | { type: 'agent'; agent: DocAgentName; state: 'running' }
+  | { type: 'agent'; agent: DocAgentName; state: 'done'; trace: DocAgentTrace }
+  | { type: 'report'; report: DocReport }
+  | { type: 'error'; message: string };
+
+export interface DocChatTurn {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface DocChatRequest {
+  text: string;
+  message: string;
+  lang?: DocLang;
+  history?: DocChatTurn[];
+}
+
+export interface DocChatResponse {
+  mode: DocAgentMode;
+  reply: string;
+  edits: DocEdit[];
+}
+
+export interface DocAgentStatus {
+  ai: boolean;
+  model: string | null;
+  agents: DocAgentName[];
+}

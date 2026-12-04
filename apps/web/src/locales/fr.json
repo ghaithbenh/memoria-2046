@@ -27,7 +27,8 @@
     "menuOpen": "Ouvrir le menu",
     "menuClose": "Fermer le menu",
     "skipToContent": "Aller au contenu principal",
-    "footerLabel": "Liens de pied de page"
+    "footerLabel": "Liens de pied de page",
+    "atelier": "Atelier"
   },
   "footer": {
     "tagline": "Un musée fictif des accomplissements de l'humanité, de 2006 à 2046. Projet réalisé pour La Nuit de l'Info 2026.",
@@ -665,6 +666,219 @@
         "q": "« Hors ligne » s’affiche",
         "a": "Le premier réveil a besoin d’Internet pour charger le modèle. Sans connexion, le clavier et les boutons fonctionnent toujours."
       }
+    }
+  },
+  "docagent": {
+    "seoTitle": "DocAgent — l’atelier du conservateur",
+    "seoDescription": "Un assistant documentaire multi-agents qui analyse, corrige, vérifie et structure les fiches d’œuvres du musée.",
+    "eyebrow": "DOCAGENT · ATELIER DU CONSERVATEUR",
+    "title": "Proposez une œuvre au musée",
+    "lead": "Écrivez ou importez la fiche d’une réalisation humaine. Cinq agents la lisent : ils corrigent, détectent les incohérences, la structurent en fiche d’exposition et en font la synthèse. Vous prévisualisez chaque changement avant de le valider.",
+    "mode": {
+      "checking": "Connexion aux agents…",
+      "offline": "API injoignable",
+      "ai": "Agents connectés à {{model}}",
+      "rules": "Mode règles (sans clé Gemini)"
+    },
+    "rail": "Agents de l’analyse",
+    "agents": {
+      "analyst": {
+        "name": "Analyste",
+        "role": "sens, ton, lisibilité"
+      },
+      "corrector": {
+        "name": "Correcteur",
+        "role": "orthographe, style"
+      },
+      "checker": {
+        "name": "Vérificateur",
+        "role": "incohérences, manques"
+      },
+      "archivist": {
+        "name": "Archiviste",
+        "role": "met en fiche"
+      },
+      "synthesizer": {
+        "name": "Synthèse",
+        "role": "verdict et priorités"
+      },
+      "editor": {
+        "name": "Éditeur",
+        "role": "consignes en langage naturel"
+      }
+    },
+    "state": {
+      "idle": "EN ATTENTE",
+      "running": "ANALYSE…",
+      "rules": "RÈGLES",
+      "fallback": "REPLI"
+    },
+    "document": "Document",
+    "editorLabel": "Texte de la fiche",
+    "placeholder": "Collez ou écrivez la fiche ici, ou glissez-déposez un fichier (.txt, .md, .docx, .html, .json).\n\nAstuce : des lignes « Titre : … », « Année : … », « Salle : … » en tête aident l’Archiviste.",
+    "count": "{{count}} / {{max}} caractères",
+    "stale": "Le texte a changé depuis l’analyse",
+    "view": {
+      "label": "Affichage du document",
+      "write": "ÉCRIRE",
+      "review": "PRÉVISUALISER"
+    },
+    "review": {
+      "label": "Prévisualisation des modifications",
+      "removed": "supprimé :",
+      "added": "ajouté :",
+      "accept": "Accepter : {{reason}}",
+      "reject": "Refuser : {{reason}}",
+      "empty": "Aucune modification en attente."
+    },
+    "actions": {
+      "import": "Importer",
+      "sample": "Exemple",
+      "undo": "Annuler",
+      "clear": "Vider",
+      "run": "Lancer les agents",
+      "rerun": "Relancer",
+      "running": "Les agents travaillent…"
+    },
+    "export": {
+      "label": "EXPORTER",
+      "md": "Rapport .md",
+      "json": "Fiche .json",
+      "txt": "Texte .txt",
+      "report": "Rapport DocAgent",
+      "generated": "Généré le",
+      "verdict": "Verdict :",
+      "text": "Texte final",
+      "stats": "Mots · phrases · lisibilité"
+    },
+    "results": "Résultats des agents",
+    "tabs": {
+      "synthesis": "Synthèse",
+      "edits": "Corrections",
+      "issues": "Cohérence",
+      "sheet": "Fiche",
+      "chat": "Dialogue"
+    },
+    "empty": "Lancez les agents pour voir l’analyse. Pas d’idée ? Chargez l’exemple : il contient des fautes et des incohérences volontaires.",
+    "synthesis": {
+      "readiness": "Prête pour le musée",
+      "strengths": "Points forts",
+      "priorities": "Priorités",
+      "summary": "Ce que dit le texte",
+      "tone": "Ton",
+      "audience": "Public",
+      "trace": "Ce que chaque agent a fait"
+    },
+    "stats": {
+      "words": "MOTS",
+      "sentences": "PHRASES",
+      "avg": "MOTS/PHR.",
+      "long": "LONGUES",
+      "readability": "LISIBILITÉ",
+      "minutes": "MIN"
+    },
+    "edits": {
+      "none": "Aucune correction proposée.",
+      "count_one": "{{count}} correction en attente",
+      "count_other": "{{count}} corrections en attente",
+      "acceptAll": "Tout accepter",
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "dismiss": "Retirer",
+      "stale": "Ne s’applique plus au texte."
+    },
+    "kinds": {
+      "spelling": "orthographe",
+      "grammar": "grammaire",
+      "typography": "typographie",
+      "style": "style",
+      "clarity": "clarté",
+      "consistency": "cohérence",
+      "rewrite": "réécriture"
+    },
+    "issues": {
+      "none": "Aucune incohérence détectée."
+    },
+    "severity": {
+      "error": "Bloquant",
+      "warning": "À vérifier",
+      "info": "Conseil"
+    },
+    "issueKinds": {
+      "contradiction": "contradiction",
+      "missing": "manque",
+      "date": "date",
+      "era": "époque",
+      "duplicate": "doublon",
+      "length": "longueur",
+      "readability": "lisibilité",
+      "other": "autre"
+    },
+    "fields": {
+      "title": "Titre",
+      "year": "Année",
+      "era": "Époque",
+      "room": "Salle",
+      "tags": "Mots-clés",
+      "summary": "Résumé",
+      "impact": "Impact",
+      "imageAlt": "Image",
+      "story": "Récit complet"
+    },
+    "era": {
+      "PAST": "Passé (≤ 2026)",
+      "FUTURE": "Futur (2027–2046)"
+    },
+    "sheet": {
+      "missing": "À compléter",
+      "similar": "Œuvres proches déjà exposées",
+      "noSimilar": "Aucune œuvre proche dans la collection : c’est une nouveauté."
+    },
+    "chat": {
+      "empty": "Donnez une consigne à l’Éditeur : il propose des modifications que vous prévisualisez avant de les accepter.",
+      "you": "Vous",
+      "thinking": "L’ÉDITEUR RÉFLÉCHIT…",
+      "suggestions": "Consignes rapides",
+      "label": "Votre consigne",
+      "placeholder": "Ex. : rends le deuxième paragraphe plus court",
+      "needText": "Écrivez d’abord un texte",
+      "send": "Envoyer",
+      "review_one": "Prévisualiser {{count}} modification",
+      "review_other": "Prévisualiser {{count}} modifications",
+      "ask": {
+        "correct": "Corrige les fautes",
+        "kids": "Simplifie pour des enfants de 10 ans",
+        "sheet": "Mets le texte en fiche",
+        "dates": "Vérifie la cohérence des dates",
+        "summary": "Résume en une phrase",
+        "title": "Propose un titre"
+      }
+    },
+    "announce": {
+      "running": "Les agents analysent le document.",
+      "done": "Analyse terminée : score {{score}} sur 100, {{edits}} corrections et {{issues}} points de cohérence.",
+      "accepted": "Modification acceptée.",
+      "rejected": "Modification refusée.",
+      "acceptedAll": "{{count}} modifications acceptées.",
+      "undone": "Dernière modification annulée.",
+      "imported": "Fichier {{name}} importé."
+    },
+    "errors": {
+      "analyze": "L’analyse a échoué. Vérifiez que l’API tourne, puis réessayez.",
+      "chat": "Je n’ai pas pu joindre l’API. Réessayez.",
+      "import": {
+        "type": "Format non pris en charge : .txt, .md, .docx, .html ou .json.",
+        "size": "Fichier trop lourd (2 Mo maximum).",
+        "empty": "Le fichier ne contient pas de texte.",
+        "broken": "Impossible de lire ce fichier."
+      }
+    },
+    "how": {
+      "title": "Comment fonctionne DocAgent ?",
+      "s1": "L’Analyste, le Correcteur, le Vérificateur et l’Archiviste lisent le texte en parallèle ; la Synthèse lit ensuite leurs résultats.",
+      "s2": "Avec une clé Gemini, chaque agent interroge le modèle avec sa propre consigne et répond dans un format vérifié. Sans clé, ou en cas d’échec, il bascule sur ses règles déterministes : l’atelier fonctionne toujours.",
+      "s3": "Le Vérificateur confronte la fiche aux règles du musée (2006–2046, passé jusqu’en 2026) et à la collection pour repérer les doublons.",
+      "s4": "Rien n’est modifié sans vous : chaque correction se prévisualise dans le texte et s’accepte ou se refuse. L’export JSON suit le format des fiches du musée."
     }
   }
 }
