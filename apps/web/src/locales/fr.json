@@ -678,7 +678,7 @@
       "checking": "Connexion aux agents…",
       "offline": "API injoignable",
       "ai": "Agents connectés à {{model}}",
-      "rules": "Mode règles (sans clé Claude)"
+      "rules": "Mode règles (sans clé Gemini)"
     },
     "rail": "Agents de l’analyse",
     "agents": {
@@ -876,7 +876,7 @@
     "how": {
       "title": "Comment fonctionne DocAgent ?",
       "s1": "L’Analyste, le Correcteur, le Vérificateur et l’Archiviste lisent le texte en parallèle ; la Synthèse lit ensuite leurs résultats.",
-      "s2": "Avec une clé Claude, chaque agent interroge le modèle avec sa propre consigne et répond dans un format vérifié. Sans clé, ou en cas d’échec, il bascule sur ses règles déterministes : l’atelier fonctionne toujours.",
+      "s2": "Avec une clé Gemini, chaque agent interroge le modèle avec sa propre consigne et répond dans un format vérifié. Sans clé, ou en cas d’échec, il bascule sur ses règles déterministes : l’atelier fonctionne toujours.",
       "s3": "Le Vérificateur confronte la fiche aux règles du musée (2006–2046, passé jusqu’en 2026) et à la collection pour repérer les doublons.",
       "s4": "Rien n’est modifié sans vous : chaque correction se prévisualise dans le texte et s’accepte ou se refuse. L’export JSON suit le format des fiches du musée."
     }

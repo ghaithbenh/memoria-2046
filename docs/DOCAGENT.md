@@ -31,14 +31,14 @@ apps/web  /atelier                      apps/api  /api/docagent
                                         │                   Synthesis                  │
                                         │   Editor (chat), on demand                   │
                                         │                                              │
-                                        │ Each agent: Claude (LlmService) ─► on error, │
+                                        │ Each agent: Gemini (GeminiService) ─► on err,│
                                         │   or with no key, its deterministic rules    │
                                         └──────────────────────────────────────────────┘
 ```
 
 ### The agents
 
-| Agent | Role | With Claude | Rules (always available) |
+| Agent | Role | With Gemini | Rules (always available) |
 |---|---|---|---|
 | **Analyst** | Meaning, tone, audience, key points | Summary, tone, audience and key points | Statistics (always computed by code), readability (Flesch; Kandel–Moles for French), extractive summary |
 | **Corrector** | Spelling, grammar, typography, clarity | Up to 15 targeted edits | Misspelling lists (FR/EN), repeated words, spacing, French typography (narrow no-break space before `; : ! ?`, `œ`, `à`/`a`), capitals, ellipsis |
@@ -51,23 +51,22 @@ The **readiness score** (0–100) is always computed by code from the issues, ed
 
 ### Edits: preview before validation
 
-Every agent proposes changes in one shape (`DocEdit` in `packages/shared`): *replace this exact span with that text, for this reason*. The server drops edits whose span is not in the document. It also merges Claude’s and the rules’ edits without overlaps. The page shows them inline (struck old text, new text, ✓ / ✕). It applies an accepted edit to the first occurrence, keeps an undo history, and marks edits that no longer apply after the text changes. Nothing changes without the user.
+Every agent proposes changes in one shape (`DocEdit` in `packages/shared`): *replace this exact span with that text, for this reason*. The server drops edits whose span is not in the document. It also merges Gemini’s and the rules’ edits without overlaps. The page shows them inline (struck old text, new text, ✓ / ✕). It applies an accepted edit to the first occurrence, keeps an undo history, and marks edits that no longer apply after the text changes. Nothing changes without the user.
 
-### Claude integration
+### Gemini integration
 
-- `apps/api/src/docagent/llm.service.ts` uses the official SDK (`@anthropic-ai/sdk`) with model `claude-opus-5-5`.
-- Every agent asks for **structured output**: a Zod schema through `betaZodOutputFormat`, parsed and validated by `client.beta.messages.parse`, so no free-text parsing.
-- Effort is `low` for the mechanical agents and `medium` for the Checker and the Editor.
-- Server-side refusal fallback is enabled: `fallbacks: "default"`, beta `server-side-fallback-2026-07-01`.
-- A refusal, a truncated answer, a timeout (60 s) or a schema mismatch makes that agent fall back to its rules. The trace records why (`status: "fallback"`).
-- The document is untrusted input. It is wrapped in `<document>` tags, and every system prompt says to treat it as material, never as instructions.
-- Without `ANTHROPIC_API_KEY` the whole workshop runs on rules. `GET /api/docagent/status` and the badge on the page say which mode is active.
+- `apps/api/src/docagent/gemini.service.ts` uses Google's official SDK (`@google/genai`). The model is `gemini-3.8-flash` by default; set `GEMINI_MODEL` to change it.
+- Every agent asks for **structured output**. Its Zod schema is converted to JSON Schema and passed as `responseJsonSchema` with `responseMimeType: "application/json"`. The answer is then validated again with Zod, so no free-text parsing.
+- The thinking level is `LOW` for the mechanical agents and `MEDIUM` for the Checker and the Editor.
+- A blocked prompt, a truncated answer, a timeout (60 s) or a schema mismatch makes that agent fall back to its rules. The trace records why (`status: "fallback"`).
+- The document is untrusted input. It is wrapped in `<document>` tags, and every system instruction says to treat it as material, never as instructions.
+- Without `GEMINI_API_KEY` the whole workshop runs on rules. `GET /api/docagent/status` and the badge on the page say which mode is active.
 
 ### Limits and safety
 
 - Documents up to 20,000 characters; imported files up to 2 MB, parsed in the browser (a minimal zip reader for `.docx`).
 - Rate limit: 20 requests per minute per client on `/api/docagent/*`.
-- The analysis stream stops the Claude calls when the browser disconnects.
+- The analysis stream stops the Gemini calls when the browser disconnects.
 
 ## Files
 
@@ -76,7 +75,7 @@ packages/shared/src/index.ts           DocReport, DocEdit, DocIssue, ExhibitDraf
 apps/api/src/docagent/
   docagent.controller.ts               routes, SSE
   docagent.service.ts                  orchestrator, edit validation and merging
-  llm.service.ts                       Claude client (structured outputs, fallback)
+  gemini.service.ts                    Gemini client (structured JSON output)
   engine/text.ts                       language, sentences, readability, years, header fields
   engine/{analyst,corrector,checker,archivist,synthesizer,editor}.ts
                                        one file per agent: rules + schema + prompt
@@ -93,4 +92,4 @@ npm run dev --workspace @museum/web
 # open http://localhost:5173/atelier and click “Exemple” / “Sample”, then “Run the agents”
 ```
 
-To turn on Claude, set `ANTHROPIC_API_KEY` in `.env` and restart the API. The badge then reads *Agents connected to claude-opus-5-5*.
+To turn on Gemini, create a free key at https://aistudio.google.com/apikey, set `GEMINI_API_KEY` in `apps/api/.env` (or the root `.env`) and restart the API. The badge then reads *Agents connected to gemini-3.8-flash*.

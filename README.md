@@ -175,7 +175,7 @@ control keeps a visible focus ring and a 44 px minimum touch target.
 
 ## DocAgent (document assistant)
 
-`/atelier` is DocAgent, the curator's workshop: five agents (Analyst, Corrector, Checker, Archivist, Synthesis) plus a chat Editor analyse, correct, check and restructure a draft exhibit sheet. Every change is previewed before it is accepted, and the sheet exports as Markdown, text or museum JSON. It runs on Claude (`claude-opus-5-5`, structured outputs) when `ANTHROPIC_API_KEY` is set and on deterministic rules otherwise. Architecture, agents and API: [docs/DOCAGENT.md](docs/DOCAGENT.md).
+`/atelier` is DocAgent, the curator's workshop: five agents (Analyst, Corrector, Checker, Archivist, Synthesis) plus a chat Editor analyse, correct, check and restructure a draft exhibit sheet. Every change is previewed before it is accepted, and the sheet exports as Markdown, text or museum JSON. It runs on Gemini (`gemini-3.8-flash` by default, structured JSON output) when `GEMINI_API_KEY` is set and on deterministic rules otherwise. Architecture, agents and API: [docs/DOCAGENT.md](docs/DOCAGENT.md).
 
 ## API hardening
 
@@ -307,6 +307,8 @@ publishes the real content; see `packages/content/README.md` for the shape.
 | `VISION_INTERNAL_KEY` | yes      | Shared secret between API and vision service                                     |
 | `CORS_ORIGIN`         | yes      | Allowed browser origins (comma-separated, `*` = all)                             |
 | `ANTHROPIC_API_KEY`   | no       | AI guide; fallback answers when empty                                            |
+| `GEMINI_API_KEY`      | no       | DocAgent (`/atelier`) agents; rules mode when empty                              |
+| `GEMINI_MODEL`        | no       | DocAgent model, default `gemini-3.8-flash`                                       |
 | `PORT`                | no       | API port (default `3000`)                                                        |
 | `NODE_ENV`            | no       | `development` \| `production` \| `test`                                          |
 | `VITE_API_URL`        | no       | Web app API base URL (default `http://localhost:3000/api`)                       |

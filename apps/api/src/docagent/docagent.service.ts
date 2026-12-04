@@ -43,7 +43,7 @@ import {
   synthesizerSchema,
 } from './engine/synthesizer';
 import { detectLanguage } from './engine/text';
-import { DOCAGENT_MODEL, LlmService } from './llm.service';
+import { GeminiService } from './gemini.service';
 
 const AGENTS: DocAgentName[] = [
   'analyst',
@@ -85,14 +85,14 @@ export function mergeEdits(text: string, primary: DocEdit[], extra: DocEdit[]): 
 /**
  * The orchestrator. Analyst, Corrector, Consistency and Archivist read the
  * document in parallel; the Synthesis agent then reads their results.
- * Each agent asks Claude when a key is set and falls back to its rules.
+ * Each agent asks Gemini when a key is set and falls back to its rules.
  */
 @Injectable()
 export class DocAgentService {
   private readonly logger = new Logger(DocAgentService.name);
 
   constructor(
-    private readonly llm: LlmService,
+    private readonly llm: GeminiService,
     private readonly exhibits: ExhibitsService,
     private readonly prisma: PrismaService,
   ) {}
@@ -100,7 +100,7 @@ export class DocAgentService {
   status(): DocAgentStatus {
     return {
       ai: this.llm.available,
-      model: this.llm.available ? DOCAGENT_MODEL : null,
+      model: this.llm.available ? this.llm.model : null,
       agents: AGENTS,
     };
   }
@@ -130,7 +130,7 @@ export class DocAgentService {
     return { text, lang: lang ?? (detected === 'unknown' ? 'fr' : detected), catalogue, rooms };
   }
 
-  /** Runs one agent: Claude first when possible, its rules otherwise. */
+  /** Runs one agent: Gemini first when possible, its rules otherwise. */
   private async run<T>(
     agent: DocAgentName,
     emit: Emit,

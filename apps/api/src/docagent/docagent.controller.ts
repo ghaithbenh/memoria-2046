@@ -19,7 +19,7 @@ export class DocAgentController {
   constructor(private readonly docagent: DocAgentService) {}
 
   @Get('status')
-  @ApiOperation({ summary: 'Whether Claude is connected, and the agents available' })
+  @ApiOperation({ summary: 'Whether Gemini is connected, and the agents available' })
   status(): DocAgentStatus {
     return this.docagent.status();
   }

@@ -45,7 +45,7 @@ export function AgentRail({ agents }: { agents: Partial<Record<string, AgentStat
                 <span className="vh-cyan">{t('docagent.state.running')}</span>
               ) : trace ? (
                 <span className={trace.mode === 'ai' ? 'vh-cyan' : 'vh-gold'}>
-                  {trace.mode === 'ai' ? 'CLAUDE' : t('docagent.state.rules')} · {trace.ms} ms
+                  {trace.mode === 'ai' ? 'GEMINI' : t('docagent.state.rules')} · {trace.ms} ms
                   {trace.status === 'fallback' ? ` · ${t('docagent.state.fallback')}` : ''}
                 </span>
               ) : (

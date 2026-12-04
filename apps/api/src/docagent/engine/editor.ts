@@ -9,7 +9,7 @@ import { makeId, sentences, words } from './text';
 
 /**
  * The Editor answers the chat. Offline it recognises a handful of intents;
- * with Claude it handles any instruction.
+ * with Gemini it handles any instruction.
  */
 
 const FILLERS: Record<DocLang, RegExp> = {
@@ -46,7 +46,7 @@ const T = {
       'Je propose de réécrire le texte sous forme de fiche (Titre, Année, Salle, Résumé…). Prévisualisez avant de valider.',
     titled: (title: string) => `Proposition de titre : « ${title} ».`,
     noTitle: 'Je n’ai pas assez d’éléments pour proposer un titre.',
-    help: 'Hors ligne, je sais : corriger les fautes, simplifier, vérifier la cohérence, résumer, mettre en fiche et proposer un titre. Avec la clé Claude, je comprends n’importe quelle consigne.',
+    help: 'Hors ligne, je sais : corriger les fautes, simplifier, vérifier la cohérence, résumer, mettre en fiche et proposer un titre. Avec une clé Gemini, je comprends n’importe quelle consigne.',
     labels: {
       title: 'Titre',
       year: 'Année',
@@ -75,7 +75,7 @@ const T = {
       'I suggest rewriting the text as a sheet (Title, Year, Room, Summary…). Preview before you accept.',
     titled: (title: string) => `Suggested title: “${title}”.`,
     noTitle: 'I don’t have enough to suggest a title.',
-    help: 'Offline I can: fix mistakes, simplify, check consistency, summarise, turn the text into a sheet and suggest a title. With the Claude key I understand any instruction.',
+    help: 'Offline I can: fix mistakes, simplify, check consistency, summarise, turn the text into a sheet and suggest a title. With a Gemini key I understand any instruction.',
     labels: {
       title: 'Title',
       year: 'Year',

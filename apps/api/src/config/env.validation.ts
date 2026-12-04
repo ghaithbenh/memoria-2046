@@ -28,6 +28,15 @@ export class EnvironmentVariables {
   @IsString()
   ANTHROPIC_API_KEY?: string;
 
+  // Optional: DocAgent's agents use Gemini when set, their rules otherwise.
+  @IsOptional()
+  @IsString()
+  GEMINI_API_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  GEMINI_MODEL?: string;
+
   @Matches(/^https?:\/\/.+/i, {
     message: 'VISION_URL must be an http(s) URL',
   })

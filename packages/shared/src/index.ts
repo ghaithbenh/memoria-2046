@@ -163,7 +163,7 @@ export type TourSeed = z.infer<typeof tourSeedSchema>;
 
 export type DocLang = 'fr' | 'en';
 export type DocAgentName = 'analyst' | 'corrector' | 'checker' | 'archivist' | 'synthesizer' | 'editor';
-/** `ai` = Claude answered; `rules` = the deterministic engine (no key, or Claude failed). */
+/** `ai` = Gemini answered; `rules` = the deterministic engine (no key, or Gemini failed). */
 export type DocAgentMode = 'ai' | 'rules';
 
 export type DocEditKind = 'spelling' | 'grammar' | 'typography' | 'style' | 'clarity' | 'consistency' | 'rewrite';

@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 import { ExhibitsModule } from '../exhibits/exhibits.module';
 import { DocAgentController } from './docagent.controller';
 import { DocAgentService } from './docagent.service';
-import { LlmService } from './llm.service';
+import { GeminiService } from './gemini.service';
 
 @Module({
   imports: [ExhibitsModule],
   controllers: [DocAgentController],
-  providers: [DocAgentService, LlmService],
+  providers: [DocAgentService, GeminiService],
 })
 export class DocAgentModule {}

@@ -51,7 +51,7 @@ export function toMarkdown(report: DocReport, text: string, labels: ReportLabels
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n') || '- —';
   return `# ${labels.report} — ${draft.title || '…'}
 
-_${labels.generated} ${new Date().toLocaleString(report.lang)} · DocAgent (${report.mode === 'ai' ? 'Claude' : 'rules'})_
+_${labels.generated} ${new Date().toLocaleString(report.lang)} · DocAgent (${report.mode === 'ai' ? 'Gemini' : 'rules'})_
 
 ## ${labels.score} : ${synthesis.score}/100
 

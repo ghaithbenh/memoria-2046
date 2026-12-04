@@ -678,7 +678,7 @@
       "checking": "Connecting to the agents…",
       "offline": "API unreachable",
       "ai": "Agents connected to {{model}}",
-      "rules": "Rules mode (no Claude key)"
+      "rules": "Rules mode (no Gemini key)"
     },
     "rail": "Analysis agents",
     "agents": {
@@ -876,7 +876,7 @@
     "how": {
       "title": "How does DocAgent work?",
       "s1": "The Analyst, Corrector, Checker and Archivist read the text in parallel; the Synthesis agent then reads their results.",
-      "s2": "With a Claude key, each agent asks the model with its own instructions and answers in a validated format. Without a key, or if a call fails, it falls back to its deterministic rules: the workshop always works.",
+      "s2": "With a Gemini key, each agent asks the model with its own instructions and answers in a validated format. Without a key, or if a call fails, it falls back to its deterministic rules: the workshop always works.",
       "s3": "The Checker holds the sheet against the museum’s rules (2006–2046, past up to 2026) and against the collection to spot duplicates.",
       "s4": "Nothing changes without you: each correction is previewed in the text and accepted or rejected. The JSON export follows the museum’s sheet format."
     }

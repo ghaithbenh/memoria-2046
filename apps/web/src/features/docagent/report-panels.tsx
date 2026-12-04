@@ -87,7 +87,7 @@ export function SynthesisPanel({ report }: { report: DocReport }) {
           {trace.map((entry) => (
             <li key={entry.agent}>
               {t(`docagent.agents.${entry.agent}.name`)} —{' '}
-              {entry.mode === 'ai' ? 'Claude' : t('docagent.state.rules')} — {entry.ms} ms
+              {entry.mode === 'ai' ? 'Gemini' : t('docagent.state.rules')} — {entry.ms} ms
               {entry.note ? ` — ${entry.note}` : ''}
             </li>
           ))}
