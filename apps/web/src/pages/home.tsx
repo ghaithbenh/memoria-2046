@@ -3,6 +3,7 @@ import {
   CalendarClock,
   Camera,
   Headphones,
+  Play,
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
@@ -16,6 +17,8 @@ import { PageHeader } from '@/components/page-header';
 import { RoomCard } from '@/components/room-card';
 import { Section } from '@/components/section';
 import { Seo } from '@/components/seo';
+import { SiteIntro } from '@/features/intro/site-intro';
+import { SITE_INTRO_KEY, useFirstVisit } from '@/features/intro/use-first-visit';
 import { TimeTravelVisual } from '@/components/time-travel-visual';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -89,6 +92,7 @@ function VisitCard({ step }: { step: VisitStep }) {
 
 export default function HomePage() {
   const { t } = useTranslation();
+  const intro = useFirstVisit(SITE_INTRO_KEY);
 
   const stats = [
     { value: String(SEED_EXHIBITS.length), label: t('home.stats.works') },
@@ -99,6 +103,7 @@ export default function HomePage() {
   return (
     <>
       <Seo />
+      {intro.show ? <SiteIntro onDone={intro.done} /> : null}
 
       <section className="relative overflow-hidden border-b border-border/60">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -128,6 +133,10 @@ export default function HomePage() {
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link to="/tours">{t('buttons.guidedTour')}</Link>
+              </Button>
+              <Button type="button" variant="ghost" size="lg" onClick={intro.replay}>
+                <Play aria-hidden="true" />
+                {t('intro.replay')}
               </Button>
             </div>
 

@@ -8,6 +8,7 @@ import { RouteFallback } from '@/components/route-fallback';
 // Every page is its own chunk, loaded on first visit.
 const HomePage = lazy(() => import('@/pages/home'));
 const TimelinePage = lazy(() => import('@/pages/timeline'));
+const BeyonderGuidePage = lazy(() => import('@/pages/beyonder-guide'));
 const RoomPage = lazy(() => import('@/pages/room'));
 const ExhibitPage = lazy(() => import('@/pages/exhibit'));
 const ToursPage = lazy(() => import('@/pages/tours'));
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: withSuspense(<HomePage />) },
       { path: 'timeline', element: withSuspense(<TimelinePage />) },
+      { path: 'beyonder', element: withSuspense(<BeyonderGuidePage />) },
       { path: 'rooms/:slug', element: withSuspense(<RoomPage />) },
       { path: 'exhibits/:slug', element: withSuspense(<ExhibitPage />) },
       { path: 'tours', element: withSuspense(<ToursPage />) },

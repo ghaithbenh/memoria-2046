@@ -337,7 +337,25 @@
     "announce": "{{year}} · {{title}} · {{era}}",
     "loading": "Opening the corridor…",
     "error": "The timeline could not load.",
-    "listTitle": "All works, year by year"
+    "listTitle": "All works, year by year",
+    "intro": {
+      "label": "The Beyonder introduces itself",
+      "tag": "Beyonder · Initialising",
+      "hello": "I am the Beyonder.",
+      "carry": "I carry you through forty years of memories, from 2006 to 2046.",
+      "how": "I follow your hand through the camera. No image is ever shown or sent.",
+      "one": "☝ One finger down: one year into the future.",
+      "two": "✌ Two fingers down: one year back into the past.",
+      "thumb": "👍 Thumb up, held: I jump to the other era.",
+      "open": "✋ Open hand, held: I open the work.",
+      "fist": "✊ Fist, held: I fall asleep and the camera turns off.",
+      "keyboard": "No camera? The arrow keys are enough.",
+      "ready": "Show me your hand.",
+      "skip": "Skip",
+      "start": "Start",
+      "replay": "Replay the Beyonder intro"
+    },
+    "guideLink": "How does it work?"
   },
   "collection": {
     "seoTitle": "The collection",
@@ -531,5 +549,122 @@
     "pageLoadFailed": "The page could not be loaded.",
     "catalogTitle": "The catalogue is temporarily unavailable",
     "catalogDescription": "The connection to the museum failed. Check your network, then try again."
+  },
+  "intro": {
+    "label": "Museum 2046 introduction",
+    "archive": "Archive 2046 · Mnemosyne",
+    "boot": "Restoring memory…",
+    "years": "Forty years of human achievements.",
+    "story1": "In 2046, memories of the future are fading.",
+    "story2": "This museum keeps forty years of human achievements, from 2006 to 2046, so they are not forgotten.",
+    "beyonderTag": "Beyonder · Your guide",
+    "beyonderHello": "I am the Beyonder, your guide through time.",
+    "beyonderHow": "On the timeline, wake me up: I follow your hand through the camera, without ever showing or sending an image.",
+    "beyonderGestures": "☝ One finger down: one year into the future. ✌ Two fingers down: one year back into the past.",
+    "beyonderMore": "✋ Open hand, held: I open the work. ✊ Fist, held: I fall asleep. No camera? The keyboard is enough.",
+    "welcome": "Welcome to",
+    "enter": "Enter the museum",
+    "skip": "Skip intro",
+    "escHint": "Esc to skip",
+    "replay": "Replay the intro"
+  },
+  "voice": {
+    "label": "Beyonder voice"
+  },
+  "beyonderGuide": {
+    "seoTitle": "Beyonder guide",
+    "seoDescription": "How to guide the Beyonder through the Museum 2046 timeline: waking the camera, hand gestures, the keyboard, privacy and help.",
+    "eyebrow": "How it works · Beyonder",
+    "title": "How to guide the Beyonder",
+    "lead": "The Beyonder is your guide through time. It copies your hand to carry you from 2006 to 2046. Here is how to talk to it, with or without a camera.",
+    "cta": "Go to the timeline",
+    "startTitle": "Start in 3 steps",
+    "step1Title": "Wake it up",
+    "step1Body": "Open the timeline and press “Wake the Beyonder”. The first time, it introduces itself and shows you its gestures (you can skip).",
+    "step2Title": "Allow the camera",
+    "step2Body": "Your browser asks for camera access: accept. The image is never shown or sent; it is only used to follow your hand.",
+    "step3Title": "Show your hand",
+    "step3Body": "Raise one hand facing the camera, palm towards the screen, 40–80 cm away, in a lit room. When the Beyonder sees it, its hand of light copies yours.",
+    "gesturesTitle": "The gestures",
+    "gesturesLead": "Make clear gestures, then return to rest. After each gesture the Beyonder waits a moment before accepting another. “Held” gestures fill a blue ring around it: when the ring is full, the action happens.",
+    "g": {
+      "one": {
+        "name": "One finger down",
+        "does": "One year into the future",
+        "how": "Raise only your index finger, then drop your hand sharply, as if tapping the air."
+      },
+      "two": {
+        "name": "Two fingers down",
+        "does": "One year back into the past",
+        "how": "Raise your index and middle fingers (a V), then drop your hand sharply."
+      },
+      "swipe": {
+        "name": "Swipe",
+        "does": "Next or previous year",
+        "how": "With an open hand, swipe quickly to the left (next) or to the right (previous)."
+      },
+      "thumb": {
+        "name": "Thumb up, held",
+        "does": "Jump to the other era",
+        "how": "Thumb up, still, for about a second: past ↔ future."
+      },
+      "open": {
+        "name": "Open hand, held",
+        "does": "Open the work",
+        "how": "Open hand, still, for about a second: the work’s page opens."
+      },
+      "fist": {
+        "name": "Fist, held",
+        "does": "Put the Beyonder to sleep",
+        "how": "Close your fist and hold still: the camera turns off at once."
+      }
+    },
+    "tip": "Tip: if a gesture fires too often or not enough, move a little further from the camera, add light, and avoid a busy background behind your hand.",
+    "keyboardTitle": "Without a camera",
+    "keyboardLead": "The Beyonder is a bonus: everything also works with the keyboard, a mouse or a screen reader.",
+    "keys": {
+      "arrows": {
+        "key": "Arrow keys ← →",
+        "does": "Previous / next year, anywhere on the timeline."
+      },
+      "slider": {
+        "key": "“Year” slider",
+        "does": "Pick a year directly; it works with the keyboard too."
+      },
+      "era": {
+        "key": "“To the future / Back to the past” button",
+        "does": "Jump from one era to the other."
+      },
+      "list": {
+        "key": "List under the timeline",
+        "does": "Every work, year by year, as plain links."
+      }
+    },
+    "privacyTitle": "Your privacy",
+    "privacy": {
+      "p1": "The camera image is never shown on screen.",
+      "p2": "No image leaves your device: hand recognition runs in your browser.",
+      "p3": "The camera turns off when you put the Beyonder to sleep (button or fist), switch tabs or leave the page.",
+      "p4": "The first wake downloads the hand-recognition model (about 8 MB); it then stays in memory."
+    },
+    "helpTitle": "If it does not work",
+    "help": {
+      "refused": {
+        "q": "“Camera refused” appears",
+        "a": "Allow the camera for this site in your browser settings (padlock or camera icon in the address bar), then press “Wake the Beyonder” again."
+      },
+      "nothing": {
+        "q": "The Beyonder does not react to my hand",
+        "a": "Check that the status says “Following your hand”. Put your whole hand in view, palm to the camera, with more light. Make the gesture clearly, then return to rest."
+      },
+      "tooMuch": {
+        "q": "It changes year when I do not want it to",
+        "a": "Keep your hand still, or lower it out of view between gestures. A held fist puts it to sleep at any time."
+      },
+      "offline": {
+        "q": "“Offline” appears",
+        "a": "The first wake needs the internet to load the model. Offline, the keyboard and buttons still work."
+      }
+    }
   }
 }

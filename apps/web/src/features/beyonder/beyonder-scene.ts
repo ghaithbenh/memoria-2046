@@ -9,6 +9,10 @@ import * as THREE from 'three';
 
 import type { Point2 } from '@/features/gestures/gesture-interpreter';
 
+import { HAND_BONES, REST_POSE } from './hand-poses';
+
+export { demoHand, type DemoPose } from './hand-poses';
+
 export interface CorridorItem {
   slug: string;
   year: number;
@@ -20,25 +24,6 @@ const GOLD = new THREE.Color('#f2c46d');
 const CYAN = new THREE.Color('#5ce1e6');
 const BONE = new THREE.Color('#ede6d8');
 const SPACING = 7;
-
-/** MediaPipe hand topology: 21 landmarks, 21 bones. */
-const HAND_BONES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
-  [0, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 10], [10, 11], [11, 12],
-  [9, 13], [13, 14], [14, 15], [15, 16],
-  [13, 17], [0, 17], [17, 18], [18, 19], [19, 20],
-];
-
-/** An open hand at rest, in normalised image coordinates (y down). */
-const REST_POSE: Point2[] = [
-  { x: 0.5, y: 0.9 },
-  { x: 0.42, y: 0.82 }, { x: 0.36, y: 0.74 }, { x: 0.31, y: 0.67 }, { x: 0.27, y: 0.61 },
-  { x: 0.44, y: 0.62 }, { x: 0.43, y: 0.52 }, { x: 0.425, y: 0.45 }, { x: 0.42, y: 0.39 },
-  { x: 0.5, y: 0.6 }, { x: 0.5, y: 0.49 }, { x: 0.5, y: 0.41 }, { x: 0.5, y: 0.34 },
-  { x: 0.56, y: 0.62 }, { x: 0.57, y: 0.52 }, { x: 0.575, y: 0.45 }, { x: 0.58, y: 0.39 },
-  { x: 0.62, y: 0.66 }, { x: 0.64, y: 0.58 }, { x: 0.655, y: 0.52 }, { x: 0.67, y: 0.47 },
-];
 
 function cardPosition(index: number) {
   return new THREE.Vector3(Math.sin(index * 0.55) * 2.6, Math.cos(index * 0.37) * 0.45, -index * SPACING);
@@ -320,6 +305,11 @@ export class BeyonderScene {
         target.set(0.75 + (p.x - 0.5) * 0.9, (0.5 - p.y) * 0.9 + 0.2, 0);
       }
     }
+  }
+
+  /** A bright pulse, as if the figure takes a breath. */
+  awaken() {
+    this.pulse = 1.4;
   }
 
   setHold(progress: number) {
