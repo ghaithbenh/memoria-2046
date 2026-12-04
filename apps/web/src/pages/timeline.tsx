@@ -346,8 +346,10 @@ export default function TimelinePage() {
                     {t('timeline.legendTitle')}
                   </summary>
                   <ul className="mt-2 flex flex-col gap-1.5 pb-2 text-sm leading-relaxed">
+                    <li>{t('timeline.legendOne')}</li>
+                    <li>{t('timeline.legendTwo')}</li>
                     <li>{t('timeline.legendSwipe')}</li>
-                    <li>{t('timeline.legendVictory')}</li>
+                    <li>{t('timeline.legendThumb')}</li>
                     <li>{t('timeline.legendOpen')}</li>
                     <li>{t('timeline.legendFist')}</li>
                     <li className="vh-ash">{t('timeline.legendKeyboard')}</li>
