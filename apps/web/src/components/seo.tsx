@@ -1,11 +1,9 @@
 // Usage: <Seo title="À propos" description="…" /> at the top of a page.
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
 const SITE_NAME = 'Museum 2046';
-const DEFAULT_TITLE = 'Museum 2046 — Le musée des accomplissements humains';
-const DEFAULT_DESCRIPTION =
-  "Museum 2046 est un musée fictif consacré aux accomplissements de l'humanité, de 2006 à 2046. Une visite nocturne entre mémoire et futur, imaginée pour La Nuit de l'Info 2026.";
 const DEFAULT_IMAGE = '/og/museum-2046.png';
 
 function siteOrigin(): string {
@@ -37,47 +35,50 @@ interface SeoProps {
  */
 export function Seo({
   title,
-  description = DEFAULT_DESCRIPTION,
+  description,
   path,
   image = DEFAULT_IMAGE,
   type = 'website',
   noindex = false,
 }: SeoProps) {
   const location = useLocation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage === 'en' ? 'en' : 'fr';
+  const resolvedDescription = description ?? t('meta.defaultDescription');
   const fullTitle = title
     ? title.includes(SITE_NAME)
       ? title
       : `${title} — ${SITE_NAME}`
-    : DEFAULT_TITLE;
+    : t('meta.defaultTitle');
   const canonicalPath = path ?? location.pathname;
   const canonical = absoluteUrl(canonicalPath === '/' ? '/' : canonicalPath);
   const imageUrl = absoluteUrl(image);
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 
   return (
-    <Helmet htmlAttributes={{ lang: 'fr' }}>
+    <Helmet htmlAttributes={{ lang: language }}>
       <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <meta name="description" content={resolvedDescription} />
       <meta name="robots" content={robots} />
       <link rel="canonical" href={canonical} />
 
-      <meta property="og:locale" content="fr_FR" />
+      <meta property="og:locale" content={language === 'en' ? 'en_US' : 'fr_FR'} />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={resolvedDescription} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Museum 2046, le musée des accomplissements humains." />
+      <meta property="og:image:alt" content={t('meta.ogImageAlt')} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={resolvedDescription} />
       <meta name="twitter:image" content={imageUrl} />
     </Helmet>
   );
 }
 
-export { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME };
+export { SITE_NAME };

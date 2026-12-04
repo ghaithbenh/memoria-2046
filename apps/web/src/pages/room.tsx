@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 
 import { PageShell } from '@/components/page-shell';
@@ -8,30 +9,27 @@ import { Button } from '@/components/ui/button';
 
 export default function RoomPage() {
   const { slug } = useParams<{ slug: string }>();
-  const label = slug ? slug.replace(/-/g, ' ') : 'Salle';
+  const { t } = useTranslation();
+  const label = slug ? slug.replace(/-/g, ' ') : t('room.titleFallback');
 
   return (
     <>
       <Seo
-        title={`${label} — Salle`}
-        description={`La salle ${label} du Museum 2046 : ses œuvres, son récit et les accomplissements humains qu'elle rassemble.`}
+        title={t('room.seoTitle', { name: label })}
+        description={t('room.seoDescription', { name: label })}
       />
-      <PageShell
-        eyebrow="Salle"
-        title={label}
-        lead="Une chambre du vault, consacrée à un domaine des accomplissements humains."
-      >
-        <PlaceholderPanel step="P3 — à venir">
-          Cette salle affichera sa description, ses œuvres triées par année et ses couleurs propres.
-          La route <code className="font-mono text-foreground">/rooms/{slug ?? ':slug'}</code> est
-          déjà résolue et chargée à la demande.
+      <PageShell eyebrow={t('room.eyebrow')} title={label} lead={t('room.lead')}>
+        <PlaceholderPanel step={t('room.placeholderStep')}>
+          {t('room.placeholderBefore')}
+          <code className="font-mono text-foreground">/rooms/{slug ?? ':slug'}</code>
+          {t('room.placeholderAfter')}
         </PlaceholderPanel>
 
         <div className="mt-8">
           <Button asChild variant="outline">
             <Link to="/collection">
               <ArrowLeft aria-hidden="true" />
-              Retour à la collection
+              {t('room.back')}
             </Link>
           </Button>
         </div>

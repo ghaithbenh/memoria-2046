@@ -1,6 +1,7 @@
 // Usage: <RoomCard room={room} exhibitCount={12} />
 import type { Room } from '@museum/shared';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { CoverImage } from '@/components/cover-image';
@@ -17,6 +18,7 @@ interface RoomCardProps {
 /** Room card: cover, name, description and a room-coloured count line. */
 export function RoomCard({ room, exhibitCount, eager = false, className }: RoomCardProps) {
   const reduceMotion = useReducedMotion();
+  const { t } = useTranslation();
 
   return (
     <Link
@@ -34,7 +36,7 @@ export function RoomCard({ room, exhibitCount, eager = false, className }: RoomC
         <span aria-hidden="true" className="h-1 w-full" style={{ backgroundColor: room.color }} />
         <CoverImage
           src={room.coverUrl}
-          alt={`${room.name} — vue de la salle`}
+          alt={t('card.roomImageAlt', { name: room.name })}
           tint={room.color}
           eager={eager}
           className="aspect-[16/10]"
@@ -53,7 +55,7 @@ export function RoomCard({ room, exhibitCount, eager = false, className }: RoomC
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: room.color }}
               />
-              {exhibitCount} œuvre{exhibitCount === 1 ? '' : 's'}
+              {t('common.works', { count: exhibitCount })}
             </span>
           ) : null}
         </div>

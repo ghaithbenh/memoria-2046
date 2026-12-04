@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { PageShell } from '@/components/page-shell';
@@ -7,56 +8,63 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function CollectionPage() {
+  const { t } = useTranslation();
+
   return (
     <>
-      <Seo
-        title="La collection"
-        description="La collection permanente du Museum 2046 : les accomplissements du passé (2006–2026) et les promesses du futur (2027–2046)."
-      />
+      <Seo title={t('collection.seoTitle')} description={t('collection.seoDescription')} />
       <PageShell
-        eyebrow="Collection permanente"
-        title="La collection"
-        lead="Deux époques, une même question : que choisit-on de garder ?"
+        eyebrow={t('collection.eyebrow')}
+        title={t('collection.title')}
+        lead={t('collection.lead')}
       >
         <Tabs defaultValue="past" className="max-w-4xl">
-          <TabsList>
-            <TabsTrigger value="past">Passé — 2006 à 2026</TabsTrigger>
-            <TabsTrigger value="future">Futur — 2027 à 2046</TabsTrigger>
+          <TabsList className="h-auto w-full flex-wrap">
+            <TabsTrigger value="past" className="whitespace-normal text-center">
+              {t('collection.pastTab')}
+            </TabsTrigger>
+            <TabsTrigger value="future" className="whitespace-normal text-center">
+              {t('collection.futureTab')}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="past" className="mt-6">
             <div className="mb-4 flex items-center gap-2">
-              <Badge variant="past">PAST</Badge>
-              <span className="text-sm text-muted-foreground">Ce qui a déjà eu lieu.</span>
+              <Badge variant="past">{t('era.past')}</Badge>
+              <span className="text-sm text-muted-foreground">{t('collection.pastLead')}</span>
             </div>
-            <PlaceholderPanel step="P3 — à venir">
-              Les œuvres du passé, triées et filtrables par salle, arriveront avec la page
-              collection. Exemple de route :{' '}
-              <Link
-                className="text-primary underline-offset-4 hover:underline"
-                to="/exhibits/paris-agreement-2015"
-              >
-                Accord de Paris (2015)
-              </Link>
-              .
+            <PlaceholderPanel step={t('collection.placeholderStep')}>
+              <Trans
+                i18nKey="collection.pastPlaceholder"
+                values={{ example: t('collection.exampleParis') }}
+                components={[
+                  <Link
+                    key="example"
+                    className="text-primary underline underline-offset-4 hover:decoration-2"
+                    to="/exhibits/paris-agreement-2015"
+                  />,
+                ]}
+              />
             </PlaceholderPanel>
           </TabsContent>
 
           <TabsContent value="future" className="mt-6">
             <div className="mb-4 flex items-center gap-2">
-              <Badge variant="future">FUTURE</Badge>
-              <span className="text-sm text-muted-foreground">Ce que 2046 raconte de nous.</span>
+              <Badge variant="future">{t('era.future')}</Badge>
+              <span className="text-sm text-muted-foreground">{t('collection.futureLead')}</span>
             </div>
-            <PlaceholderPanel step="P3 — à venir">
-              Les œuvres spéculatives du futur seront présentées avec la même rigueur que le passé.
-              Exemple de route :{' '}
-              <Link
-                className="text-primary underline-offset-4 hover:underline"
-                to="/exhibits/cool-roof-2028"
-              >
-                Cool roof (2028)
-              </Link>
-              .
+            <PlaceholderPanel step={t('collection.placeholderStep')}>
+              <Trans
+                i18nKey="collection.futurePlaceholder"
+                values={{ example: t('collection.exampleRoof') }}
+                components={[
+                  <Link
+                    key="example"
+                    className="text-primary underline underline-offset-4 hover:decoration-2"
+                    to="/exhibits/cool-roof-2028"
+                  />,
+                ]}
+              />
             </PlaceholderPanel>
           </TabsContent>
         </Tabs>

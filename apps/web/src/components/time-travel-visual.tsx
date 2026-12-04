@@ -1,4 +1,6 @@
 // Usage: <TimeTravelVisual /> in the landing hero; becomes static under reduced motion.
+import { useTranslation } from 'react-i18next';
+
 import { cn } from '@/lib/utils';
 
 const ORBIT_YEARS = [
@@ -14,11 +16,13 @@ const ORBIT_YEARS = [
  * attribute both freeze them in place.
  */
 export function TimeTravelVisual({ className }: { className?: string }) {
+  const { t } = useTranslation();
+
   return (
     <div
       className={cn('time-visual relative mx-auto aspect-square w-full max-w-[34rem]', className)}
       role="img"
-      aria-label="Cadran temporel du Museum 2046 : les années 2006 à 2046 orbitent autour d'un portail lumineux."
+      aria-label={t('home.visual.label')}
     >
       <div className="absolute inset-6 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
 
@@ -154,15 +158,15 @@ export function TimeTravelVisual({ className }: { className?: string }) {
           fontSize="10"
           letterSpacing="4"
         >
-          VAULT
+          {t('home.visual.vault')}
         </text>
       </svg>
 
       <span className="time-float absolute left-1/2 top-3 -translate-x-1/2 rounded-full border border-border/70 bg-background/80 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.24em] text-muted-foreground backdrop-blur">
-        Passé · 2006
+        {t('home.visual.past')}
       </span>
       <span className="time-float absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-primary/30 bg-background/80 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.24em] text-primary backdrop-blur [animation-delay:-4s]">
-        Futur · 2046
+        {t('home.visual.future')}
       </span>
     </div>
   );

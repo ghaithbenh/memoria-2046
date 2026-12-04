@@ -138,8 +138,8 @@ The landing page (`/`) is editorial and reads the canonical seed JSON from
 `packages/content` at build time through `src/lib/catalog.ts`, so it renders
 instantly and still works while the API is offline. It includes the full-height
 hero and its animated time-travel dial, the six rooms, three featured exhibits
-and the "how to visit" strip. `/about` covers the concept, the seven roles in
-`src/data/team.ts`, the stack, `credits.json` and the accessibility statement.
+and the "how to visit" strip. `/about` covers the concept, the seven roles
+(translated in the locale files), the stack, `credits.json` and the accessibility statement.
 Unknown routes render the 404 room with links back to the collection.
 
 Every page mounts the shared `<Seo>` component (`src/components/seo.tsx`) with
@@ -155,6 +155,23 @@ powershell -ExecutionPolicy Bypass -File apps/web/scripts/generate-brand-assets.
 ```
 
 Lighthouse reports 100 for SEO and Best Practices on the landing page.
+
+### Languages and accessibility
+
+The interface ships in French (default) and English. Strings live in
+`apps/web/src/locales/fr.json` and `en.json`; `src/i18n/index.ts` initialises
+`react-i18next`, keeps `<html lang>` in sync and stores the choice in
+`localStorage` (`museum:language`). The header language button switches locale;
+the mobile menu exposes the full FR/EN choice.
+
+The accessibility button opens a keyboard-accessible dialog with five
+preferences persisted under `museum:text-size`, `museum:high-contrast`,
+`museum:dyslexic-font`, `museum:reduce-motion` and `museum:underline-links`.
+They are applied as classes/attributes on `<html>` by
+`src/app/accessibility-provider.tsx` and by the inline bootstrap script in
+`index.html`, so they survive reloads and take effect before first paint.
+Atkinson Hyperlegible is loaded for the dyslexia-friendly option. Every
+control keeps a visible focus ring and a 44 px minimum touch target.
 
 ## API hardening
 

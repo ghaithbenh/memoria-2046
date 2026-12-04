@@ -1,6 +1,7 @@
 import type { Exhibit, Room } from '@museum/shared';
 import { SearchX } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { Container } from '@/components/container';
@@ -100,17 +101,19 @@ function Row({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function ComponentShowcase() {
+  const { t } = useTranslation();
+
   return (
     <>
       <Row title="PageHeader">
         <PageHeader
           headingLevel="h2"
-          eyebrow="Composant"
-          title="Titre de page"
-          lead="Eyebrow, titre, chapô et actions — la même structure sur chaque page."
+          eyebrow={t('dev.component')}
+          title={t('dev.pageTitle')}
+          lead={t('dev.pageLead')}
           actions={
             <Button type="button" size="sm" variant="outline">
-              Action
+              {t('dev.action')}
             </Button>
           }
         />
@@ -134,14 +137,14 @@ function ComponentShowcase() {
         </Section>
       </Row>
 
-      <Row title="EraBadge">
+      <Row title={t('dev.eraBadge')}>
         <div className="flex flex-wrap items-center gap-2">
           <EraBadge era="PAST" />
           <EraBadge era="FUTURE" />
         </div>
       </Row>
 
-      <Row title="ExhibitCard">
+      <Row title={t('dev.exhibitCard')}>
         <div className="grid gap-4 sm:grid-cols-2">
           {SAMPLE_EXHIBITS.map((exhibit) => {
             const room = ROOMS_BY_SLUG.get(exhibit.roomSlug);
@@ -157,7 +160,7 @@ function ComponentShowcase() {
         </div>
       </Row>
 
-      <Row title="RoomCard">
+      <Row title={t('dev.roomCard')}>
         <div className="grid gap-4 sm:grid-cols-2">
           {SAMPLE_ROOMS.map((room, index) => (
             <RoomCard key={room.id} room={room} exhibitCount={[8, 6, 7][index]} />
@@ -165,43 +168,43 @@ function ComponentShowcase() {
         </div>
       </Row>
 
-      <Row title="Skeletons — cards">
+      <Row title={t('dev.skeletonCards')}>
         <div className="grid gap-4 sm:grid-cols-2">
           <ExhibitCardSkeleton />
           <RoomCardSkeleton />
         </div>
       </Row>
 
-      <Row title="Skeletons — detail pages">
+      <Row title={t('dev.skeletonDetail')}>
         <ExhibitDetailSkeleton />
         <RoomDetailSkeleton />
       </Row>
 
-      <Row title="EmptyState">
+      <Row title={t('dev.emptyState')}>
         <EmptyState
           icon={SearchX}
-          title="Aucune œuvre trouvée"
-          description="Essayez un autre mot-clé ou retirez les filtres pour retrouver la collection complète."
+          title={t('dev.emptyTitle')}
+          description={t('dev.emptyDescription')}
           action={
             <Button type="button" variant="outline" size="sm">
-              Réinitialiser les filtres
+              {t('dev.resetFilters')}
             </Button>
           }
         />
       </Row>
 
-      <Row title="ErrorState">
+      <Row title={t('dev.errorState')}>
         <ErrorState
           onRetry={() =>
-            toast('Nouvelle tentative', { description: 'Composant de démonstration.' })
+            toast(t('dev.toastTitle'), { description: t('dev.toastDescription') })
           }
         />
       </Row>
 
-      <Row title="VisuallyHidden">
+      <Row title={t('dev.visuallyHidden')}>
         <p className="text-sm text-muted-foreground">
-          Texte visible.{' '}
-          <VisuallyHidden>Ce complément est réservé aux lecteurs d&apos;écran.</VisuallyHidden>
+          {t('dev.visibleText')}{' '}
+          <VisuallyHidden>{t('dev.hiddenText')}</VisuallyHidden>
         </p>
       </Row>
     </>
@@ -209,6 +212,8 @@ function ComponentShowcase() {
 }
 
 function ThemePanel({ theme, children }: { theme: 'light' | 'dark'; children: ReactNode }) {
+  const { t } = useTranslation();
+
   return (
     <section
       data-theme={theme}
@@ -219,7 +224,7 @@ function ThemePanel({ theme, children }: { theme: 'light' | 'dark'; children: Re
     >
       <div className="mb-6 flex items-center justify-between gap-3 border-b border-border/70 pb-4">
         <h2 className="font-display text-2xl">
-          {theme === 'dark' ? 'Thème sombre' : 'Thème clair'}
+          {theme === 'dark' ? t('theme.dark') : t('theme.light')}
         </h2>
         <Badge variant="outline" className="font-mono text-[10px] uppercase tracking-[0.2em]">
           {theme}
@@ -232,19 +237,17 @@ function ThemePanel({ theme, children }: { theme: 'light' | 'dark'; children: Re
 
 /** Dev-only gallery: every shared component, side by side in both themes. */
 export default function DevComponentsPage() {
+  const { t } = useTranslation();
+
   return (
     <>
-      <Seo
-        title="Kit de composants"
-        description="Galerie de développement des composants partagés du Museum 2046."
-        noindex
-      />
+      <Seo title={t('dev.seoTitle')} description={t('dev.seoDescription')} noindex />
       <Section spacing="lg">
         <Container size="wide">
           <PageHeader
-            eyebrow="Dev only"
-            title="Kit de composants"
-            lead="Chaque composant partagé est rendu côte à côte en thème clair et sombre. Cette route n'est disponible qu'en développement."
+            eyebrow={t('dev.eyebrow')}
+            title={t('dev.title')}
+            lead={t('dev.lead')}
           />
 
           <div className="mt-10 grid items-start gap-6 xl:grid-cols-2">
