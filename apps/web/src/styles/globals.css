@@ -64,7 +64,14 @@
 
   /* Skip link: hidden until keyboard focus. */
   .skip-link {
-    @apply fixed left-4 top-4 z-[100] -translate-y-24 inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground shadow-vault transition-transform duration-200 focus-visible:translate-y-0;
+    @apply fixed left-4 top-4 z-[100] inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground shadow-vault;
+    transform: translateY(-200%);
+    transition: transform 0.2s;
+  }
+  /* Plain :focus as well as :focus-visible, so the link always shows when keyboard focus reaches it. */
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: none;
   }
 }
 
