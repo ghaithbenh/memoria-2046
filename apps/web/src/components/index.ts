@@ -2,9 +2,11 @@
 export { Container } from './container';
 export { Section } from './section';
 export { PageHeader } from './page-header';
+export { Seo } from './seo';
 export { PageShell } from './page-shell';
 export { PageTransition } from './page-transition';
 export { ThemeToggle } from './theme-toggle';
+export { TimeTravelVisual } from './time-travel-visual';
 export { EraBadge } from './era-badge';
 export { ExhibitCard } from './exhibit-card';
 export { RoomCard } from './room-card';

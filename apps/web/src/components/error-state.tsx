@@ -1,5 +1,6 @@
 // Usage: <ErrorState onRetry={() => refetch()} /> or <ErrorState title="…" description="…" />
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,12 +16,17 @@ interface ErrorStateProps {
 
 /** Alert-style failure panel with an explicit retry action. */
 export function ErrorState({
-  title = 'Le catalogue est momentanément indisponible',
-  description = 'La connexion au musée a échoué. Vérifiez votre réseau, puis réessayez.',
+  title,
+  description,
   onRetry,
-  retryLabel = 'Réessayer',
+  retryLabel,
   className,
 }: ErrorStateProps) {
+  const { t } = useTranslation();
+  const resolvedTitle = title ?? t('errors.catalogTitle');
+  const resolvedDescription = description ?? t('errors.catalogDescription');
+  const resolvedRetryLabel = retryLabel ?? t('buttons.retry');
+
   return (
     <Card className={cn('border-destructive/30 bg-destructive/5', className)}>
       <CardContent className="flex flex-col items-start gap-4 p-6 md:p-8" role="alert">
@@ -28,13 +34,15 @@ export function ErrorState({
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="space-y-2">
-          <h2 className="font-display text-2xl">{title}</h2>
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <h2 className="font-display text-2xl">{resolvedTitle}</h2>
+          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+            {resolvedDescription}
+          </p>
         </div>
         {onRetry ? (
           <Button type="button" variant="outline" onClick={onRetry}>
             <RefreshCw aria-hidden="true" />
-            {retryLabel}
+            {resolvedRetryLabel}
           </Button>
         ) : null}
       </CardContent>

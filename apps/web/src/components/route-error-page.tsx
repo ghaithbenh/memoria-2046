@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router-dom';
 
 import { Container } from '@/components/container';
@@ -6,17 +7,18 @@ import { Button } from '@/components/ui/button';
 
 export function RouteErrorPage() {
   const error = useRouteError();
+  const { t } = useTranslation();
 
   const title = isRouteErrorResponse(error)
-    ? `${error.status} — ${error.statusText || 'Erreur'}`
-    : 'Une erreur est survenue';
+    ? `${error.status} — ${error.statusText || t('errors.genericTitle')}`
+    : t('errors.genericTitle');
 
   const message =
     isRouteErrorResponse(error) && error.data
       ? String(error.data)
       : error instanceof Error
         ? error.message
-        : "La page n'a pas pu être chargée.";
+        : t('errors.pageLoadFailed');
 
   return (
     <Container size="narrow" className="flex min-h-dvh flex-col justify-center py-24">
@@ -26,7 +28,7 @@ export function RouteErrorPage() {
       <Button asChild className="mt-8 w-fit" variant="outline">
         <Link to="/">
           <ArrowLeft aria-hidden="true" />
-          Retour au musée
+          {t('buttons.backHome')}
         </Link>
       </Button>
     </Container>

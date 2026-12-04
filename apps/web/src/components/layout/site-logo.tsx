@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 interface SiteLogoProps {
@@ -5,11 +6,14 @@ interface SiteLogoProps {
 }
 
 export function SiteLogo({ onNavigate }: SiteLogoProps) {
+  const { t } = useTranslation();
+
   return (
     <Link
       to="/"
       onClick={onNavigate}
-      className="group flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      aria-label={t('brand.name')}
+      className="group flex min-h-11 shrink-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <span
         aria-hidden="true"
@@ -17,11 +21,12 @@ export function SiteLogo({ onNavigate }: SiteLogoProps) {
       >
         M
       </span>
-      {/* On very small screens only the "M" mark shows; the name stays readable to screen readers. */}
-      <span className="sr-only leading-none min-[400px]:not-sr-only min-[400px]:flex min-[400px]:flex-col">
-        <span className="whitespace-nowrap font-display text-lg tracking-tight">Museum 2046</span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          Mémoire &amp; futur
+      <span className="brand-copy flex flex-col leading-none">
+        <span className="whitespace-nowrap font-display text-lg tracking-tight">
+          {t('brand.name')}
+        </span>
+        <span className="mt-1 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          {t('brand.tagline')}
         </span>
       </span>
     </Link>

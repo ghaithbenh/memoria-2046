@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as React from 'react';
+import { HelmetProvider } from 'react-helmet-async';
 
+import { AccessibilityProvider } from '@/app/accessibility-provider';
 import { ThemeProvider } from '@/app/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -23,13 +25,17 @@ export const queryClient = new QueryClient({
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider delayDuration={200}>
-          {children}
-          <Toaster position="top-right" closeButton />
-        </TooltipProvider>
-      </QueryClientProvider>
-    </ThemeProvider>
+    <HelmetProvider>
+      <ThemeProvider>
+        <AccessibilityProvider>
+          <QueryClientProvider client={queryClient}>
+            <TooltipProvider delayDuration={200}>
+              {children}
+              <Toaster position="top-right" closeButton />
+            </TooltipProvider>
+          </QueryClientProvider>
+        </AccessibilityProvider>
+      </ThemeProvider>
+    </HelmetProvider>
   );
 }
