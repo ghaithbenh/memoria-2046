@@ -354,7 +354,8 @@
       "skip": "Passer",
       "start": "Commencer",
       "replay": "Revoir l’intro du Beyonder"
-    }
+    },
+    "guideLink": "Comment ça marche ?"
   },
   "collection": {
     "seoTitle": "La collection",
@@ -569,5 +570,101 @@
   },
   "voice": {
     "label": "Voix du Beyonder"
+  },
+  "beyonderGuide": {
+    "seoTitle": "Guide du Beyonder",
+    "seoDescription": "Comment guider le Beyonder dans la frise du Museum 2046 : réveiller la caméra, les gestes de la main, le clavier, la vie privée et l’aide.",
+    "eyebrow": "Mode d’emploi · Beyonder",
+    "title": "Comment guider le Beyonder",
+    "lead": "Le Beyonder est votre guide à travers le temps. Il imite votre main pour vous faire voyager de 2006 à 2046. Voici comment lui parler, avec ou sans caméra.",
+    "cta": "Aller sur la frise",
+    "startTitle": "Démarrer en 3 étapes",
+    "step1Title": "Réveillez-le",
+    "step1Body": "Ouvrez la frise et appuyez sur « Réveiller le Beyonder ». La première fois, il se présente et vous montre ses gestes (vous pouvez passer).",
+    "step2Title": "Autorisez la caméra",
+    "step2Body": "Votre navigateur demande l’accès à la caméra : acceptez. L’image n’est jamais affichée ni envoyée, elle sert seulement à suivre votre main.",
+    "step3Title": "Montrez votre main",
+    "step3Body": "Levez une main face à la caméra, paume vers l’écran, à 40–80 cm, dans une pièce éclairée. Quand le Beyonder la voit, sa main de lumière copie la vôtre.",
+    "gesturesTitle": "Les gestes",
+    "gesturesLead": "Faites des gestes nets puis revenez au repos. Après chaque geste, le Beyonder attend un court instant avant d’en accepter un autre. Les gestes « tenus » remplissent un anneau bleu autour de lui : quand il est plein, l’action se déclenche.",
+    "g": {
+      "one": {
+        "name": "Un doigt vers le bas",
+        "does": "Une année vers le futur",
+        "how": "Levez seulement l’index, puis abaissez la main d’un coup sec, comme pour tapoter l’air."
+      },
+      "two": {
+        "name": "Deux doigts vers le bas",
+        "does": "Une année vers le passé",
+        "how": "Levez l’index et le majeur (signe V), puis abaissez la main d’un coup sec."
+      },
+      "swipe": {
+        "name": "Balayer",
+        "does": "Année suivante ou précédente",
+        "how": "Main ouverte, balayez rapidement vers la gauche (suivante) ou vers la droite (précédente)."
+      },
+      "thumb": {
+        "name": "Pouce levé, tenu",
+        "does": "Sauter à l’autre époque",
+        "how": "Pouce en l’air, sans bouger, environ une seconde : passé ↔ futur."
+      },
+      "open": {
+        "name": "Main ouverte, tenue",
+        "does": "Ouvrir l’œuvre",
+        "how": "Main ouverte et immobile environ une seconde : la fiche de l’œuvre s’ouvre."
+      },
+      "fist": {
+        "name": "Poing, tenu",
+        "does": "Endormir le Beyonder",
+        "how": "Fermez le poing sans bouger : la caméra s’éteint aussitôt."
+      }
+    },
+    "tip": "Astuce : si un geste se déclenche trop ou pas assez, éloignez-vous un peu de la caméra, ajoutez de la lumière et évitez un fond très chargé derrière votre main.",
+    "keyboardTitle": "Sans caméra",
+    "keyboardLead": "Le Beyonder est un bonus : tout se fait aussi au clavier, à la souris ou au lecteur d’écran.",
+    "keys": {
+      "arrows": {
+        "key": "Flèches ← →",
+        "does": "Année précédente / suivante, partout sur la frise."
+      },
+      "slider": {
+        "key": "Curseur « Année »",
+        "does": "Choisir directement une année ; il s’utilise aussi au clavier."
+      },
+      "era": {
+        "key": "Bouton « Vers le futur / Retour au passé »",
+        "does": "Sauter d’une époque à l’autre."
+      },
+      "list": {
+        "key": "Liste sous la frise",
+        "does": "Toutes les œuvres, année après année, en liens simples."
+      }
+    },
+    "privacyTitle": "Votre vie privée",
+    "privacy": {
+      "p1": "L’image de la caméra n’est jamais affichée à l’écran.",
+      "p2": "Aucune image ne quitte votre appareil : la reconnaissance de la main se fait dans votre navigateur.",
+      "p3": "La caméra s’éteint quand vous endormez le Beyonder (bouton ou poing), quand vous changez d’onglet ou quittez la page.",
+      "p4": "Le premier réveil télécharge le modèle de reconnaissance de la main (environ 8 Mo), puis il reste en mémoire."
+    },
+    "helpTitle": "Si ça ne marche pas",
+    "help": {
+      "refused": {
+        "q": "« Caméra refusée » s’affiche",
+        "a": "Autorisez la caméra pour ce site dans les réglages du navigateur (icône de cadenas ou de caméra dans la barre d’adresse), puis rappuyez sur « Réveiller le Beyonder »."
+      },
+      "nothing": {
+        "q": "Le Beyonder ne réagit pas à ma main",
+        "a": "Vérifiez que l’état indique « Suit votre main ». Placez toute la main dans le champ, paume vers la caméra, avec plus de lumière. Faites le geste franchement puis revenez au repos."
+      },
+      "tooMuch": {
+        "q": "Il change d’année sans que je le veuille",
+        "a": "Gardez la main immobile ou baissez-la hors du champ entre deux gestes. Un poing tenu l’endort à tout moment."
+      },
+      "offline": {
+        "q": "« Hors ligne » s’affiche",
+        "a": "Le premier réveil a besoin d’Internet pour charger le modèle. Sans connexion, le clavier et les boutons fonctionnent toujours."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
-import { ArrowLeft, ArrowRight, ChevronRight, Hand, Orbit, Play, Power } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, CircleHelp, Hand, Orbit, Play, Power } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -382,6 +382,10 @@ export default function TimelinePage() {
                     {t('timeline.intro.replay')}
                   </button>
                 ) : null}
+                <Link to="/beyonder" className="vh-btn vh-btn--ghost">
+                  <CircleHelp className="h-4 w-4" aria-hidden="true" />
+                  {t('timeline.guideLink')}
+                </Link>
                 <details className="vh-panel group px-3 py-2 text-sm">
                   <summary className="vh-mono flex min-h-11 cursor-pointer items-center text-[11px]">
                     {t('timeline.legendTitle')}
